@@ -43,8 +43,7 @@ XSLT процессор нужен для конвертации списка библиотек docs/devel.xml в html.
 
 1. Скопировать jpf375c.exe в корневой каталог рабочей копии.
 2. Скопировать содержимое spf4root в корневой каталог рабочей копии.
-3. Скопировать html и сопутствующие файлы с https://web.archive.org/web/20100106002819/http://www.forth.org.ru/~yz/
-   (например wget'ом) и положить в devel/~yz
+3. (html и сопутствующие файлы в devel/~yz/ уже взяты из сборки v4.20)
 4. Увеличить (если требуется) SPF-KERNEL-VERSION в
    src/spf.f
    src/win/res/spf.manifest

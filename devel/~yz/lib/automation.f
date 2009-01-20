@@ -340,7 +340,7 @@ USER-CREATE excepinfo excepinfo-len USER-ALLOT
 : (next)  ( var enum -- 0 ok / 1 no more) 
   >R >R 0 R> 1 R> ::Next ;
 
-\ исходная версия ~yz
+\ Ёбе®¤­ п ўҐабЁп ~yz
 \ : FOREACH ( compile: -- a1 a2 a3 10; obj -- )
 \   ?COMP
 \   POSTPONE (get-enumerator)
@@ -358,7 +358,7 @@ USER-CREATE excepinfo excepinfo-len USER-ALLOT
 \   10
 \ ; IMMEDIATE
 
-\ версия ~day 22.06.2001:
+\ ўҐабЁп ~day 22.06.2001:
 
 : (MLIT,) R> DUP CELL+ >R @ ;
 :  MLIT, POSTPONE (MLIT,) , ;
