@@ -420,15 +420,19 @@ VECT (INCLUDED)
 USER INCLUDE-DEPTH
 
 : INCLUDED_STD ( i*x c-addr u -- j*x )
+  INCLUDE-DEPTH @ 64 > IF -27 THROW THEN
+  \ Thus, an exception (should one arise) is thrown before the dynamic context is altered.
+
   CURFILE @ >R
   2DUP HEAP-COPY CURFILE !
+  (BASEPATH) @ >R  (BASEPATH) 0! \ see-also: `SOURCE-BASEPATH` in "./spf_read_source.f"
 
   INCLUDE-DEPTH 1+!
-  INCLUDE-DEPTH @ 64 > IF -27 THROW THEN
   ['] (INCLUDED) CATCH
   INCLUDE-DEPTH @ 1- 0 MAX
   INCLUDE-DEPTH !
 
+  R> (BASEPATH) !
   CURFILE @ FREE THROW
   R> CURFILE !
   THROW
