@@ -18,6 +18,7 @@ REQUIRE ENUM-USERAREAS ~pinka/spf/enum-userareas2.f
 REQUIRE storage-support   ~pinka/spf/storage.f
 
 \ для USER-переменной BEHAVIOR дает смещение в USER-области
+\ TODO: introduce a dedicated method to the core, instead of using `BEHAVIOR` for a purpose other than its intended one.
 
 [UNDEFINED] storage-support-wl [IF]
   ALSO storage-support CONTEXT @ CONSTANT storage-support-wl PREVIOUS
@@ -25,7 +26,7 @@ REQUIRE storage-support   ~pinka/spf/storage.f
 
 storage-support-wl PUSH-DEVELOP
 
-: (ENUM-STORAGELISTS) ( xt userarea -- xt ) \ xt ( list -- )
+: (ENUM-STORAGELISTS) ( xt1[ a-addr.list -- ] a-addr.userarea -- xt1 )
   ['] STORAGE-LIST BEHAVIOR +
   SWAP DUP >R EXECUTE R>
 ;
@@ -33,32 +34,32 @@ storage-support-wl PUSH-DEVELOP
   ['] (ENUM-STORAGELISTS) ENUM-USERAREAS
   DROP
 ;
-: (ENUM-STORAGES-DYN) ( xt list -- xt ) \ xt ( h -- )
+: (ENUM-STORAGES-DYN) ( xt1[ h-storage -- ] addr.list -- xt1 )
   OVER >R FOREACH-LIST-VALUE R>
 ;
 
 BEGIN-EXPORT
 
-: ENUM-STORAGES-DYN ( xt -- ) \ xt ( h -- )
+: ENUM-STORAGES-DYN ( xt[ h-storage -- ] -- )
 \ enum dynamic storages
 \ except static FORTH-STORAGE
   ['] (ENUM-STORAGES-DYN) ENUM-STORAGELISTS DROP
 ;
-: ENUM-STORAGES-ALL ( xt -- ) \ xt ( h -- )
+: ENUM-STORAGES-ALL ( xt[ h-storage -- ] -- )
   >R FORTH-STORAGE R@ EXECUTE R>
   ENUM-STORAGES-DYN
 ;
 
 END-EXPORT
 
-: ENUM-STORAGES-ALL-WITHIN ( xt -- ) \ xt ( -- )
+: ENUM-STORAGES-ALL-WITHIN ( xt[ -- ] -- )
   ['] (WITHIN-STORAGE) ENUM-STORAGES-ALL DROP
 ;
-: (ENUM-STORAGELISTS-WITHIN) ( xt list -- xt ) \ xt ( -- )
+: (ENUM-STORAGELISTS-WITHIN) ( xt1[ -- ] a-addr.list -- xt1 )
   @ STORAGE-LIST !
   DUP >R EXECUTE R>
 ;
-: ENUM-STORAGELISTS-WITHIN ( xt -- )
+: ENUM-STORAGELISTS-WITHIN ( xt[ -- ] -- )
   STORAGE-LIST @ >R
      ['] (ENUM-STORAGELISTS-WITHIN) ['] ENUM-STORAGELISTS   CATCH
   R> STORAGE-LIST !                                         THROW

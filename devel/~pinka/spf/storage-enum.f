@@ -20,24 +20,25 @@ USER STORAGE-LIST \ список хранилищ, созданных потоком
   0 , HERE STORAGE-ID , STORAGE-LIST BIND-NODE
 ;
 
+\ An ambiguous condition exists if a storage is created in one thread, and deleted in another thread. TODO: throw an exception.
 ..: AT-FORMATING         enroll-this  ;..
 ..: AT-STORAGE-DELETING  excide-this  ;..
 
-: (WITHIN-STORAGE) ( xt h -- xt ) \ for inner purpose only
+: (WITHIN-STORAGE) ( xt1[ h-storage1 -- ] h-storage1 -- xt1 ) \ for inner purposes only
   \ OVER DISMOUNT 2>R MOUNT EXECUTE 2R> MOUNT
   OVER STORAGE @ 2>R STORAGE ! CATCH R> STORAGE ! THROW R>
 ;
 
 EXPORT
 
-: ENUM-STORAGES ( xt -- ) \ xt ( h -- )
+: ENUM-STORAGES ( xt[ h-storage -- ] -- )
   >R FORTH-STORAGE R@ EXECUTE
   R> STORAGE-LIST FOREACH-LIST-VALUE
 ;
 
 DEFINITIONS
 
-: ENUM-STORAGES-WITHIN ( xt -- ) \ xt ( -- ) \ for inner purpose only
+: ENUM-STORAGES-WITHIN ( xt[ -- ] -- ) \ for inner purposes only
   ['] (WITHIN-STORAGE) ENUM-STORAGES DROP
 ;
 
