@@ -15,15 +15,15 @@
     При исключениях [ бросках THROW] возможна утечка памяти [от строк].
 )
 
-REQUIRE INCLUDED-WITH  ~pinka\lib\ext\include.f
-REQUIRE RENAME-FILE ~pinka\lib\FileExt.f
-REQUIRE PARSE-FOR   ~pinka\lib\ext\parse.f
-REQUIRE NextSubstring ~pinka\lib\parse.f
-REQUIRE COMPARE-U   ~ac\lib\string\compare-u.f
-REQUIRE HASH@       ~pinka\lib\hash-table.f
-REQUIRE STR@        ~ac\lib\str2.f
-REQUIRE ExecSQL     ~ac\lib\win\odbc\ODBC.F
-REQUIRE ExistTable  ~ac\lib\win\odbc\odbc2.f
+REQUIRE INCLUDED-WITH  ~pinka/lib/ext/include.f
+REQUIRE RENAME-FILE ~pinka/lib/FileExt.f
+REQUIRE PARSE-FOR   ~pinka/lib/ext/parse.f
+REQUIRE NextSubstring ~pinka/lib/parse.f
+REQUIRE COMPARE-U   ~ac/lib/string/compare-u.f
+REQUIRE HASH@       ~pinka/lib/hash-table.f
+REQUIRE STR@        ~ac/lib/str2.f
+REQUIRE ExecSQL     ~ac/lib/win/odbc/ODBC.F
+REQUIRE ExistTable  ~ac/lib/win/odbc/odbc2.f
 
 
 VOCABULARY  ODBCTxt-Support

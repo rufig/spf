@@ -9,7 +9,7 @@
   в отдельный словарь при возможности разночтений.
 )
 
-REQUIRE {            lib\ext\locals.f
+REQUIRE {            lib/ext/locals.f
 
 WINAPI: pcap_findalldevs_ex wpcap.dll
 WINAPI: pcap_open wpcap.dll

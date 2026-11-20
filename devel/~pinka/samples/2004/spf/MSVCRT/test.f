@@ -1,6 +1,6 @@
 \ 19.Jan.2004 Mon 20:38
 
-REQUIRE GetTimes  ~pinka\lib\Tools\profiler.f
+REQUIRE GetTimes  ~pinka/lib/Tools/profiler.f
 profile off
 
 \ tested word from  ~ac\lib\win\file\stream.f
@@ -20,7 +20,7 @@ profile off
 
 MODULE: T1
 
-~ac\lib\win\file\stream.f
+~ac/lib/win/file/stream.f
 
 
 EXPORT
@@ -44,7 +44,7 @@ profile off
 
 MODULE: T2
 
-~af\lib\stream_io.f
+~af/lib/stream_io.f
 
 EXPORT
 

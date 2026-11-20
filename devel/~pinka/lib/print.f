@@ -1,6 +1,6 @@
 \ Ruvim, 02.2000
 
-REQUIRE [UNDEFINED] lib\include\tools.f
+REQUIRE [UNDEFINED] lib/include/tools.f
 
 \ : U.R ( u n -- ) \ 94 CORE EXT
 \ Вывести на экран u выравненным вправо в поле шириной n символов.

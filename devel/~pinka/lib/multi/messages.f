@@ -1,6 +1,6 @@
 \ 04.Jul.2001 Wed 03:43
 
-REQUIRE [UNDEFINED]  lib\include\tools.f
+REQUIRE [UNDEFINED]  lib/include/tools.f
 
 [UNDEFINED] ?WINAPI:  [IF]
 : ?WINAPI: ( -- ) \

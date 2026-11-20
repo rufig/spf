@@ -1,5 +1,5 @@
 
-REQUIRE STRUCT:  lib\ext\struct.f
+REQUIRE STRUCT:  lib/ext/struct.f
 
 \ структура PE-HEADER
 

@@ -1,6 +1,6 @@
 \ 2004
 
-REQUIRE [UNDEFINED] lib\include\tools.f
+REQUIRE [UNDEFINED] lib/include/tools.f
 
 [UNDEFINED] NDROP [IF]
 

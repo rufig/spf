@@ -17,7 +17,7 @@
 
 \ <BODY>
 
-REQUIRE CREATED  ~pinka\lib\EXT_my.f
+REQUIRE CREATED  ~pinka/lib/EXT_my.f
 
 
 \ 256 бит = 8 бит * 32  = 32 байта

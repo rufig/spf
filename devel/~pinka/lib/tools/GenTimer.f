@@ -1,6 +1,6 @@
 
 
-REQUIRE BEGIN-CODE  ~day\common\code.f
+REQUIRE BEGIN-CODE  ~day/common/code.f
 
 (  В Pentium'е разработчиками была введена команда RDTSC, возвращающая число
 тактов процесора с момента подачи на него напряжения. Код этой команды $0F $31.

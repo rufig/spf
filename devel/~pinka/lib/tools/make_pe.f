@@ -22,7 +22,7 @@ HERE
 : >RVA ( a1 -- a2 )
   IMAGE-BASE -
 ;
-REQUIRE U.R lib\include\core-ext.f
+REQUIRE U.R lib/include/core-ext.f
 0 VALUE _EXE-HEADER
 \ : pre  HERE _EXE-HEADER - 4 U.R ."  | " SOURCE TYPE CR ; ' pre TO <PRE>
 

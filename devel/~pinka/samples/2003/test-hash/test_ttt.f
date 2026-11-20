@@ -1,9 +1,9 @@
 \ 09.Oct.2003 Thu 17:24
 
-REQUIRE [IF] lib\include\tools.f
-REQUIRE {    lib\ext\locals.f
+REQUIRE [IF] lib/include/tools.f
+REQUIRE {    lib/ext/locals.f
 
-REQUIRE bin2gray  ..\gray.f
+REQUIRE bin2gray  ../gray.f
 
 
 1 [IF]

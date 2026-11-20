@@ -12,8 +12,8 @@
 \ * где-то там еще было заюзывание временного словаря...
 
 
-REQUIRE {              ~ac\lib\locals.f
-REQUIRE [UNDEFINED]    lib\include\tools.f
+REQUIRE {              ~ac/lib/locals.f
+REQUIRE [UNDEFINED]    lib/include/tools.f
 
 CHAR \ VALUE quote-char
 

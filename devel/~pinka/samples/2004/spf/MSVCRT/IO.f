@@ -18,7 +18,7 @@
 
 \ some from  ~ac\lib\win\file\stream.f
 
-REQUIRE CAPI: lib\win\api-call\capi.f
+REQUIRE CAPI: lib/win/api-call/capi.f
 
 VOCABULARY OLD-IO   ALSO OLD-IO   FORTH-WORDLIST @  CONTEXT @ ! PREVIOUS
 

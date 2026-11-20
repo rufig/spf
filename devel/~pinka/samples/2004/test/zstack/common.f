@@ -1,6 +1,6 @@
 \ 03.Sep.2004 Fri 07:32
 
-REQUIRE [UNDEFINED]  lib\include\tools.f
+REQUIRE [UNDEFINED]  lib/include/tools.f
 
 : TRANSLATE-WL ( ... a u wid -- ... true|false )
 \ транслировать слово с именем  a u из словаря wid

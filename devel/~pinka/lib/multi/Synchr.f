@@ -4,7 +4,7 @@
 \    (просмотр исходников показал, что эти ошибки не обрабатывается
 \    иначе, чем DROP или THROW почти всегда).
 
-REQUIRE [UNDEFINED] lib\include\tools.f
+REQUIRE [UNDEFINED] lib/include/tools.f
 
 [UNDEFINED] WaitForSingleObject                  [IF]
   WINAPI:  WaitForSingleObject     KERNEL32.DLL  [THEN]
@@ -85,7 +85,7 @@ DECIMAL                  [THEN]
 
 
  ( Test
-REQUIRE CreateMut ~pinka\lib\Multi\Mutex.f
+REQUIRE CreateMut ~pinka/lib/Multi/Mutex.f
 0 0 TRUE CreateMut THROW VALUE m1
 0 0 TRUE CreateMut THROW VALUE m2
 : z

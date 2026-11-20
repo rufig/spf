@@ -1,6 +1,6 @@
 \ 29.Jun.2002 Sat 23:34 created
 
-REQUIRE list+ ~pinka\lib\list.f
+REQUIRE list+ ~pinka/lib/list.f
 
 : list-bottom ( hlist -- node )  \ by viewing - последнее при просмотре списка
   BEGIN DUP @ DUP WHILE NIP REPEAT DROP \ node=hlist, если список пуст

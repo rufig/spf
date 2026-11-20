@@ -1,10 +1,10 @@
 
-REQUIRE CountProfile ..\tester.f
+REQUIRE CountProfile ../tester.f
 
 1 VALUE N
 
-S" samples\bench\queens.f" INCLUDED
-S" samples\bench\bubble.f" INCLUDED
+S" samples/bench/queens.f" INCLUDED
+S" samples/bench/bubble.f" INCLUDED
 
 .( ----- queens: )
 ' test N NCountProfile CR
@@ -14,8 +14,8 @@ S" samples\bench\bubble.f" INCLUDED
 S" index.f" INCLUDED
 CR
 
-s" samples\bench\queens.f" INCLUDED
-s" samples\bench\bubble.f" INCLUDED
+s" samples/bench/queens.f" INCLUDED
+s" samples/bench/bubble.f" INCLUDED
 
 ONLY
     .( ----- ZVM: queens: )

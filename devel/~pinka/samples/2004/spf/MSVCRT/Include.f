@@ -16,7 +16,7 @@
 
 \ some from  ~ac\lib\win\file\stream.f
 
-REQUIRE CAPI: lib\win\api-call\capi.f
+REQUIRE CAPI: lib/win/api-call/capi.f
 
 WARNING @  WARNING 0!
 

@@ -3,11 +3,11 @@
   קעמבû טםעונפויס בûכ ג מעהוכüםמל סכמגאנו
 )
 
-REQUIRE [UNDEFINED]    lib\include\tools.f
-REQUIRE PAllocSupport  devel\~af\lib\pallocate.f
+REQUIRE [UNDEFINED]    lib/include/tools.f
+REQUIRE PAllocSupport  devel/~af/lib/pallocate.f
 
 MODULE: FStream
 
-REQUIRE FStreamSupport  ~pinka\samples\2004\spf\FStream\stream_io_impl.f
+REQUIRE FStreamSupport  ~pinka/samples/2004/spf/FStream/stream_io_impl.f
 
 ;MODULE

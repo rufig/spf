@@ -8,7 +8,7 @@ REQUIRE LoadIcon  ~ac/lib/win/window/image.f
 REQUIRE TrackMenu ~ac/lib/win/window/popupmenu.f
 
 REQUIRE {               ~ac/lib/locals.f
-REQUIRE [UNDEFINED]     lib\include\tools.f
+REQUIRE [UNDEFINED]     lib/include/tools.f
 
 [UNDEFINED] Shell_NotifyIcon [IF]
 

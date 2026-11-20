@@ -6,7 +6,7 @@
 
 H-STDOUT 0 TO H-STDOUT
 \ DIS-OPT
-REQUIRE GetTimes  ~pinka\lib\Tools\profiler.f  profile off
+REQUIRE GetTimes  ~pinka/lib/Tools/profiler.f  profile off
 \ SET-OPT
 TO H-STDOUT
 

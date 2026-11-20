@@ -1,6 +1,6 @@
 \ 12.Oct.2003
 
-REQUIRE [DEFINED] lib\include\tools.f
+REQUIRE [DEFINED] lib/include/tools.f
 
 VARIABLE CELL-BITS  \ a count of bits in the cell
 

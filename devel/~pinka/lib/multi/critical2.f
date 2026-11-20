@@ -1,8 +1,8 @@
 \ 18.Jan.2004  ~ruv
 \ $Id$
 
-REQUIRE WinNT?      ~ac\lib\win\winver.f
-REQUIRE ENTER-CS    ~pinka\lib\multi\critical.f
+REQUIRE WinNT?      ~ac/lib/win/winver.f
+REQUIRE ENTER-CS    ~pinka/lib/multi/critical.f
 
 WINAPI: TryEnterCriticalSection    KERNEL32.DLL
 

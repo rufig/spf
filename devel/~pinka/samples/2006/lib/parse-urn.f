@@ -1,9 +1,9 @@
 \ 20.Feb.2006 ruvim@forth.org.ru
 
-REQUIRE /STRING   lib\include\string.f
-REQUIRE HEAD|TAIL ~pinka\samples\2006\lib\head-tail.f
-REQUIRE SPLIT-    ~pinka\samples\2005\lib\split.f
-REQUIRE HASH!     ~pinka\lib\hash-table.f
+REQUIRE /STRING   lib/include/string.f
+REQUIRE HEAD|TAIL ~pinka/samples/2006/lib/head-tail.f
+REQUIRE SPLIT-    ~pinka/samples/2005/lib/split.f
+REQUIRE HASH!     ~pinka/lib/hash-table.f
 
 : DECODE-URN-CHAR ( a u -- a2 u2 c ) \ u > 0
   HEAD|TAIL- DROP C@

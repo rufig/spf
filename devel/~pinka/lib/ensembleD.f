@@ -9,8 +9,8 @@
 \ 06.07.2000  ruv
 \ EnsemleD  - ключ двойной длины.  also see: ensemble.f
 
-REQUIRE  {        ~ac\lib\locals.f
-REQUIRE  InVoc{   ~ac\lib\transl\vocab.f
+REQUIRE  {        ~ac/lib/locals.f
+REQUIRE  InVoc{   ~ac/lib/transl/vocab.f
 
 
 : D<>  ( d1 d2 -- flag )

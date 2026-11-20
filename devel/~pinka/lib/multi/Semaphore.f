@@ -46,7 +46,7 @@ object's current count is to be increased.
   CloseHandle ERR
 ;
 
-REQUIRE Wait ~pinka\lib\Multi\Synchr.f
+REQUIRE Wait ~pinka/lib/Multi/Synchr.f
 
 : SemState ( handle -- n )
   DUP 0 Wait                    IF

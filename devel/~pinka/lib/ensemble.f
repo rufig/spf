@@ -64,8 +64,8 @@
 \ ( когда [] - что доступ по индексу...)
 
 
-REQUIRE  {        ~ac\lib\locals.f
-REQUIRE  InVoc{   ~ac\lib\transl\vocab.f
+REQUIRE  {        ~ac/lib/locals.f
+REQUIRE  InVoc{   ~ac/lib/transl/vocab.f
 
 InVoc{ vocEnsemble
 
@@ -237,7 +237,7 @@ Public{
 ; \ )
 
  ( example:
-REQUIRE .S lib\include\tools.f
+REQUIRE .S lib/include/tools.f
 : .el  \ a -- \
 \  CR .S DUP CELL- @ . @ .
    CR .S .

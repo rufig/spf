@@ -23,8 +23,8 @@
     - программа не должна полагать, что fileid == WinKernel Handle
 )
 
-REQUIRE [UNDEFINED]    lib\include\tools.f
-REQUIRE PAllocSupport  devel\~af\lib\pallocate.f
+REQUIRE [UNDEFINED]    lib/include/tools.f
+REQUIRE PAllocSupport  devel/~af/lib/pallocate.f
 
 [UNDEFINED] FlushFileBuffers                        [IF]
 WINAPI: FlushFileBuffers              KERNEL32.DLL  [THEN]

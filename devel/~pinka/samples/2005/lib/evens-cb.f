@@ -1,11 +1,11 @@
 \ 21.Dec.2005 Wed 11:44 -- events callback management
 \ $Id$
 
-REQUIRE HEAP-ID! ~pinka\spf\mem.f
-REQUIRE WITH-HEAP ~pinka\samples\2005\ext\mem.f
+REQUIRE HEAP-ID! ~pinka/spf/mem.f
+REQUIRE WITH-HEAP ~pinka/samples/2005/ext/mem.f
 
-REQUIRE HASH@ ~pinka\lib\hash-table.f
-REQUIRE /CELL ~pinka\samples\2005\ext\size.f
+REQUIRE HASH@ ~pinka/lib/hash-table.f
+REQUIRE /CELL ~pinka/samples/2005/ext/size.f
 
 MODULE: EventsCbSupport
 

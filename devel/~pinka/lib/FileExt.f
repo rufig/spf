@@ -2,7 +2,7 @@
 
 \ 31.Mar.2004  + COPY-FILE-OVER
 
-REQUIRE [UNDEFINED]           lib\include\tools.f
+REQUIRE [UNDEFINED]           lib/include/tools.f
 
 WINAPI: MoveFileA              KERNEL32.DLL
 WINAPI: CopyFileA              KERNEL32.DLL

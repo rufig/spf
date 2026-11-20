@@ -62,9 +62,9 @@
 \ ( если бы были слова D* D/ то не было бы этого ограничения  ;)
 
 
-REQUIRE [DEFINED] lib\include\tools.f
-REQUIRE U.R       lib\include\CORE-EXT.F
-REQUIRE UD.RS     ~pinka\lib\print.f
+REQUIRE [DEFINED] lib/include/tools.f
+REQUIRE U.R       lib/include/CORE-EXT.F
+REQUIRE UD.RS     ~pinka/lib/print.f
 
 .( ----- Loading profiler...) CR
 

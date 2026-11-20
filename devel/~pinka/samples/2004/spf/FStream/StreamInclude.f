@@ -17,7 +17,7 @@
 
 VOCABULARY OLD-IO   ALSO OLD-IO   FORTH-WORDLIST @  CONTEXT @ ! PREVIOUS
 
-REQUIRE FStreamSupport  ~pinka\samples\2004\spf\FStream\stream_io_impl.f
+REQUIRE FStreamSupport  ~pinka/samples/2004/spf/FStream/stream_io_impl.f
 
 WARNING @ WARNING 0!
 

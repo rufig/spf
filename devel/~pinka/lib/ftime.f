@@ -30,7 +30,7 @@
 \ 20.Jul.2002 Sat 14:00 TimeDate instead of DateTime
 \ 26.May.2003 Mon 19:20 + addsec
 
-REQUIRE [UNDEFINED] lib\include\tools.f
+REQUIRE [UNDEFINED] lib/include/tools.f
 
 [UNDEFINED] >CELLS   [IF]
 : >CELLS ( n1 -- n2 ) \ "to-cells" \ see: http://forth.sourceforge.net/word/to-cells/

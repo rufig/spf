@@ -37,7 +37,7 @@ VARIABLE ccc
 S" stat.f" INCLUDED
 
 \ ===
-REQUIRE {    lib\ext\locals.f
+REQUIRE {    lib/ext/locals.f
 
 : stat. ( -- )
   { \ c }

@@ -1,7 +1,7 @@
 \ 07.Jul.2001 Sat 02:13  Ruv
 \ Посылка сообщений с квитированием о начале обработки.
 
-REQUIRE GetMessageA  ~pinka\lib\Multi\messages.f
+REQUIRE GetMessageA  ~pinka/lib/Multi/messages.f
 
 [UNDEFINED] PM_REMOVE [IF]
 1 CONSTANT PM_REMOVE

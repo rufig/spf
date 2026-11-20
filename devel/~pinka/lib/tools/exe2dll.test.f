@@ -2,7 +2,7 @@
 
 FALSE TO OPT?
 
-REQUIRE {       ~ac\lib\locals.f
+REQUIRE {       ~ac/lib/locals.f
 
 : (INIT1)  \ part1. -- see /spf/src/spf_init.f#(INIT)
   0 TO H-STDLOG

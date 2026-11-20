@@ -6,8 +6,8 @@
 
 \ 05.04.2001 * подравлено для SPF4  ( used: FILE>RSTREAM )
 
-REQUIRE  [IF]        lib\include\tools.f
-REQUIRE  TOEND-FILE  ~pinka\lib\FileExt.f
+REQUIRE  [IF]        lib/include/tools.f
+REQUIRE  TOEND-FILE  ~pinka/lib/FileExt.f
 
 0 VALUE  prev_H-STDOUT
 

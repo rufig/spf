@@ -2,7 +2,7 @@
 \ from   Arc\work\Forth\SPF\devel\~pinka\hash\search-wordlist.f    at 16.11.2000
 \ и подзаточено..
 
-REQUIRE { lib\ext\locals.f
+REQUIRE { lib/ext/locals.f
 
 : HASH { a u u1 \ h -- u2 }
  0 -> h    a u + -> u

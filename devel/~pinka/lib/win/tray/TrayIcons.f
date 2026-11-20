@@ -18,9 +18,9 @@
 
 REQUIRE MODULE:         spf_modules.f
 REQUIRE TUCK            spf_ext.f
-REQUIRE Create-TrayIcon ~pinka\lib\win\tray\notify_icon_ex.f
-REQUIRE Wait            ~pinka\lib\multi\synchr.f
-REQUIRE PostMessageA    ~pinka\lib\multi\messages.f
+REQUIRE Create-TrayIcon ~pinka/lib/win/tray/notify_icon_ex.f
+REQUIRE Wait            ~pinka/lib/multi/synchr.f
+REQUIRE PostMessageA    ~pinka/lib/multi/messages.f
 
 MODULE: VocTrayIconsSupport
 

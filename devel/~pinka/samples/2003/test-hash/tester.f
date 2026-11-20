@@ -1,10 +1,10 @@
 \ 01.Nov.2003 Sat 16:06
 
-REQUIRE MARKER  lib\include\core-ext.f
+REQUIRE MARKER  lib/include/core-ext.f
 
-REQUIRE [IF] lib\include\tools.f
-REQUIRE {    lib\ext\locals.f
-REQUIRE ""   ~ac\lib\str2.f
+REQUIRE [IF] lib/include/tools.f
+REQUIRE {    lib/ext/locals.f
+REQUIRE ""   ~ac/lib/str2.f
 
 
 : HS ( a u -- )  \ hash stat

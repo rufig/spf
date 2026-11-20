@@ -9,7 +9,7 @@
 \ Subject: Re: [sp-forth] EVALUATE-WITH (filtered)
 \ Message-ID: <3A442F71.8C7830DC@forth.org>
 
-REQUIRE [UNDEFINED]  lib\include\tools.f
+REQUIRE [UNDEFINED]  lib/include/tools.f
 
 [UNDEFINED] INCLUDED-WITH [IF]
 

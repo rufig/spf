@@ -1,8 +1,8 @@
-REQUIRE {         lib\ext\locals.f
-REQUIRE NEXT-PARAM ~day\common\clparam.f
-REQUIRE SetPriorityClass ~day\joop\win\wfunc.f
-REQUIRE ShowMessage ~day\joop\win\window.f
-REQUIRE Wait ~pinka\lib\multi\synchr.f
+REQUIRE {         lib/ext/locals.f
+REQUIRE NEXT-PARAM ~day/common/clparam.f
+REQUIRE SetPriorityClass ~day/joop/win/wfunc.f
+REQUIRE ShowMessage ~day/joop/win/window.f
+REQUIRE Wait ~pinka/lib/multi/synchr.f
 
 WINAPI: ShellExecuteA   shell32.dll
 WINAPI: ShellExecuteExA shell32.dll

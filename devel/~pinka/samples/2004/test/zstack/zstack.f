@@ -1,6 +1,6 @@
 \ 02.Sep.2004 Thu 08:48
 
-REQUIRE NDROP ~pinka\lib\ext\common.f
+REQUIRE NDROP ~pinka/lib/ext/common.f
 
 256 CELLS VALUE /ZS
 

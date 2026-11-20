@@ -1,7 +1,7 @@
 \ 01.Nov.2003 Sat 18:05
 \ 08.Feb.2005 + 0str` :)
 
-REQUIRE ""   ~ac\lib\str2.f
+REQUIRE ""   ~ac/lib/str2.f
 
 : str` ( -- ) \ ccc
   >IN @

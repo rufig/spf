@@ -1,6 +1,6 @@
 \ 02.Nov.2003 Sun 21:00
 
-REQUIRE { lib\ext\locals.f
+REQUIRE { lib/ext/locals.f
 
 32 CONSTANT BITS_LEN
 

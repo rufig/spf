@@ -58,7 +58,7 @@ StoreAs OrigContext&Current
 : | 0= IF POSTPONE \ THEN ; IMMEDIATE
   ' ' CATCH {  | 0 .( locals.f must be included at the base exe !!! ) CR CR
   DROP
-REQUIRE {       ~ac\lib\locals.f
+REQUIRE {       ~ac/lib/locals.f
                                         VOC-LIST !
 
 ( надо фиксить VOC-LIST на старое значение.

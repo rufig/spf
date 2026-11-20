@@ -1,7 +1,7 @@
 \ 14.Aug.2004 Sat 02:41
 
 
-REQUIRE .AllStatistic ~pinka\lib\tools\profiler.f
+REQUIRE .AllStatistic ~pinka/lib/tools/profiler.f
 profile off
 
 0 VALUE N
