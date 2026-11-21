@@ -40,22 +40,6 @@ REQUIRE-WORD CASE-INS       lib/ext/caseins.f
 
 
 
-[undefined] equals [if]
-: equals ( sd1 sd2 -- flag )
-  dup 3 pick <> if 2drop 2drop false exit then
-  compare 0=
-;
-[then]
-
-[undefined] match-head [if]
-: match-head ( sd1 sd.head -- sd.tail true | sd1 false )
-  2 pick over u< if 2drop false exit then
-  dup >r
-  3 pick r@ equals 0= if rdrop false exit then
-  swap r@ + swap r> - true
-;
-[then]
-
 [undefined] filename-exists [if]
 synonym filename-exists file-exist
 \ Rationale:

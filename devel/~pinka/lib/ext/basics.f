@@ -47,6 +47,8 @@ REQUIRE NDROP   ~pinka/lib/ext/common.f
 
 
 REQUIRE EQUALS  ~pinka/spf/string-equal.f
+REQUIRE EQUAL   ~pinka/spf/string-equal.f
+\ See also "src/lib-string.f", that are in the kernel now.
 
 
 [UNDEFINED] CELL-! [IF]
