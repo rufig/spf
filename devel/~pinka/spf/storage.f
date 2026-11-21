@@ -113,8 +113,6 @@ S" storage-core.f" Included
   CELL+ CELL+ @
 ;
 
-VOC-LIST @
-( voclist-next.old )
 
 CREATE _VOC-LIST-EMPTY 0 ,
 \ если кто-то захочет перебирать словари без подключения хранилища.
@@ -127,7 +125,6 @@ CREATE _VOC-LIST-EMPTY 0 ,
   THEN
   _VOC-LIST-EMPTY ( a-addr[+ 0] )
 ;
-' VOC-LIST2 TO VOC-LIST
 
 : STORAGE-EXTRA ( -- a-addr[+ x.reserved ] ) \ свободная ячейка
   \ An ambiguous condition exists if no storage is mount. TODO: throw an exception.
@@ -142,6 +139,8 @@ FORMAT ( h-storage )
   FORTH-WORDLIST SET-CURRENT
 CONSTANT FORTH-STORAGE  \ базовое хранилище форт-системы
 
+VOC-LIST @ ( voclist-next.old )
+' VOC-LIST2 TO VOC-LIST
 ( voclist-next.old ) VOC-LIST !  \ список словарей базового хранилища
 
 ..: AT-PROCESS-STARTING  FORTH-STORAGE MOUNT ;..
