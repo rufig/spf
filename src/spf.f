@@ -381,6 +381,8 @@ S" src\win\spf_pe_save.f"            INCLUDED
 ;
 [THEN]
 
+S" src/spf_error_decoding.f" INCLUDED
+
 \ ==============================================================
 \ Инициализация переменных, startup
 S" src/spf_init.f"                   INCLUDED
