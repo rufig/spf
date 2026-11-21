@@ -56,6 +56,56 @@ WORDLIST DUP >VIRT CONSTANT ENVIRONMENT-WORDLIST
     2DROP DROP 0 THEN
 ;
 
+: ENVIRONMENT-STRING? ( sd.name -- sd.value true | false )
+  \ sd.value is a non-empty trimmed character string
+  DEPTH 2 - >R ENVIRONMENT? INVERT IF RDROP FALSE EXIT THEN
+  DEPTH R> - DUP 2 <> IF 0 ?DO DROP LOOP FALSE EXIT THEN DROP \ TODO: use `NDROP` once it is available
+  ( c-addr u )
+  DUP 1 65535 WITHIN IF TRIM-STRING DUP IF TRUE EXIT THEN THEN
+  2DROP FALSE
+; \ The same implementation as in "../win/spf_win_envir.f"
+
+: (NORMALIZE-ENCODING) ( sd.encoding -- sd.normalized | sd.encoding )
+  S" 1251"    STRING-CONTAINS?  IF S" windows-1251"   EXIT THEN
+  S" 866"     STRING-CONTAINS?  IF S" ibm866"         EXIT THEN
+  S" UTF-8"   STRING-EQUALS?    IF S" utf-8"          EXIT THEN
+  S" UTF8"    STRING-EQUALS?    IF S" utf-8"          EXIT THEN
+  S" utf8"    STRING-EQUALS?    IF S" utf-8"          EXIT THEN
+  \ See-also: https://encoding.spec.whatwg.org/#names-and-labels
+  ( sd.encoding )
+;
+
+: (LOCALE-ENCODING) ( -- sd.value | 0 0 )
+  S" LC_ALL"      ENVIRONMENT-STRING? IF EXIT THEN
+  S" LC_CTYPE"    ENVIRONMENT-STRING? IF EXIT THEN
+  S" LANG"        ENVIRONMENT-STRING? IF EXIT THEN
+  0 0
+;
+: (LOCALE-LANGUAGE) ( -- sd.value | 0 0 )
+  S" LC_ALL"      ENVIRONMENT-STRING? IF EXIT THEN
+  S" LC_MESSAGES" ENVIRONMENT-STRING? IF EXIT THEN
+  S" LANG"        ENVIRONMENT-STRING? IF EXIT THEN
+  0 0
+;
+
+\ Locale string format: language[_territory][.codeset][@modifier]
+
+: LOCALE-LANGUAGE ( -- sd.iso639-1-code )
+  \ Returns the lowercase two-letter ISO 639-1 code (e.g., "en", "fr", "de")
+  (LOCALE-LANGUAGE)
+  S" ." SUBSTRING-BEFORE-OR-SELF
+  S" _" SUBSTRING-BEFORE-OR-SELF
+;
+: LOCALE-ENCODING ( -- sd.charset-encoding )
+  (LOCALE-ENCODING)
+  S" ." SUBSTRING-AFTER
+  S" @" SUBSTRING-BEFORE-OR-SELF
+  (NORMALIZE-ENCODING)
+;
+\ An alternative option is to use the `setlocale` and `nl_langinfo` functions
+\ from the standard C library (libc).
+
+
 \ --------------------------------------------
 \ Слова для компиляции вызовов внешних функций
 

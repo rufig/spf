@@ -19,17 +19,37 @@
   R> STATE !
 ;
 
+
+\ Properties of the "SPF.ERR" file
+: ERR-CATALOG-LANGUAGE ( -- sd ) S" ru" ;
+: ERR-CATALOG-ENCODING ( -- sd ) S" ibm866" ;
+
+: ERR-CATALOG-ACCEPTED ( -- flag )
+  LOCALE-LANGUAGE ERR-CATALOG-LANGUAGE COMPARE IF FALSE EXIT THEN
+  LOCALE-ENCODING ERR-CATALOG-ENCODING COMPARE IF FALSE EXIT THEN
+  TRUE
+;
+
+: SELECTED-ERR-CATALOG ( -- sd.filename )
+  ERR-CATALOG-ACCEPTED IF
+    S" lib/SPF.ERR"
+  ELSE
+    S" lib/SPF.eng.ERR"
+  THEN
+  +ModuleDirNameExists IF EXIT THEN
+  S" lib/" SUBSTRING-AFTER +ModuleDirName
+;
+
 : DECODE-ERROR ( n u -- c-addr u )
 \ Возвратить строку, содержащую расшифровку кода
 \ ошибки n при условии u.
 \ Scattered Colon.
   ... DROP
-  S" lib/SPF.ERR" +ModuleDirName 2DUP FILE-EXIST 0=
-  IF
-     2DROP
-     S" SPF.ERR" +ModuleDirName
-  THEN
-  R/O OPEN-FILE-SHARED
+  SELECTED-ERR-CATALOG DUP IF
+    R/O OPEN-FILE-SHARED
+  ELSE ( 0 0 )
+    DROP -38 \ non-existent file
+  THEN ( fileid 0 | 0 ior )
   IF DROP DUP >R ABS 0 <# #S R> SIGN S" ERROR #" HOLDS #>
      TUCK SYSTEM-PAD SWAP CHARS MOVE SYSTEM-PAD SWAP
   ELSE

@@ -39,3 +39,5 @@ WINAPI: ResumeThread                  KERNEL32.DLL
 WINAPI: TerminateThread               KERNEL32.DLL
 WINAPI: Sleep                         KERNEL32.DLL
 WINAPI: FlushFileBuffers              KERNEL32.DLL
+WINAPI: GetLocaleInfoA                KERNEL32.DLL
+WINAPI: GetConsoleOutputCP            KERNEL32.DLL

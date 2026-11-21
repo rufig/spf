@@ -52,3 +52,7 @@ SYNONYM PATH-PREFIX CUT-PATH
   R> +
 ;
 
+: +ModuleDirNameExists ( sd.rel-filename -- sd.full-filename true | sd.rel-filename false )
+  2DUP +ModuleDirName 2DUP FILE-EXISTS IF 2SWAP 2DROP TRUE EXIT THEN \ TODO: use `2NIP` once it is available
+  2DROP FALSE
+;

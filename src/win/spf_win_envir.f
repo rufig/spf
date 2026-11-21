@@ -43,6 +43,37 @@ WORDLIST DUP >VIRT CONSTANT ENVIRONMENT-WORDLIST
     2DROP DROP 0 THEN
 ;
 
+: ENVIRONMENT-STRING? ( sd.name -- sd.value true | false )
+  \ sd.value is a non-empty trimmed character string
+  DEPTH 2 - >R ENVIRONMENT? INVERT IF RDROP FALSE EXIT THEN
+  DEPTH R> - DUP 2 <> IF 0 ?DO DROP LOOP FALSE EXIT THEN DROP \ TODO: use `NDROP` once it is available
+  ( c-addr u )
+  DUP 1 65535 WITHIN IF TRIM-STRING DUP IF TRUE EXIT THEN THEN
+  2DROP FALSE
+; \ The same implementation as in "../posix/envir.f"
+
+\ Win32 API Constants
+0x400 CONSTANT LOCALE_USER_DEFAULT \ https://learn.microsoft.com/en-us/windows/win32/intl/locale-user-default
+0x59 CONSTANT LOCALE_SISO639LANGNAME \ https://learn.microsoft.com/en-us/windows/win32/intl/locale-siso-constants
+\ https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-getlocaleinfoa
+
+: LOCALE-LANGUAGE ( -- sd.iso639-1-code | 0 0 )
+\ Returns the lowercase two-letter ISO 639-1 code (e.g., "en", "fr", "de")
+\ if it exists for the locale, or three-letter code otherwise.
+  16 SYSTEM-PAD LOCALE_SISO639LANGNAME LOCALE_USER_DEFAULT
+  GetLocaleInfoA ( 0.error | u.length[nz] )
+  SYSTEM-PAD SWAP DUP IF 1- THEN
+;
+
+: LOCALE-ENCODING ( -- sd.charset-encoding | 0 0 )
+  GetConsoleOutputCP ( 0.error | u.codepage[nz] )
+  DUP 866 = IF DROP S" ibm866" EXIT THEN
+  DUP 1251 = IF DROP S" windows-1251" EXIT THEN
+  DUP 65001 = IF DROP S" utf-8" EXIT THEN
+  DROP 0 0
+;
+
+
 : LIB-ERROR1 ( addr_winapi_structure )
     CELL+ @ ASCIIZ>
     S" Forth: Can't load a library " (PREPEND-ERRMSG)
