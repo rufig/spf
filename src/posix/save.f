@@ -446,8 +446,9 @@ CREATE sections
   ( a u ) DROP >R
   ((
     HERE
+    \ TODO: allow to specify other options or another compiler than gcc
     S" gcc -v 2>&1 | grep -F --silent -- '--enable-default-pie' && gcc_nopie='-no-pie' ;" DROP
-    S" %s gcc %s.o -Wl,%s.ld -ldl -lpthread -m32 $gcc_nopie -v -o %s" DROP
+    S" %s gcc %s.o -Wl,%s.ld -ldl -lpthread -m32 $gcc_nopie -o %s" DROP
     SWAP
     R@ R@ R>
   )) sprintf DROP

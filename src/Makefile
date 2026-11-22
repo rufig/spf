@@ -106,7 +106,7 @@ spf4.o: $(common-sources) posix/config.auto.f  posix/*.f  $(if $(HOSTFORTH),,../
 
 ../spf4: spf4.o forth.ld
 	$(CC) -v 2>&1 | grep -F --silent -- '--enable-default-pie' && gcc_nopie="-no-pie" ; \
-	$(CC) -o $@ $< -Wl,forth.ld -ldl -lpthread -v -m32 -fno-pie $$gcc_nopie
+	$(CC) -o $@ $< -Wl,forth.ld -ldl -lpthread -m32 -fno-pie $$gcc_nopie
 
 
 ../spf4.exe : HOSTFORTH ?= $(HOSTWRAPPER) ./$(orig-bin-win)
