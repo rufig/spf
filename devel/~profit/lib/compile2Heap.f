@@ -185,6 +185,10 @@ ON-COMPILE-START
  REPEAT 2DROP ;
 [THEN]
 
+\ This no longer works after the macroopt update.
+\ See: 2025-02-05 a7e4ce7d "FIX src -- compliance of `?DUP` and `EXECUTE`"
+.( ERROR: the hacks in "devel/~profit/lib/compile2Heap.f" no longer work. Abort. )
+CR ABORT
 
 ' INLINE2, ' INLINE, REPLACE-WORD \ заменяем системное действие прямой подстановки маш. кода
 
