@@ -118,8 +118,12 @@ USER-CREATE PAD ( -- c-addr ) \ 94 CORE EXT
   S>D DUP >R DABS <# BL HOLD #S R> SIGN #> TO-LOG
 ;
 
-: >PRT
-  DUP BL U< IF DROP [CHAR] . THEN
+: >PRT ( pchar -- pchar )
+  DUP BL U< IF DROP [CHAR] . EXIT THEN
+  DUP 127 U> IF LOCALE-ENCODING-UTF8 IF
+    \ Preventing the appearance of "garbage" characters in a terminal that uses UTF-8 encoding
+    DROP [CHAR] . EXIT
+  THEN THEN
 ;
 
 : PTYPE

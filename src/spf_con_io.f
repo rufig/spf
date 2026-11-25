@@ -6,6 +6,8 @@
   –евизи€ - сент€брь 1999
 )
 
+FALSE VALUE LOCALE-ENCODING-UTF8 \ it's initialized in `(INIT)`, see "./spf_init.f"
+
 TARGET-POSIX [IF]
 \ TODO KEY EKEY
 S" src/posix/con_io.f" INCLUDED
