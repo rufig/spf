@@ -34,6 +34,19 @@ DEPTH CONSTANT mh-test-depth
   mh-allocations @ 0= MH-ASSERT
 ;
 CREATE mh-long 1100 ALLOT
+: MH-LIMITED { \ input mp rc -- }
+  123 MimePart ! 456 CurrentHeader !
+  S" Subject: " >STR -> input
+  mh-long 1100 65 FILL mh-long 1100 input STR+
+  S" ~|~|body" MH-EXPAND >R R@ STR@ input STR+ R> STRFREE
+  input STR@ 2048 4096 ParseMessageHeadersLimited -> mp
+  S" Subject" mp FindMimeHeader NIP 1100 = MH-ASSERT mp FreeMimeHeaders
+  input STR@ ['] ParseMessageHeaders CATCH MIME-HEADERS-LIMIT = MH-ASSERT 2DROP
+  input STR@ 2048 512 ['] ParseMessageHeadersLimited CATCH -> rc
+  rc MIME-HEADERS-LIMIT = MH-ASSERT 2DROP 2DROP input STRFREE
+  MimePart @ 123 = MH-ASSERT CurrentHeader @ 456 = MH-ASSERT
+  mh-allocations @ 0= MH-ASSERT
+;
 : MH-LEGACY { \ input mp -- }
   S" From: a@test~|Content-Type: text/plain; Charset=utf-8~|Subject: folded~|^value~|~|body" MH-EXPAND -> input
   input STR@ ParseMessageText -> mp
@@ -59,6 +72,7 @@ CREATE mh-long 1100 ALLOT
   mh-long 1100 65 FILL mh-long 1100 MIME-HEADERS-LIMIT MH-BAD
   5 1 DO 0 mh-attempt ! I mh-fail ! MH-CRLF -59 MH-BAD LOOP 0 mh-fail !
   MH-LEGACY
+  MH-LIMITED
   mh-allocations @ 0= MH-ASSERT
   saved-ltl LTL ! saved-mp MimePart ! saved-header CurrentHeader !
 ;

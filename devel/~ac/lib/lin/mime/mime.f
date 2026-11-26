@@ -323,19 +323,19 @@ USER uPhParamNum
   DROP a - -> n n 0= IF MIME-INVALID-HEADERS THROW THEN
   n 0 ?DO a I + C@ 33 127 WITHIN 0= IF MIME-INVALID-HEADERS THROW THEN LOOP
 ;
-: (ParseMessageHeaders) { a u \ start len line line-u count -- }
+: (ParseMessageHeaders) { a u max-line max-total \ start len line line-u count -- }
   a -> start a MimePart @ mpPartAddr ! u MimePart @ mpPartLen !
   a MimePart @ mpHeaderAddr ! 1 MimePart @ mpIndex ! 0 -> count
   BEGIN u WHILE
     a -> line 0 -> len
     BEGIN len u < IF a len + C@ 10 <> ELSE FALSE THEN WHILE
-      len 1000 < 0= IF MIME-HEADERS-LIMIT THROW THEN len 1+ -> len
+      len max-line 2 + < 0= IF MIME-HEADERS-LIMIT THROW THEN len 1+ -> len
     REPEAT
     len u = IF MIME-INVALID-HEADERS THROW THEN
     a len 1+ + -> a u len 1+ - -> u
-    a start - 65536 > IF MIME-HEADERS-LIMIT THROW THEN
+    a start - max-total > IF MIME-HEADERS-LIMIT THROW THEN
     len -> line-u line-u IF line line-u + 1- C@ 13 = IF line-u 1- -> line-u THEN THEN
-    line-u 998 > IF MIME-HEADERS-LIMIT THROW THEN
+    line-u max-line > IF MIME-HEADERS-LIMIT THROW THEN
     line-u 0= IF
       a start - MimePart @ mpHeaderLen ! a MimePart @ mpBodyAddr ! u MimePart @ mpBodyLen ! EXIT
     THEN
@@ -351,14 +351,16 @@ USER uPhParamNum
     line line-u ['] ParseHeaderLine EVALUATE-WITH
   REPEAT MIME-INVALID-HEADERS THROW
 ;
-: ParseMessageHeaders { a u \ old-mp old-header mp ior -- mp }
+: ParseMessageHeadersLimited { a u max-line max-total \ old-mp old-header mp ior -- mp }
+  max-line 1 1048577 WITHIN max-total 1 1048577 WITHIN AND 0= IF MIME-HEADERS-LIMIT THROW THEN
   MimePart @ -> old-mp CurrentHeader @ -> old-header
   /MimePart ALLOCATE THROW -> mp mp /MimePart ERASE
   mp MimePart ! mp mpHeaderList CurrentHeader !
-  a u ['] (ParseMessageHeaders) CATCH -> ior ior IF 2DROP THEN
+  a u max-line max-total ['] (ParseMessageHeaders) CATCH -> ior ior IF 2DROP 2DROP THEN
   old-mp MimePart ! old-header CurrentHeader !
   ior IF mp FreeMimeHeaders ior THROW THEN mp
 ;
+: ParseMessageHeaders ( a u -- mp ) 998 65536 ParseMessageHeadersLimited ;
 
 : ParseMessageText ( addr u -- mp )
 
