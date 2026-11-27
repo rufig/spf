@@ -566,11 +566,11 @@ TARGET-POSIX [IF]
   >VIRT  STATE @ IF  TC-LIT,  THEN
 ; IMMEDIATE
 
-: TC-TO( ( "<sp>name<sp><rparen>" ) ( x -- ; Compil: false ; || -- ; Compil: true ; )
+: TC-TO(  ( Input: "<sp>name<sp><rparen>" -- ;; Compil: false ; x -- ;; Compil: true ; -- never ; )
+  STATE @ ABORT" Only for interpretation"
   TC-TAKE-XT
   >BODY CELL+
-  STATE @
-  IF COMPILE, ELSE  EXECUTE  THEN
+  EXECUTE
   TAKE-LEXEME S" )" COMPARE ABORT" Expected ')'"
 ; IMMEDIATE
 
@@ -583,6 +583,15 @@ TARGET-POSIX [IF]
   >R >VIRT R>
   EXECUTE  !
 ;
+
+: TC-IS(  ( Input: "<sp>name<sp><rparen>" -- ;; Compil: false ; xt.non-virual -- ;; Compil: true ; -- never ; )
+  STATE @ ABORT" Only for interpretation"
+  >VIRT \ see `TC-VICT!`
+  TC-TAKE-XT
+  >BODY CELL+
+  EXECUTE
+  TAKE-LEXEME S" )" COMPARE ABORT" Expected ')'"
+; IMMEDIATE
 
 : SYNONYM ( "<spaces>name.new" "<spaces>name.old" -- ) \ 2012 TOOLS-EXT
   [T]
@@ -603,6 +612,10 @@ TARGET-POSIX [IF]
 : ;; POSTPONE ; ; IMMEDIATE
 
 : :  [T] : ALSO TC-IMM ;
+
+: :NONAME ( -- xt.non-virtual colon-sys )
+  [T] :NONAME  ALSO TC-IMM
+;
 
 (
  Во время компиляции "двоеточечного" определения в ЦК порядок поиска
