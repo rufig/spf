@@ -195,6 +195,7 @@ M\ ' DROP TO DTST
 \ Note: after applying `SET-XT-COMPILER` to this word,
 \ the host `COMPILE,` uses this definition to compile an xt.
     DUP 0= ABORT" Invalid xt is passed to `MCOMPILE,`" \ CFA cannot be 0
+    DUP  TC-IMAGE-BASE TC-IMAGE-SIZE OVER +  WITHIN INVERT ABORT" An xt from the host system is passed to `MCOMPILE,`"
     CON>LIT
     IF INLINE?
       IF     INLINE,

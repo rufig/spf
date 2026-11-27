@@ -31,14 +31,27 @@ S" lib/include/tools.f" ROT DUP ' INCLUDED AND  SWAP 0= ' 2DROP AND  OR EXECUTE
 : CS-DUP 2DUP ;
 [THEN]
 
+
 [UNDEFINED] SET-XT-COMPILER  [IF]
-: SET-XT-COMPILER ( xt.xt-compiler -- )
+
+' COMPILE, CONSTANT [HOST]XT-COMPILER
+
+VARIABLE SLOT-XT-COMPILER
+
+: XT-COMPILER ( -- xt[ xt -- ] ) SLOT-XT-COMPILER @ ;
+
+: SET-XT-COMPILER ( xt.xt-compiler[ xt -- ] -- )
   \ Make the execution semantics of `COMPILE,` equivalent
   \ to the execution semantics identified by xt.xt-compiler
-  0xE9 ['] COMPILE, C!
-  ['] COMPILE, 1+ CELL+ - ['] COMPILE, 1+ !
+  SLOT-XT-COMPILER !
 ;
+
+[HOST]XT-COMPILER SET-XT-COMPILER
+
+: COMPILE, ( xt -- ) XT-COMPILER EXECUTE ;
+
 [THEN]
+
 
 [UNDEFINED] PARSE-NAME  [IF]
 : PARSE-NAME NextWord ;
@@ -442,7 +455,8 @@ S" MACROOPT-WL" TC-TRG-WL SEARCH-WORDLIST DUP [IF] NIP [THEN] ( 0|xt )
 HERE .forth - TO .forth#
 
 ONLY DEFINITIONS
-
+[HOST]XT-COMPILER SET-XT-COMPILER
+\ NB: that module is not part of the target image
 S" src/xsave.f" 		  INCLUDED
 
 [ELSE]
