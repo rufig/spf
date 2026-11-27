@@ -18,6 +18,7 @@ TARGET-POSIX [IF]
 : >VIRT! ( a -- ) virt-offset SWAP +! ;
 [ELSE]
 : >VIRT ;
+: VIRT> ;
 [THEN]
 
 : assume-image-start ( a-addr -- )
@@ -862,8 +863,10 @@ HEX
 : NOTFOUND ( a u -- )  TC-?SLITERAL ;
 
 : ... 0 TC-BRANCH, >MARK DUP >VIRT , 1 >RESOLVE ; IMMEDIATE
-: ..: TC-TAKE-XT  >BODY DUP @  1 >RESOLVE ] ;
-: ;..  DUP CELL+ TC-BRANCH, >MARK SWAP ! [COMPILE] [ ; IMMEDIATE
+GET-CURRENT ' TC XTVOC>WID SET-CURRENT \ `..:` must be in the same wordlist as `CREATE`
+: ..: ( "name" -- scatt-sys ) [T] ALSO TC-IMM  TC-TAKE-XT  >BODY DUP @  VIRT> TC>RESOLVE1  ] ;
+SET-CURRENT
+: ;.. ( scatt-sys -- ) DUP CELL+ TC-BRANCH, >MARK >VIRT SWAP ! [COMPILE] [  PREVIOUS [I] ; IMMEDIATE
 
 : _@    8B C, 00 C, ; IMMEDIATE
 
