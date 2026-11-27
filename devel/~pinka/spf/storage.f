@@ -36,7 +36,6 @@
     TEMP-WORDLIST -- создает временное хранилище и в нем словарь,
     FREE-WORDLIST -- освобождающее хранилище, в котором расположен словарь.
     ORDER выдает вершину контекста справа!
-    SAVE -- вызывает AT-SAVING-BEFORE и AT-SAVING-AFTER
 
     Важно: нельзя освобождать словарь, если он используется; т.е.
     делать FREE-WORDLIST, когда этот словарь в CURRENT или CONTEXT,
@@ -147,9 +146,6 @@ VOC-LIST @ ( voclist-next.old )
 
 ..: AT-PROCESS-STARTING  FORTH-STORAGE MOUNT ;..
 
-: AT-SAVING-BEFORE ... ;
-: AT-SAVING-AFTER ... ;
-
 : CODESPACE-CONTENT ( -- a-addr[+ u1*byte ] u1 | 0 0 )
   STORAGE-ID FORTH-STORAGE <> IF CODESPACE-CONTENT EXIT THEN
   IMAGE-BASE DP @ OVER -
@@ -158,14 +154,14 @@ VOC-LIST @ ( voclist-next.old )
   STORAGE-ID FORTH-STORAGE = IF IMAGE-BASE IMAGE-SIZE +  STORAGE-ID 3 CELLS + ! THEN
   FLUSH-STORAGE
 ;
-: SAVE ( sd.filename -- )
+..: AT-SAVING-BEFORE ( sd.filename -- sd )
   STORAGE-ID FORTH-STORAGE <> ABORT" Current storage is not FORTH-STORAGE"
-  AT-SAVING-BEFORE
-  FLUSH-STORAGE STORAGE-EXTRA 3 CELLS + DUP >R 0! \ сохранить надо с флагом "незанято"
-  SAVE
-  -1 R> !
-  AT-SAVING-AFTER
-;
+  FLUSH-STORAGE
+  FALSE STORAGE-EXTRA 3 CELLS + ! \ clear 'busy' flag
+;..
+..: AT-SAVING-AFTER ( -- )
+  TRUE STORAGE-EXTRA 3 CELLS + ! \ restore 'busy' flag
+;..
 \ Т.к. надо сбросить базовое хранилище перед сохранением; оно должно быть текущим.
 
 

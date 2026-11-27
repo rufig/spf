@@ -405,6 +405,19 @@ S" src\win\spf_pe_save.f"            INCLUDED
 ;
 [THEN]
 
+
+: AT-SAVING-BEFORE ... ;
+: AT-SAVING-AFTER ... ;
+
+VECT SAVE ( sd.filename -- )  \  example: S" MyForthProgram.exe" SAVE
+
+:NONAME ( sd.filename -- )
+  AT-SAVING-BEFORE \ NB: the system's state may be changed
+  ['] (SAVE) CATCH >R
+  AT-SAVING-AFTER \ NB: the system's state should be restored
+  R> THROW
+; TC-IS( SAVE )
+
 : SAVE-WITH-RESERVE ( u.target-dict-unused  sd.filename-executable )
   \ Save the running system to a new executable file.
   \ When starting from the new executable, the system has

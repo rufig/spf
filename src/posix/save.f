@@ -377,7 +377,7 @@ CREATE sections
 ;
 
 \ needs default.ld file placed near spf binary
-: SAVE ( c-addr u -- )
+: (SAVE) ( sd.filename -- )
   ( создание ld скрипта )
   2DUP forth.ld
   ( сохранение наработанной форт-системы в объектном файле ELF )

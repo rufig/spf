@@ -29,7 +29,7 @@ VARIABLE EXPORTS-SIZE
 
 HEX
 
-: SAVE ( c-addr u -- ) \ например S" My Forth Program.exe" SAVE
+: (SAVE) ( sd.filename -- )
   ( сохранение наработанной форт-системы в EXE-файле формата PE - Win32 )
   R/W CREATE-FILE THROW >R
   ModuleName R/O OPEN-FILE-SHARED THROW >R
