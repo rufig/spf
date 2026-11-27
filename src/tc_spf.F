@@ -233,6 +233,22 @@ M\ ' DROP TO DTST
   TC-LIT,
 ;
 
+: TC-SCLIT, ( sd1 -- )
+  \ append the run-time semantics ( -- c-addr2 )
+  \ where the counted string at c-addr2 is equal to the character string sd1
+  CLITERAL-CODE COMPILE,
+  DUP C,
+  DP @ SWAP DUP ALLOT MOVE 0 C,
+;
+
+: TC-SLIT, ( sd1 -- )
+  \ append the run-time semantics ( -- sd2 )
+  \ where the character string sd2 is equal to the character string sd1
+  SLITERAL-CODE COMPILE,
+  DUP C,
+  DP @ SWAP DUP ALLOT MOVE 0 C,
+;
+
 : TC-?BRANCH,
   ?SET
   084 TO J_COD
@@ -602,28 +618,22 @@ ALSO TC-IMM DEFINITIONS PREVIOUS
 \ NB: TC-IMM is absent in the search order
 
 : ."
-  CLITERAL-CODE COMPILE,
-  [CHAR] " PARSE DUP C,
-  DP @ SWAP DUP ALLOT MOVE 0 C,
+  ?COMP
+  [CHAR] " PARSE
+  TC-SCLIT, \ counted string
   (.")-CODE COMPILE,
 ; IMMEDIATE
 
 : SLITERAL  \ 94 STRING
   STATE @ IF
-             SLITERAL-CODE COMPILE,
-             DUP C,
-             DP @ SWAP DUP ALLOT MOVE 0 C,
+             TC-SLIT,
           ELSE
              2DUP + 0 SWAP C!
           THEN
 ; IMMEDIATE
 
 : CLITERAL ( addr -- )
-  STATE @ IF
-            CLITERAL-CODE COMPILE,
-            COUNT DUP C,
-            DP @ SWAP DUP ALLOT MOVE 0 C,
-          THEN
+  STATE @ IF COUNT TC-SCLIT, THEN ( addr | )
 ; IMMEDIATE
 
 : S"   \ 94+FILE
@@ -631,11 +641,7 @@ ALSO TC-IMM DEFINITIONS PREVIOUS
 ; IMMEDIATE
 
 : C"   \ 94 CORE EXT
-  [CHAR] " WORD DUP COUNT NIP 1+
-  DUP ALLOCATE THROW DUP >R SWAP CMOVE R>   \ WORD кладёт строку в HERE :(
-  STATE @
-  IF DUP [ ALSO TC-IMM ] [COMPILE] CLITERAL [ PREVIOUS ] FREE THROW THEN
-
+  TRUE ABORT" Counted string literals are unsupported in TC"
 ; IMMEDIATE
 
 C" SHERE-TAB-CUR" FIND NIP
