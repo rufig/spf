@@ -83,9 +83,6 @@ VECT ACCEPT
   EOLN TYPE
 ;
 
-32 CONSTANT BL ( -- char ) \ 94
-\ char - значение символа "пробел".
-
 : SPACE ( -- ) \ 94
 \ Вывести на экран один пробел.
   BL EMIT

@@ -80,6 +80,9 @@
 ;
 
 
+32 CONSTANT BL ( -- char ) \ 94
+
+
 HEX
 
 CREATE LT 0A0D , \ line terminator

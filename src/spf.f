@@ -257,6 +257,8 @@ S" src/spf_forthproc.f"              INCLUDED
 S" src/spf_floatkern.f"              INCLUDED
 S" src/spf_forthproc_hl.f"           INCLUDED
 
+S" src/lib-string.f"                 INCLUDED
+
 \ ==============================================================
 \ Вектора, значения которых будут определено позже
 
@@ -365,8 +367,6 @@ S" src/compiler/spf_immed_control.f" INCLUDED
 S" src/compiler/spf_immed_loop.f"    INCLUDED
 S" src/compiler/spf_modules.f"       INCLUDED
 S" src/compiler/spf_inline.f"        INCLUDED
-
-S" src/lib-string.f"                 INCLUDED
 
 \ ==============================================================
 \ Окружение (environment).
