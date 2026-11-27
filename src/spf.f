@@ -384,14 +384,6 @@ S" src\win\spf_win_envir.f"          INCLUDED
 S" src\win\spf_win_defwords.f"       INCLUDED
 S" src\win\spf_win_mtask.f"          INCLUDED
 S" src\win\spf_win_cgi.f"            INCLUDED
-
-\ Сохранение системы в exe-файле.
-
-S" src\win\spf_pe_save.f"            INCLUDED
-: DONE
-  CR ." DONE"
-  S" src/done.f" INCLUDED
-;
 [THEN]
 
 S" src/spf_error_decoding.f" INCLUDED
@@ -400,10 +392,17 @@ S" src/spf_error_decoding.f" INCLUDED
 \ Инициализация переменных, startup
 S" src/spf_init.f"                   INCLUDED
 
-TARGET-POSIX [IF]
 \ ==============================================================
 \ Сохранение системы в exe-файле.
+
+TARGET-POSIX [IF]
 S" src/posix/save.f"                 INCLUDED
+[ELSE]
+S" src\win\spf_pe_save.f"            INCLUDED
+: DONE
+  CR ." DONE"
+  S" src/done.f" INCLUDED
+;
 [THEN]
 
 : SAVE-WITH-RESERVE ( u.target-dict-unused  sd.filename-executable )
@@ -478,7 +477,7 @@ FINISH-XMLHELP
 [THEN]
 
 TARGET-POSIX [IF]
-S" src/spf4.o" XSAVE
+S" src/spf4.o" XSAVE ( never ) \ NB: it does not return control
 [ELSE]
 \ на стеке - token слова INIT целевой системы, запускаем её для
 \ того чтобы она сама себя сохранила в spf37x.exe выполнением слова DONE,

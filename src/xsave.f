@@ -81,7 +81,7 @@ S" src/elf.f" INCLUDED
 ;
 
 
-: XSAVE ( c-addr u -- )
+: XSAVE ( sd.filename -- never )
   ( сохранение наработанной форт-системы в объектном файле ELF )
   R/W CREATE-FILE THROW TO h
   elf-header header-size >elf
@@ -101,5 +101,6 @@ S" src/elf.f" INCLUDED
   dl-second .dltable# >elf
   dl-second-strtab .dlstrings# >elf
   h CLOSE-FILE THROW
+  ." DONE The system's intermediate ELF file has been saved" CR
   BYE
 ;
