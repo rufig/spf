@@ -75,12 +75,12 @@ This program is expected to be compiled on a system where upper and lower
 cases are equivalent.  A conversion to uppercase may be required to make
 this program portable to your FORTH system.
 
-The words DEFER, DEFER@ and IS, as used in this program, are substantially
+The words DEFER, ACTION-OF and IS, as used in this program, are substantially
 the same as the standard code stream:
 ``: NOOP ;
 : DEFER CREATE ['] NOOP , DOES> @ EXECUTE ;
-: DEFER@ ' >BODY STATE @ IF POSTPONE LITERAL POSTPONE @ ELSE @ THEN ; IMMEDIATE
-: IS ' STATE @ IF POSTPONE LITERAL POSTPONE ! ELSE ! THEN ; IMMEDIATE''
+: ACTION-OF '  >BODY STATE @ IF POSTPONE LITERAL POSTPONE @ ELSE @ THEN ; IMMEDIATE
+: IS '  >BODY STATE @ IF POSTPONE LITERAL POSTPONE ! ELSE ! THEN ; IMMEDIATE''
 
 The word +TO, as used in this program, is intended to add the number on the
 stack to the stored value of the VALUE following it in the code stream.  If
