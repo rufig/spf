@@ -10,18 +10,18 @@
 
 S" lib/include/ansi.f" INCLUDED
 
+[UNDEFINED] SEE [IF]
 MODULE: disasm-voc
-  REQUIRE-WORD SEE            lib/ext/disasm.f
+  INCLUDE lib/ext/disasm.f
 EXPORT
   SYNONYM VOCS VOCS
-ALSO DISASSEMBLER
-  : SEE-CODE-WITHIN ( addr1 addr2 -- )  REST-AREA ;
-  : DUMP-CODE ( addr u -- ) OVER + SEE-CODE-WITHIN ;
-  : SEE-XT ( xt -- )  DUP FIND-REST-END ( xt addr|0 )  ['] SEE-CODE-WITHIN CATCH IF 2DROP THEN ;
-  : SEE-NAME ( nt -- )  NAME> SEE-XT ;
-  : SEE ( "wordname" -- )  TAKE-NAME SEE-NAME ;
-PREVIOUS
+  SYNONYM SEE-CODE-WITHIN SEE-CODE-WITHIN ( addr1 addr2 -- )
+  SYNONYM DUMP-CODE DUMP-CODE ( c-addr u -- )
+  SYNONYM SEE-XT SEE-XT ( xt -- )
+  SYNONYM SEE-NAME SEE-NAME ( nt -- )
+  SYNONYM SEE SEE ( "wordname" -- )
 ;MODULE
+[THEN]
 
 
 REQUIRE-WORD FCONSTANT      lib/include/float2.f

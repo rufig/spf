@@ -1580,11 +1580,13 @@ DEFER REST-AREA
     DUP HERE U> 0=  HERE 1- AND REST-AREA
 ;
 
-: SEE       ( "name" -- )
-    TAKE-NAME>XT DUP FIND-REST-END ( xt addr2|0 )
-    ['] REST-AREA CATCH ( 2*x ior\0 | 0 )
-    IF 2DROP THEN
-;
+
+: SEE-CODE-WITHIN ( addr1 addr2|0 -- )  REST-AREA ;
+: DUMP-CODE ( addr u -- ) OVER + SEE-CODE-WITHIN ;
+: SEE-XT ( xt -- )  DUP FIND-REST-END ( xt addr|0 )  ['] SEE-CODE-WITHIN CATCH IF 2DROP THEN ;
+: SEE-NAME ( nt -- )  NAME> SEE-XT ;
+
+: SEE ( "wordname" -- )  TAKE-NAME SEE-NAME ;
 
 PREVIOUS
 
