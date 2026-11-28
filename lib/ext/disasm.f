@@ -29,20 +29,24 @@ REQUIRE CASE lib/ext/case.f
 \ REQUIRE WITHIN lib\include\core-ext.f
 REQUIRE NextNFA lib/ext/vocs.f
 
-: DEFER VECT ;
+REQUIRE DEFER lib/include/defer.f
 
-: DUP>R R> OVER >R >R ;
+: DUP>R ( -- ) \ Run-Time ( S: x1 -- x1 ; R: -- x1 )
+  ?COMP  POSTPONE DUP  POSTPONE >R
+; IMMEDIATE
 
+[UNDEFINED] UMAX [IF]
 : UMAX ( D1 D2  -- FLAG )
    2DUP U< IF NIP ELSE DROP THEN ;
+[THEN]
 
+[UNDEFINED] TAKE-NAME>XT [IF]
+SYNONYM TAKE-NAME>XT '
+[THEN]
 
 80 CONSTANT MAXSTRING
 
 255 CONSTANT MAXCOUNTED   \ maximum length of contents of a counted string
-
-: 0X  BASE @ HEX >R BL WORD ?LITERAL
-      R> BASE ! ; IMMEDIATE
 
 : "CLIP"        ( a1 n1 -- a1 n1' )   \ clip a string to between 0 and MAXCOUNTED
                 MAXCOUNTED MIN 0 MAX ;
@@ -138,7 +142,8 @@ CREATE S-BUF MAXSTRING ALLOT
 : (.S")         ( addr len -- )
                 S-BUF +PLACE ;
 
-: .S"           ( 'TEXT' -- )
+: .S"           ( "ccc<quot>" -- ) \ Run-time ( -- )
+                ?COMP
                 [CHAR] " PARSE
                 POSTPONE SLITERAL
                 POSTPONE (.S")  ; IMMEDIATE
@@ -174,7 +179,7 @@ CREATE S-BUF MAXSTRING ALLOT
                 THEN
                 ;
 
-' ?.NAME>S TO SHOW-NAME
+' ?.NAME>S IS SHOW-NAME
 
 \ 32 CONSTANT COMMENT-COL
 
@@ -298,7 +303,7 @@ CREATE S-BUF MAXSTRING ALLOT
     DROP EXIT
   ENDCASE
   .S" BYTE PTR "
-  \ Note: `MVX` (0F B6/B7) checks by itself if the "BYTE PTR" operator is needed
+  \ Note: `MVX` (0F B6/B7) checks by itself whether the "BYTE PTR" operator is needed
   \ for the source memory address (the second operand).
 ;
 
@@ -1347,7 +1352,7 @@ STR SCS SCAS
 
 \ -------------------- OPCODE TABLE --------------------
 
-: OPS 0x10 0 DO ' , LOOP ;
+: OPS 0x10 0 DO TAKE-NAME>XT , LOOP ;
 
 
 CREATE OP-TABLE2
@@ -1568,15 +1573,17 @@ OPS  LOK ??? RPZ REP  HLT CMC F6. F6.  CLC STC CLI STI  CLD STD FE. FF.  \ F
                 REPEAT  2DROP ." END-CODE  "
                 ;
 
-VECT REST-AREA
-' (REST-AREA) TO REST-AREA
+DEFER REST-AREA
+' (REST-AREA) IS REST-AREA
 
 : REST ( addr -- )
     DUP HERE U> 0=  HERE 1- AND REST-AREA
 ;
 
 : SEE       ( "name" -- )
-    ' DUP FIND-REST-END ['] REST-AREA CATCH DROP
+    TAKE-NAME>XT DUP FIND-REST-END ( xt addr2|0 )
+    ['] REST-AREA CATCH ( 2*x ior\0 | 0 )
+    IF 2DROP THEN
 ;
 
 PREVIOUS
