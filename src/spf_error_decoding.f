@@ -20,7 +20,7 @@
 ;
 
 
-\ Properties of the "SPF.ERR" file
+\ Properties of the "lib/SPF.ERR" file
 : ERR-CATALOG-LANGUAGE ( -- sd ) S" ru" ;
 : ERR-CATALOG-ENCODING ( -- sd ) S" ibm866" ;
 
@@ -31,13 +31,13 @@
 ;
 
 : SELECTED-ERR-CATALOG ( -- sd.filename )
+  S" SPF.ERR" +ModuleDirNameExists IF EXIT THEN 2DROP
   ERR-CATALOG-ACCEPTED IF
     S" lib/SPF.ERR"
   ELSE
     S" lib/SPF.eng.ERR"
   THEN
-  +ModuleDirNameExists IF EXIT THEN
-  S" lib/" SUBSTRING-AFTER +ModuleDirName
+  +ModuleDirName
 ;
 
 : DECODE-ERROR ( n u -- c-addr u )
