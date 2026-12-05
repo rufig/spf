@@ -1,48 +1,61 @@
 \ Справка к сп-форту. После подключения наберите HELP
 
-REQUIRE [IF] lib/include/tools.f
+REQUIRE-WORD [IF] lib/include/tools.f
+REQUIRE-WORD OFF  lib/ext/onoff.f
 
-USER HelpWord-A
-USER HelpWord-U
-USER ?HelpFound
-USER ?HelpGroup
-USER HelpCounter
-USER ?Topic
 
-: ***g: 0 PARSE 2DROP ;
+LOCALE-ENCODING ERR-CATALOG-ENCODING STRING-EQUALS INVERT [IF]
+  .(  File: ) SOURCE-FILE-PATH TYPE CR
+  .(  WARNING: The locale encoding does not match the help file encoding.) CR
+  .(  WARNING: Only English help is available.) CR
+[THEN]
+
+
+MODULE: SupportForHelp
+
+USER-CREATE SlotHelpWord   2 CELLS USER-ALLOT
+USER SlotHelpFound
+USER SlotHelpGroup
+USER SlotHelpCounter
+USER SlotTopic
+
+: ***g: ( "ccc" -- )  ['] \ EXECUTE ;   \ skip the line
 
 : Omit***
     BEGIN
-       TIB 4 S" *** " COMPARE
-       DUP 0= IF REFILL ELSE 0 THEN 0= OR
+       SOURCE S" *** " STARTS-WITH INVERT IF EXIT THEN
+       REFILL INVERT
     UNTIL
 ;
 
 : While*** ( f -- )
+  \ If the flag is false, all input lines up to (but not including)
+  \ a line starting with "***" are skipped, otherwise they are displayed.
   BEGIN
-    REFILL DUP 0= IF SOURCE 0 FILL THEN
+    REFILL
   WHILE
-    ?HelpGroup @ IF Omit*** FALSE ?HelpGroup ! THEN
-    TIB 3 S" ***" COMPARE 0= IF DROP EXIT THEN
+    SlotHelpGroup @ IF Omit*** SlotHelpGroup OFF THEN
+    SOURCE S" ***" STARTS-WITH IF DROP EXIT THEN
     DUP IF CR SOURCE TYPE
-              HelpCounter @
-              15 > IF HelpCounter 0! CR ." more?" KEY
+              SlotHelpCounter @
+              15 > IF SlotHelpCounter 0! CR ." more?" KEY
                       DUP [CHAR] q =
                       OVER [CHAR] Q = OR
                       SWAP 27 = OR IF -1 THROW THEN
                    THEN
-           HelpCounter 1+!
+           SlotHelpCounter 1+!
         THEN
-  REPEAT R> 2DROP
+  REPEAT DROP
+  ['] \ EXECUTE  \ skip the last line content in the input source
 ;
 
 : ***
-   NextWord HelpWord-A @ HelpWord-U @
-   COMPARE 0= DUP
-   IF   TRUE ?HelpFound !
-        TRUE ?HelpGroup !
-   THEN
-   While***
+  PLUCK-LEXEME SlotHelpWord 2@ STRING-EQUALS
+  DUP IF
+    SlotHelpFound ON
+    SlotHelpGroup ON
+  THEN
+  While***
 ;
 
 : TO-UPPER ( addr u -- addr u )
@@ -59,27 +72,36 @@ USER ?Topic
    LOOP
 ;
 
-: (HELP) ( "name" -- )
-   ?HelpFound 0!
-   HelpCounter 0!
-   NextWord TUCK HEAP-COPY HelpWord-A !
-   HelpWord-U !
-   S" help.fhlp" +ModuleDirName
-   ['] INCLUDE-PROBE CATCH IF DROP THEN DROP
-   ?HelpFound @ 0=
-   IF \ Попробуем capital letters
-     HelpWord-A @ HelpWord-U @ TO-UPPER
-     NIP HelpWord-U !
-     S" help.fhlp" +ModuleDirName
-     ['] INCLUDE-PROBE CATCH IF DROP THEN DROP
-   THEN POSTPONE \
-   HelpWord-A @ FREE THROW
-   ?HelpFound @ 0= IF ." В справке не найдено..." CR THEN
+: (RENDERED-HELP) ( -- flag )
+  COMPILATION ( flag ) ABORT" Only for interpretation"
+  SlotHelpFound OFF
+  SlotHelpCounter OFF
+  S" help.fhlp" +ModuleDirNameExists INVERT IF 2DROP
+  S" spf4root/help.fhlp" +ModuleDirNameExists INVERT IF ( sd.filename )
+    ."  ERROR: help file is not found: " TYPE CR
+    ABORT
+  THEN THEN ( sd.filename )
+  ALSO SupportForHelp
+    ['] INCLUDED CATCH
+  PREVIOUS
+    THROW
+  SlotHelpFound @
 ;
 
-: HELP  ?Topic 0! (HELP) ;
+: (HELP) ( "name" -- )
+  PLUCK-LEXEME  SlotHelpWord 2!
+  (RENDERED-HELP) IF EXIT THEN
+  \ Try in capital letters
+  SlotHelpWord 2@ TO-UPPER  SlotHelpWord 2!
+  (RENDERED-HELP)
+  INVERT IF ." Not found in the help" CR THEN
+;
+
+EXPORT
+
+: HELP  SlotTopic OFF (HELP) ;
 : help HELP ;
-: TOPIC TRUE ?Topic ! (HELP) ;
+: TOPIC SlotTopic ON (HELP) ;
 : topic TOPIC ;
 
 
@@ -88,4 +110,6 @@ USER ?Topic
   50 0 DO CR LOOP
 ;
 
-.( Type HELP for help) CR
+;MODULE
+
+.( Type "help <wordname>" for help) CR

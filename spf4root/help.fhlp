@@ -1,14 +1,27 @@
 \ —юда можно подключать ваши справочные файлы!
 
-?Topic @ [IF]
+LOCALE-ENCODING ERR-CATALOG-ENCODING STRING-EQUALS INVERT [IF]
+\ Fallback to ASCII files only
 
-S" docs\help\SPForth.ftpc"  INCLUDED
-S" docs\help\OPT.FTPC"  INCLUDED
+S" docs/help/ANSFth94.fhlp" INCLUDED
+
 [ELSE]
 
-S" docs\help\ANSFth94.fhlp" INCLUDED
-S" docs\help\SPForth.fhlp"  INCLUDED
-S" docs\help\mak.fhlp" INCLUDED
-S" docs\help\opt.fhlp" INCLUDED
+SlotTopic @ [IF]
 
+S" docs/help/SPForth.ftpc"  INCLUDED
+S" docs/help/OPT.FTPC"  INCLUDED
+[ELSE]
+
+LOCALE-LANGUAGE S" ru" STRING-EQUALS [IF]
+S" docs/help/ANS94ru.fhlp" INCLUDED
+[ELSE] \ Fallback to the English variant
+S" docs/help/ANSFth94.fhlp" INCLUDED
+[THEN]
+
+S" docs/help/SPForth.fhlp"  INCLUDED
+S" docs/help/mak.fhlp" INCLUDED
+S" docs/help/OPT.FHLP" INCLUDED
+
+[THEN]
 [THEN]
