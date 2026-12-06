@@ -207,6 +207,13 @@ END-CODE
 : IS-NAME-VOC ( nt -- flag )
   NAME>F C@ &VOC AND 0<>
 ;
+: IS-NAME-ORDINARY ( nt -- flag )
+  \ Rationale: In a standard program, the fact that a word is not "immediate"
+  \ does not necessarily mean that it is "ordinary". Therefore, a separate method
+  \ is required to check whether a name token is for an ordinary word.
+  IS-NAME-IMMEDIATE INVERT
+  \ IS-NAME-HIDDEN INVERT AND \ Not required, since a standard program cannot access a hidden word.
+;
 \ Names for words that return a value (not a proper flag)
 \   NAME>IMMEDIATE ( nt -- 0 | x.bit\0 )
 \   NAME>VOC ( nt -- 0 | x.bit\0 )
