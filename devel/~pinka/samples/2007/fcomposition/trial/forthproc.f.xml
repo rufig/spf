@@ -36,7 +36,7 @@ RP+            RP+!           RALLOT         (RALLOT)       RFREE
 
 R>             >R             RDROP          ?DUP           NDROP
 
-EXECUTE        EXIT           CATCH          THROW          ABORT
+EXECUTE                       CATCH          THROW          ABORT
 
 B!             B@             ALIGNED
 CELL-!         CELL+!

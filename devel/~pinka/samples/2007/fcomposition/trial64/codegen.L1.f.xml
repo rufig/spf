@@ -46,6 +46,10 @@
 <alias name="(CONCEIVE)"    word="(CONCEIVE)"/>
 <alias name="(BIRTH)"       word="(BIRTH)"/>
 
+<comment>
+  TODO: code generators for basic R-words (words that access the rstack).
+</comment>
+
 </export></wordlist>
 
 </forth>

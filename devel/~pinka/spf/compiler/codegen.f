@@ -97,6 +97,9 @@ S" xt.immutable.f" Included
   CS> ZBRANCH,
 ;
 
+\ TODO: If R-words use a real return stack, their support must also be implemented in the code generator,
+\ to ensure that `compile,` is equivalent to `postpone literal postpone execute`.
+
 WARNING @ WARNING 0!
 
 : SLIT, ( addr u -- ) \ снятие ограничения длины в 255

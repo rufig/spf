@@ -61,4 +61,9 @@
   RET,
 </def>
 
+
+<comment>
+  TODO: code generators for basic R-words (words that access the rstack).
+</comment>
+
 </forth>
