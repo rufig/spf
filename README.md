@@ -32,6 +32,9 @@ It terminates if an unhandled exception occurs during command-line processing.
 Use the command-line option `--force-repl` (or `-f`) to run REPL anyway.
 Use `--batch` (or `-b`) to terminate the system on any unhandled exception.
 
+Use the option `--case-sensitive` (or `-s`) to enter case-sensitive mode,
+`--ignore-case` (or `-i`) to leave case-sensitive mode.
+
 ## Some useful links
 
   - A set of documentaion files in [/docs/](https://github.com/rufig/spf/tree/master/docs), particularly:

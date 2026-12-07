@@ -71,3 +71,13 @@ synonym -f --force-repl
 
 option-forcerepl-id disable-option \ spf4e will terminate on error in the command-line
 \ NB: `SAVE` will inherit the current value of `option-flags`.
+
+
+options-wl dup push-order exchange-complist ( wid.prev )
+
+: --case-sensitive ( -- ) enter-sensitivity-mode ;
+: --ignore-case ( -- ) leave-sensitivity-mode ;
+synonym -s --case-sensitive
+synonym -i --ignore-case
+
+( wid.prev ) exchange-complist drop  drop-order
