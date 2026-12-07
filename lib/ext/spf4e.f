@@ -59,3 +59,15 @@ synonym filename-exists file-exist
   2dup filename-exists if exit then -38 throw \ "non-existent file"
 ; is find-fullname \ spf4-specific
 
+
+options-wl dup push-order exchange-complist ( wid.prev )
+
+: --force-repl ( -- ) option-forcerepl-id enable-option  option-batchrepl-id disable-option ;
+: --batch ( -- ) option-batchrepl-id enable-option  option-forcerepl-id disable-option ;
+synonym -b --batch
+synonym -f --force-repl
+
+( wid.prev ) exchange-complist drop  drop-order
+
+option-forcerepl-id disable-option \ spf4e will terminate on error in the command-line
+\ NB: `SAVE` will inherit the current value of `option-flags`.

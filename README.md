@@ -19,10 +19,18 @@ native code for Windows and Linux platforms.
 
 The command line arguments may contain file names and Forth code to evaluate:
 ```shell
-spf4e myprogram.fth 2 3 + . bye
+spf4 myprogram.fth 2 3 + . BYE
 ```
 
+#### Extendent executable
 
+`spf4e` starts in case-insensitive mode (for ASCII only).
+```shell
+spf4e myprogram.fth 2 3 + . bye
+```
+It terminates if an unhandled exception occurs during command-line processing.
+Use the command-line option `--force-repl` (or `-f`) to run REPL anyway.
+Use `--batch` (or `-b`) to terminate the system on any unhandled exception.
 
 ## Some useful links
 
