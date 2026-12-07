@@ -15,56 +15,17 @@
 ;
 
 
-WORDLIST DUP >VIRT CONSTANT ENVIRONMENT-WORDLIST
-  ( wid ) \ запишем адрес имени словаря
-  LATEST-NAME NAME>CSTRING SWAP VOC-NAME!
-
-: (ENVIR?) ( addr u -- false | i*x true )
-   BEGIN
-     REFILL
-   WHILE
-     2DUP PARSE-NAME COMPARE
-     0= IF 2DROP INTERPRET TRUE EXIT THEN
-   REPEAT 2DROP FALSE
-;
-
-: ENVIRONMENT? ( c-addr u -- false | i*x true ) \ 94
-\ c-addr и u - адрес и длина строки, содержащей ключевое слово
-\ для запроса атрибутов присутствующего окружения.
-\ Если системе запрашиваемые атрибуты неизвестны, возвращается флаг
-\ "ложь", иначе "истина" и i*x - запрашиваемые атрибуты определенного
-\ в таблице запросов типа.
+: HOST-ENVIRONMENT? ( sd.varname -- sd.value true | false )
+  \ TODO: ensure that an ASCIIZ string is passed to the external call.
   OVER 1 <( )) getenv ?DUP IF NIP NIP ASCIIZ> TRUE EXIT THEN
-
-  \ расширение spf370: если в windows environment есть
-  \ запрашиваемая строка, то возвращаем её - c-addr u true
-
-  2DUP ENVIRONMENT-WORDLIST
-  SEARCH-WORDLIST IF NIP NIP EXECUTE TRUE EXIT THEN
-
-  S" lib/ENVIR.SPF" +ModuleDirName 2DUP FILE-EXIST 0=
-  IF
-    2DROP
-    S" ENVIR.SPF" +ModuleDirName
-  THEN
-
-  R/O OPEN-FILE-SHARED 0=
-  IF  DUP >R
-      ['] (ENVIR?) ['] RECEIVE-WITH EXECUTE-INTERPRETING  ( ior2 )  \ TODO: it must not depend on the search order
-      R> CLOSE-FILE THROW
-      ( i*x true 0 | false 0 | ior2\0 ) THROW  ( i*x true | false )
-  ELSE
-    2DROP DROP 0 THEN
+  2DROP FALSE \ TODO: this definition should be refactored later
 ;
 
-: ENVIRONMENT-STRING? ( sd.name -- sd.value true | false )
+: HOST-ENVIRONMENT-STRING? ( sd.name -- sd.value true | false )
   \ sd.value is a non-empty trimmed character string
-  DEPTH 2 - >R ENVIRONMENT? INVERT IF RDROP FALSE EXIT THEN
-  DEPTH R> - DUP 2 <> IF 0 ?DO DROP LOOP FALSE EXIT THEN DROP \ TODO: use `NDROP` once it is available
-  ( c-addr u )
-  DUP 1 65535 WITHIN IF TRIM-STRING DUP IF TRUE EXIT THEN THEN
-  2DROP FALSE
+  HOST-ENVIRONMENT? IF TRIM-STRING DUP IF TRUE EXIT THEN 2DROP THEN FALSE
 ; \ The same implementation as in "../win/spf_win_envir.f"
+
 
 : (NORMALIZE-ENCODING) ( sd.encoding -- sd.normalized | sd.encoding )
   S" 1251"    STRING-CONTAINS?  IF S" windows-1251"   EXIT THEN
@@ -77,15 +38,15 @@ WORDLIST DUP >VIRT CONSTANT ENVIRONMENT-WORDLIST
 ;
 
 : (LOCALE-ENCODING) ( -- sd.value | 0 0 )
-  S" LC_ALL"      ENVIRONMENT-STRING? IF EXIT THEN
-  S" LC_CTYPE"    ENVIRONMENT-STRING? IF EXIT THEN
-  S" LANG"        ENVIRONMENT-STRING? IF EXIT THEN
+  S" LC_ALL"      HOST-ENVIRONMENT-STRING? IF EXIT THEN
+  S" LC_CTYPE"    HOST-ENVIRONMENT-STRING? IF EXIT THEN
+  S" LANG"        HOST-ENVIRONMENT-STRING? IF EXIT THEN
   0 0
 ;
 : (LOCALE-LANGUAGE) ( -- sd.value | 0 0 )
-  S" LC_ALL"      ENVIRONMENT-STRING? IF EXIT THEN
-  S" LC_MESSAGES" ENVIRONMENT-STRING? IF EXIT THEN
-  S" LANG"        ENVIRONMENT-STRING? IF EXIT THEN
+  S" LC_ALL"      HOST-ENVIRONMENT-STRING? IF EXIT THEN
+  S" LC_MESSAGES" HOST-ENVIRONMENT-STRING? IF EXIT THEN
+  S" LANG"        HOST-ENVIRONMENT-STRING? IF EXIT THEN
   0 0
 ;
 

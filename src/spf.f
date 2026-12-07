@@ -393,11 +393,13 @@ S" src/compiler/spf_inline.f"        INCLUDED
 
 TARGET-POSIX [IF]
 S" src/posix/envir.f"                INCLUDED
+S" src/spf_envir.f"                  INCLUDED
 S" src/posix/defwords.f"             INCLUDED
 S" src/posix/mtask.f"                INCLUDED
 S" src/win/spf_win_cgi.f"            INCLUDED
 [ELSE]
 S" src\win\spf_win_envir.f"          INCLUDED
+S" src/spf_envir.f"                  INCLUDED
 S" src\win\spf_win_defwords.f"       INCLUDED
 S" src\win\spf_win_mtask.f"          INCLUDED
 S" src\win\spf_win_cgi.f"            INCLUDED
