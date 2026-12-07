@@ -348,7 +348,7 @@ VECT PROCESS-ERR ( ior -- ior ) \ обработать ошибку трансл€ции (файла).
 ;
 ' PROCESS-ERR1 ' PROCESS-ERR TC-VECT!
 
-: RECEIVE-WITH-XT  ( i*x fileid.source 0|xt.readline xt.translate -- j*x ior )
+: RECEIVE-WITH-XT  ( i*x fileid.source 0|xt.readline xt.translate -- i*x ior\0 | j*x 0 )
 \ сохранить спецификации входного потока
 \ установить входной поток на source, слово дл€ чтени€ строки в source-xt
 \ выполнить xt
@@ -362,7 +362,7 @@ VECT PROCESS-ERR ( ior -- ior ) \ обработать ошибку трансл€ции (файла).
   NR> RESTORE-SOURCE
 ;
 
-: RECEIVE-WITH  ( i*x fileid.source xt.translate -- j*x ior )
+: RECEIVE-WITH  ( i*x fileid.source xt.translate -- i*x ior\0 | j*x 0 )
 \ сохранить спецификации входного потока
 \ установить входной поток на source, выполнить xt
 \ восстановить спецификации входного потока

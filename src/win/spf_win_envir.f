@@ -37,8 +37,9 @@ WORDLIST DUP >VIRT CONSTANT ENVIRONMENT-WORDLIST
 
   R/O OPEN-FILE-SHARED 0=
   IF  DUP >R
-      ['] (ENVIR?) RECEIVE-WITH  IF 0 THEN
+      ['] (ENVIR?) ['] RECEIVE-WITH EXECUTE-INTERPRETING  ( ior|0 )  \ TODO: it must not depend on the search order
       R> CLOSE-FILE THROW
+      ( i*x true 0 | false 0 | ior2\0 ) THROW  ( i*x true | false )
   ELSE
     2DROP DROP 0 THEN
 ;
