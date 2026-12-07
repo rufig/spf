@@ -30,6 +30,7 @@
 + "REQUIRED-WORD" "REQUIRE-WORD" - synonyms for "REQUIRED" and "REQUIRE" to avoid conflict with Forth-2012
 + "SAVE-WITH-RESERVE" - save the system with a specified unused dictionary data space in the new executable file
 + "src/lib-string.f" - a number of well-known string-handling functions are now available in the kernel
++ API to support the batch mode and termination on error in the commandline; the `OPTIONS-WL` wordlist for options (empty).
 
 libs:
 ! lib/ext/locals.f - a definition with locals was invisible for "IMMEDIATE"

@@ -20,6 +20,18 @@ VECT <MAIN>
 VECT ?LITERAL
 VECT ?SLITERAL
 
+
+1 VALUE option-flags
+\ NB: `SAVE` will save the current state of `option-flags`; reset it before `SAVE`.
+\ DataType( option-id <: x )
+1 0 LSHIFT CONSTANT option-forcerepl-id \ `quit` to Forth anyway, enabled by default (for backward compatibility)
+1 1 LSHIFT CONSTANT option-batchrepl-id \ terminate process on the first unhandled exception in `QUIT`
+: is-option-enabled ( option-id -- flag ) option-flags AND 0<> ;
+: is-option-disabled ( option-id -- flag ) option-flags AND 0= ;
+: enable-option ( option-id -- ) option-flags OR  TO option-flags ;
+: disable-option ( option-id -- ) INVERT option-flags AND  TO option-flags ;
+
+
 : DEPTH ( -- +n ) \ 94
 \ +n - число одинарных ячеек, находящихся на стеке данных перед
 \ тем как туда было помещено +n.
@@ -302,11 +314,12 @@ VARIABLE   &INTERPRET
     \ А иначе, при неуспешном чтении они останутся без изменений и будут указывать на мусор
     LEAVE-COMPILATION \ (if any)
     ['] MAIN1 CATCH         DUP SOURCE NIP 2>R
-    ['] ERROR CATCH DROP    2R> 0= IF HALT THEN DROP
+    ['] ERROR CATCH DROP    2R> 0= IF 4 HALT THEN ( ior )  \ see-also `ERR-EXIT`
     \ Пустой входной буфер здесь говорит о том, что исключение произошло
     \ при выполении REFILL (а не INTERPRET). Чтобы избежать бесконечного цикла,
     \ в этой ситуации делается завершение процесса с кодом исключения.
     \ testcase: H-STDIN CLOSE-FILE . CR
+    option-batchrepl-id is-option-enabled IF ( ior ) -1 = IF 1 ELSE 3 THEN HALT THEN
  (  R0 @ RP! \ стек не сбрасываем, т.к. это за нас делает CATCH :)
     S0 @ SP! \ стек    сбрасываем, т.к. OPTIONS может оставить значения :(
   AGAIN

@@ -152,8 +152,14 @@ TARGET-POSIX [IF]
 : TITLE  CGI? @ 0=  ?GUI 0= AND COMMANDLINE-OPTIONS NIP 0= AND IF (TITLE) THEN ;
 ' TITLE ' MAINX TC-ADDR!
 
+
+WORDLIST DUP >VIRT VALUE OPTIONS-WL  LATEST-NAME NAME>CSTRING SWAP VOC-NAME! \ FIX-WID-CSTRING
+
 : (OPTIONS) ( -- )
-  ['] INTERPRET CATCH PROCESS-ERR THROW
+  OPTIONS-WL PUSH-ORDER
+  ['] INTERPRET CATCH
+  ORDER-TOP OPTIONS-WL = IF DROP-ORDER THEN
+  PROCESS-ERR THROW
 ;
 : OPTIONS ( -> ) \ интерпретировать командную строку
   COMMANDLINE-OPTIONS TUCK HEAP-COPY SWAP ['] (OPTIONS) EVALUATE-WITH
@@ -205,7 +211,11 @@ TRUE VALUE SPF-INIT?
   SPF-INIT?
   IF
     ['] SPF-INI ERR-EXIT
-    ['] OPTIONS CATCH ERROR \ продолжить не смотря на ошибку
+    ['] OPTIONS CATCH DUP IF ( ior )
+      DUP -1 <> IF DUP ERROR THEN \ NB: `ABORT` must not display any message
+      option-forcerepl-id is-option-disabled IF ( ior ) -1 = IF 1 ELSE 2 THEN HALT THEN
+      \ See-also: https://github.com/ForthHub/discussion/discussions/185#discussioncomment-11196335
+    THEN ( ior|0 ) DROP
   THEN
   CGI? @ 0= POST? @ OR IF ['] <MAIN> ERR-EXIT THEN
   BYE
