@@ -4,16 +4,16 @@
      xmlns:r="http://forth.org.ru/ForthML/Rules/"
 >
 
-<def name="import-word" ds=" addr u -- ">
+<def name="import-word" ds=" sd.name -- ">
   <rem> Only an ordinary word must be imported; otherwise, an error must be thrown. </rem>
-  2DUP FORTH-WORDLIST::FIND-NAME <rem ds=" nt|0 "/>
+  2DUP FORTH-WORDLIST::FIND-NAME <rem ds=" sd.name nt|0 "/>
   DUP <unless> DROP SPACE TYPE <emit-line> - undefined word on the host side</emit-line> -13 THROW </unless>
   DUP IS-NAME-ORDINARY <if><rem> an ordinary word </rem>
     NAME> NAMING
     <exit/>
   </if>
   DROP SPACE TYPE <emit-line> - cannot import an unordinary word</emit-line>
-  ABORT
+  -32 THROW \ invalid name argument
 </def>
 
 <def name="import-words-all" ds=" addr u -- ">
