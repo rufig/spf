@@ -35,10 +35,16 @@ VECT ?SLITERAL
 : LEAVE-COMPILATION ( -- ; Compilation: flag -- false ) FALSE STATE ! ;
 
 : EXECUTE-COMPILING ( any1 xt -- any2 )
-  \ ( Compilation: false -- false  |  Compilation: true -- flag )
+  \ ( Compilation: false -- false  ;;  Compilation: true -- flag )
   \ xt ( any1 -- any2 ; Compilation: true -- flag )
   COMPILATION IF  EXECUTE EXIT  THEN
   ENTER-COMPILATION  EXECUTE  LEAVE-COMPILATION
+;
+: EXECUTE-INTERPRETING ( any1 xt -- any2 )
+  \ ( Compilation: true -- true  ;;  Compilation: false -- flag )
+  \ xt ( any1 -- any2 ; Compilation: false -- flag )
+  COMPILATION INVERT IF  EXECUTE EXIT  THEN
+  LEAVE-COMPILATION  EXECUTE  ENTER-COMPILATION
 ;
 
 : ?COMP ( -> )
