@@ -81,3 +81,34 @@ synonym -s --case-sensitive
 synonym -i --ignore-case
 
 ( wid.prev ) exchange-complist drop  drop-order
+
+
+align here bl c, 0 c, here over - 2constant posix-param-prefix
+
+: take-sliteral ( "ccc" -- sd.string )
+  source-following posix-param-prefix starts-with if
+    \ see `(PREPARE-COMMANDLINE-OPTIONS)` in "src/posix/envir.f"
+    0 parse 2drop  0 parse  exit
+  then
+  take-lexeme  ( sd.lexeme[ c-addr u\0 ] )
+  over c@  ( sd.lexeme pchar.first )
+  dup [char] " <> if
+  dup [char] ' <> if
+    drop exit  \ return a whitespace delimited string
+  then then  ( sd.lexeme pchar.first )
+  >r  1 /string \ skip the first char that is a delimiter
+  ( sd.head )
+  dup if ( sd.head[ c-addr u\0 ] )
+  over c@ r@ = if \ a string literal without whitespaces like "foobar"
+    1- rdrop exit
+  then then  ( sd.head )
+  drop  r> parse  drop  over -
+;
+
+options-wl dup push-order exchange-complist ( wid.prev )
+
+: --include ( any "ccc" -- any ) take-sliteral included ;
+: --eval ( any "ccc" -- any ) take-sliteral evaluate ;
+synonym -e --eval
+
+( wid.prev ) exchange-complist drop  drop-order

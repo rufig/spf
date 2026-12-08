@@ -35,6 +35,10 @@ Use `--batch` (or `-b`) to terminate the system on any unhandled exception.
 Use the option `--case-sensitive` (or `-s`) to enter case-sensitive mode,
 `--ignore-case` (or `-i`) to leave case-sensitive mode.
 
+Use the option `--eval 'forth phrase'` (or `-e 'forth phrase'`) to evaluate the specified phrase,
+`--include "filename"` to include the specified file.
+
+
 ## Some useful links
 
   - A set of documentaion files in [/docs/](https://github.com/rufig/spf/tree/master/docs), particularly:

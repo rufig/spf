@@ -146,7 +146,9 @@ CREATE (CMDLINE) 0 , 0 , \ could use `2VARIABLE`
   (COMMANDLINE-MAXLEN) DUP ALLOCATE THROW  DUP >R  SWAP ( sd.buf ; R: addr.buf )
   ARGC 1 ?DO
     ( sd ) STRING-BLANK CROP-
+    STRING-NUL CROP-  \ Rationale: 'foo "bar" baz' is a single parameter that can contain quote characters
     ARGV I CELLS + @ ASCIIZ> CROP-
+    STRING-NUL CROP-  \ NB: one delimiter is skipped during scanning, see Forth-2012 3.4.1 Parsing
   LOOP
   ( sd.remain1 )
   OVER R> TUCK -  (CMDLINE) 2!
