@@ -62,18 +62,3 @@ VARIABLE IN-EXCEPTION
   FALSE IN-EXCEPTION !
 ;
 ' EXC-DUMP1 ' <EXC-DUMP> TC-VECT!
-
-: PLATFORM ( -- a u ) S" Win9x/Me/NT/2k/XP/Vista/7/10/11" ;
-: OS-API   ( -- a u ) S" windows" ;
-
-: (quot)  ( -- sd.double-quote-character )
-  [ CHAR | PARSE "| TC-SLIT, ]  \ alternative to `S\" \""` or `"\""`
-;
-: (blank) ( -- sd.space-character )
-  S"  "
-;
-: COMMANDLINE-OPTIONS ( -- c-addr u )
-\ дать опции командной строки запуска
-  GetCommandLineA ASCIIZ> TRIM-STRING
-  (quot) MATCH-HEAD IF (quot) ELSE (blank) THEN  SUBSTRING-AFTER
-;

@@ -101,11 +101,3 @@ CR .( FIXME test return result of sigaction)
   AT-THREAD-FINISHING
   FREE-THREAD-MEMORY
 ;
-
-: PLATFORM ( -- a u ) S" Linux" ;
-: OS-API   ( -- a u ) S" posix" ;
-
-0 VALUE CMDLINE
-0 VALUE #CMDLINE
-
-: COMMANDLINE-OPTIONS ( -- a u ) CMDLINE #CMDLINE ;

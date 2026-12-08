@@ -123,3 +123,14 @@
 ;
 
 : #! ( ->eol; -- ) [COMPILE] \ ;
+
+
+\ ------------------------------
+
+: PLATFORM ( -- a u ) S" Linux" ;
+: OS-API   ( -- a u ) S" posix" ;
+
+
+CREATE (CMDLINE) 0 , 0 , \ could use `2VARIABLE`
+
+: COMMANDLINE-OPTIONS ( -- a u ) (CMDLINE) 2@ ;
