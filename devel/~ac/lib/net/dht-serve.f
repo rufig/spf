@@ -293,6 +293,7 @@ CREATE CP-BUF 6 ALLOT                             \ scratch: our own compact pee
    BE-}  BE-BUF BE-LEN ;
 
 \ ---- verbose incoming-query logging (diagnostics: see EVERY DHT query the swarm node receives) ----
+TRUE VALUE DHT-QUERY-TRACE?    \ Keep counters when packet-by-packet tracing is disabled.
 : .RX-A-IH { ka ku -- }   \ print a.<key> hash prefix (4 bytes), or ? -- guard the fixed-width .IHPFX read
    ka ku RX-A-STR IF  4 < IF DROP ." ?" ELSE .IHPFX THEN  ELSE ." ?" THEN ;
 : TOKEN-OK? { ad ip \ ka ku ta tu -- f }          \ ad.token == the opaque token we'd have issued to ip?
@@ -355,20 +356,29 @@ FALSE VALUE BADPKT-WARNED?
    RX-BUF S" a" B-DFIND 0= IF EXIT THEN                          ( a-dict )
    S" info_hash" DFIND-STR 0= IF EXIT THEN  20 <> IF DROP EXIT THEN  -> iha   \ P0.3: must be exactly 20 bytes
    iha TARGET ID= -> ours
-   ." <<< get_peers from " ip port .IPPORT ."  ih=" iha .IHPFX
-   ours IF 1 Q-HIT +! ."  (OURS)" ELSE ."  (foreign)" THEN  .CLIENT CR
+   ours IF 1 Q-HIT +! THEN
+   ours DHT-QUERY-TRACE? OR IF
+      ." <<< get_peers from " ip port .IPPORT ."  ih=" iha .IHPFX
+      ours IF ."  (OURS)" ELSE ."  (foreign)" THEN .CLIENT CR
+   THEN
    ta tu ip ours iha REPLY-GETPEERS  ip port SEND-REPLY ;
-: SERVE-ANNOUNCE { ip port ta tu \ ad iha aport -- }
+: SERVE-ANNOUNCE { ip port ta tu \ ad iha aport ours accepted -- }
    RX-BUF S" a" B-DFIND 0= IF ta tu REPLY-PING ip port SEND-REPLY EXIT THEN -> ad
    ad S" info_hash" DFIND-STR 0= IF EXIT THEN 20 <> IF DROP EXIT THEN -> iha   \ P0.3: exactly 20 bytes
    ad S" implied_port" B-DFIND IF B-INT@ NIP ELSE 0 THEN
    IF port ELSE ad S" port" B-DFIND IF B-INT@ NIP ELSE port THEN THEN -> aport
-   ." <<< announce_peer from " ip aport .IPPORT ."  ih=" iha .IHPFX
-   iha TARGET ID= IF
+   iha TARGET ID= -> ours
+   FALSE -> accepted
+   ours IF
       ad ip TOKEN-OK?  BE-OK? AND  aport 1 65536 WITHIN AND   \ P1(3rd): token ok, integers well-formed,
-      IF ip aport PSTORE-ADD  1 Q-HIT +! ."  (OURS)"          \ and port in 1..65535 -- else do not store
-      ELSE ."  (OURS, bad token / port -- not stored)" THEN
-   ELSE ."  (foreign)" THEN  .CLIENT CR
+      IF ip aport PSTORE-ADD  1 Q-HIT +! TRUE -> accepted THEN
+   THEN
+   ours DHT-QUERY-TRACE? OR IF
+      ." <<< announce_peer from " ip aport .IPPORT ."  ih=" iha .IHPFX
+      ours IF
+         accepted IF ."  (OURS)" ELSE ."  (OURS, bad token / port -- not stored)" THEN
+      ELSE ."  (foreign)" THEN .CLIENT CR
+   THEN
    ta tu REPLY-PING ip port SEND-REPLY ;
 
 : SERVE-1 { size ip port \ ta tu qa qu b0 -- }     \ handle one datagram already in RX-BUF
@@ -379,9 +389,11 @@ FALSE VALUE BADPKT-WARNED?
    RX-BUF C@ -> b0
    b0 [CHAR] d <> IF                               \ not bencoded DHT -> peer-wire (uTP) or junk; log it
       1 Q-UTP +!
-      b0 15 AND 1 =  b0 4 RSHIFT 5 U< AND          \ low nibble=version(1), high nibble=type(0..4) -> uTP
-      IF   ." <<< uTP " b0 4 RSHIFT .UTP-KIND ."  (peer-wire connect, not DHT) from " ip port .IPPORT CR
-      ELSE ." <<< non-DHT datagram (byte0=" b0 . ." ) from " ip port .IPPORT CR  THEN
+      DHT-QUERY-TRACE? IF
+         b0 15 AND 1 =  b0 4 RSHIFT 5 U< AND          \ low nibble=version(1), high nibble=type(0..4) -> uTP
+         IF   ." <<< uTP " b0 4 RSHIFT .UTP-KIND ."  (peer-wire connect, not DHT) from " ip port .IPPORT CR
+         ELSE ." <<< non-DHT datagram (byte0=" b0 . ." ) from " ip port .IPPORT CR THEN
+      THEN
       EXIT
    THEN
    RX-BUF S" y" DFIND-STR 0= IF EXIT THEN  S" q" STR= 0= IF EXIT THEN   \ queries only
@@ -389,10 +401,12 @@ FALSE VALUE BADPKT-WARNED?
    RX-BUF S" q" DFIND-STR 0= IF EXIT THEN -> qu -> qa
    BE-OK? 0= IF EXIT THEN                          \ P0.2/P0.3: drop a datagram that tripped the bounds guard
    ip port LEARN-QUERIER                           \ a live node just contacted us: remember it (routing table)
-   qa qu S" ping"          STR= IF 1 Q-PING +!  ." <<< ping from " ip port .IPPORT .CLIENT CR
+   qa qu S" ping"          STR= IF 1 Q-PING +!
+                                    DHT-QUERY-TRACE? IF ." <<< ping from " ip port .IPPORT .CLIENT CR THEN
                                     ta tu REPLY-PING     ip port SEND-REPLY EXIT THEN
-   qa qu S" find_node"     STR= IF 1 Q-FIND +!  ." <<< find_node from " ip port .IPPORT
-                                    ."  target=" S" target" .RX-A-IH .CLIENT CR
+   qa qu S" find_node"     STR= IF 1 Q-FIND +!
+                                    DHT-QUERY-TRACE? IF ." <<< find_node from " ip port .IPPORT
+                                       ."  target=" S" target" .RX-A-IH .CLIENT CR THEN
                                     ta tu REPLY-FINDNODE ip port SEND-REPLY EXIT THEN
    qa qu S" get_peers"     STR= IF 1 Q-GET  +!  ip port ta tu SERVE-GETPEERS  EXIT THEN
    qa qu S" announce_peer" STR= IF 1 Q-ANN  +!  ip port ta tu SERVE-ANNOUNCE  EXIT THEN
@@ -402,10 +416,10 @@ FALSE VALUE BADPKT-WARNED?
    \ identifies the fleet.  It could then get_peers that key and map every member's address.  Joining
    \ would still fail (DTLS + our CA), but the membership map would be public.  Never implement this.
    qa qu S" sample_infohashes" STR= IF 1 Q-SAMPLE +!
-                                    ." <<< sample_infohashes from " ip port .IPPORT .CLIENT
-                                    ."  (refused: would leak IH-GROUP)" CR
+                                    DHT-QUERY-TRACE? IF ." <<< sample_infohashes from " ip port .IPPORT .CLIENT
+                                       ."  (refused: would leak IH-GROUP)" CR THEN
                                     ta tu REPLY-UNKNOWN ip port SEND-REPLY EXIT THEN
-   ." <<< query '" qa qu TYPE ." ' from " ip port .IPPORT .CLIENT ."  -> 204" CR
+   DHT-QUERY-TRACE? IF ." <<< query '" qa qu TYPE ." ' from " ip port .IPPORT .CLIENT ."  -> 204" CR THEN
    ta tu REPLY-UNKNOWN ip port SEND-REPLY ;                            \ unrecognised query type
 
 \ ---- our own announce_peer (outgoing) ----
