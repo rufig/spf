@@ -114,6 +114,8 @@ VARIABLE SLOT-XT-COMPILER
 [THEN]
 
 
+SYNONYM [HOST]HALT HALT
+
 [THEN] [THEN] \ End of spf4 specific implementations
 
 

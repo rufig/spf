@@ -102,7 +102,7 @@ posix/config.auto.f : posix/config.h posix/config.c
 spf4.o: HOSTFORTH ?= $(HOSTWRAPPER) ./$(orig-bin-lin)
 # NB: prerequisite expressions are not within the scope of target-specific variables
 spf4.o: $(common-sources) posix/config.auto.f  posix/*.f  $(if $(HOSTFORTH),,../$(orig-bin-lin))
-	cd .. && echo "Wait a bit while compiling..." && echo 1 HALT | $(HOSTFORTH) src/spf.f
+	cd .. && echo "Wait a bit while compiling..." && echo '1 [HOST]HALT' | $(HOSTFORTH) src/spf.f
 
 ../spf4: spf4.o forth.ld
 	$(CC) -v 2>&1 | grep -F --silent -- '--enable-default-pie' && gcc_nopie="-no-pie" ; \
@@ -112,7 +112,7 @@ spf4.o: $(common-sources) posix/config.auto.f  posix/*.f  $(if $(HOSTFORTH),,../
 ../spf4.exe : HOSTFORTH ?= $(HOSTWRAPPER) ./$(orig-bin-win)
 # NB: prerequisite expressions are not within the scope of target-specific variables
 ../spf4.exe: $(common-sources) win/*.f win/res/*  $(if $(HOSTFORTH),,../$(orig-bin-win))
-	cd .. ; echo 1 HALT | $(HOSTFORTH) src/tc-configure-lines.f src/spf.f
+	cd .. ; echo '1 [HOST]HALT' | $(HOSTFORTH) src/tc-configure-lines.f src/spf.f
 
 
 # Building of the extended executable "spf4e" with more libs and 10 MiB free space in the dictionary
