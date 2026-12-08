@@ -31,10 +31,22 @@ S" lib/include/tools.f" ROT DUP ' INCLUDED AND  SWAP 0= ' 2DROP AND  OR EXECUTE
 : CS-DUP 2DUP ;
 [THEN]
 
+[UNDEFINED] B@  [IF]
+: B@ C@ ;
+: B! C! ;
+[THEN]
+
+[UNDEFINED] REPLACE-WORD [IF]
+S" lib/ext/patch.f" INCLUDED
+[THEN]
+
 
 [UNDEFINED] SET-XT-COMPILER  [IF]
+\ Rationale: replace `COMPILE,` to avoid redefining `INTERPRET`, `INCLUDED`, etc.
 
 ' COMPILE, CONSTANT [HOST]XT-COMPILER
+
+CREATE (saved-compile) HERE 0 , 0 ,  [HOST]XT-COMPILER 2@  ROT 2!
 
 VARIABLE SLOT-XT-COMPILER
 
@@ -43,12 +55,15 @@ VARIABLE SLOT-XT-COMPILER
 : SET-XT-COMPILER ( xt.xt-compiler[ xt -- ] -- )
   \ Make the execution semantics of `COMPILE,` equivalent
   \ to the execution semantics identified by xt.xt-compiler
-  SLOT-XT-COMPILER !
+  DUP SLOT-XT-COMPILER !
+  DUP [HOST]XT-COMPILER = IF ( xt )
+    (saved-compile) 2@  ROT 2!
+    EXIT
+  THEN ( xt.xt-compiler )
+  [HOST]XT-COMPILER REPLACE-WORD
 ;
 
 [HOST]XT-COMPILER SET-XT-COMPILER
-
-: COMPILE, ( xt -- ) XT-COMPILER EXECUTE ;
 
 [THEN]
 
