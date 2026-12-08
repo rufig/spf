@@ -1,9 +1,6 @@
 \ $Id$
 \
 
-0 VALUE ARGC \ Количество аргументов командной строки
-0 VALUE ARGV \ Список аргументов
-
 : is_path_delimiter ( c -- flag )
   [CHAR] / =
 ;

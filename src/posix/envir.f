@@ -131,6 +131,21 @@
 : OS-API   ( -- a u ) S" posix" ;
 
 
+0 VALUE ARGC \ The number of command line parameter
+0 VALUE ARGV \ The array of references to parameters (null-terminated strings)
+
 CREATE (CMDLINE) 0 , 0 , \ could use `2VARIABLE`
+
+: (PREPARE-COMMANDLINE-OPTIONS) ( a-addr.argv u.argc -- )
+  TO ARGC TO ARGV
+  \ concat argv for COMMANDLINE-OPTIONS
+  HERE
+  ARGC 1 ?DO
+    BL C,
+    ARGV I CELLS + @ ASCIIZ> S,
+  LOOP
+  HERE OVER - (CMDLINE) 2!
+  0 C,
+;
 
 : COMMANDLINE-OPTIONS ( -- a u ) (CMDLINE) 2@ ;
