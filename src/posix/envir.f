@@ -136,16 +136,22 @@
 
 CREATE (CMDLINE) 0 , 0 , \ could use `2VARIABLE`
 
+2048 VALUE (COMMANDLINE-MAXLEN)
+
 : (PREPARE-COMMANDLINE-OPTIONS) ( a-addr.argv u.argc -- )
+  \ NB: the third parameter, `a-addr.env`, is under the S0 (the data stack bottom),
+  \ see the `PROCESSPROC:` definition in the POSIX section of "src/tc_spf.F"
   TO ARGC TO ARGV
   \ concat argv for COMMANDLINE-OPTIONS
-  HERE
+  (COMMANDLINE-MAXLEN) DUP ALLOCATE THROW  DUP >R  SWAP ( sd.buf ; R: addr.buf )
   ARGC 1 ?DO
-    BL C,
-    ARGV I CELLS + @ ASCIIZ> S,
+    ( sd ) STRING-BLANK CROP-
+    ARGV I CELLS + @ ASCIIZ> CROP-
   LOOP
-  HERE OVER - (CMDLINE) 2!
-  0 C,
+  ( sd.remain1 )
+  OVER R> TUCK -  (CMDLINE) 2!
+  STRING-NUL CROP- ( sd.remain2 )
+  NIP 0= IF S" The commandline string is too long" THROW-ERRMSG THEN
 ;
 
 : COMMANDLINE-OPTIONS ( -- a u ) (CMDLINE) 2@ ;

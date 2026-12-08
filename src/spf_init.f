@@ -194,12 +194,7 @@ TRUE VALUE SPF-INIT?
 \ Startup
 \ Точка входа при запуске:
 
-TARGET-POSIX [IF]
-: (INIT) ( env argv argc -- )
-  (PREPARE-COMMANDLINE-OPTIONS)
-[ELSE]
-: (INIT)
-[THEN]
+: (INIT) ( -- )
   NATIVE-LINES
   0 TO H-STDLOG
   CONSOLE-HANDLES

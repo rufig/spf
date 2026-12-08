@@ -94,6 +94,9 @@ CR .( FIXME test return result of sigaction)
   ALLOCATE-THREAD-MEMORY
   POOL-INIT
   set-errsignal-handler
+  (PREPARE-COMMANDLINE-OPTIONS)
+  \ Rationale: We would like to have access to `COMMANDLINE-OPTIONS` in `AT-PROCESS-STARTING` handlers.
+  \ However, the dictionary can be initialized during `AT-PROCESS-STARTING` too (e.g. by storage.f).
   ['] AT-PROCESS-STARTING ERR-EXIT
 ;
 
