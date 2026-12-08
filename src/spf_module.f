@@ -9,6 +9,21 @@ S" src/win/spf_win_module.f" INCLUDED
 
 USER CURFILE
 
+
+: STRING-QUOT  ( -- sd.double-quote )
+  TC[ CHAR | PARSE "| TC-SLIT, ]TC  \ alternative to `S\" \""` or `"\""`
+;
+: STRING-APOS ( -- sd.single-quote )
+  S" '"
+;
+: STRING-BLANK ( -- sd.space )
+  S"  "
+;
+: STRING-NUL ( -- sd.nul-character )
+  TC[ PAD 0!  PAD 1  TC-SLIT, ]TC
+;
+
+
 : CROP ( a1 u1 a-dst u-dst-max -- a-rest u-rest )
   DUP >R ROT UMIN DUP >R 2DUP + >R  MOVE R> 2R> -
 ;

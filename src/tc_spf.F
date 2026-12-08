@@ -220,6 +220,17 @@ M\ ' DROP TO DTST
   REPEAT 2DROP
 ; IMMEDIATE
 
+: TC[  ( -- tc-state-sys )
+  GET-ORDER
+  LATEST @
+  ['] [ EXECUTE  ONLY FORTH
+; IMMEDIATE
+
+: ]TC ( tc-state-sys -- )
+  ['] ] EXECUTE
+  LATEST @ <> ABORT" Not paired `TC[ ... ]TC`"
+  SET-ORDER
+; IMMEDIATE
 
 : TC-LIT, ( x -- )
   TC-INLINE( DUP )
