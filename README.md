@@ -38,6 +38,9 @@ Use the option `--case-sensitive` (or `-s`) to enter case-sensitive mode,
 Use the option `--eval 'forth phrase'` (or `-e 'forth phrase'`) to evaluate the specified phrase,
 `--include "filename"` to include the specified file.
 
+Any option can be used multiple times. The options are evaluated immediately in the specified order.
+The word `help` loads Help.
+
 
 ## Some useful links
 

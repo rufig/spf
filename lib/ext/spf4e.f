@@ -112,3 +112,28 @@ options-wl dup push-order exchange-complist ( wid.prev )
 synonym -e --eval
 
 ( wid.prev ) exchange-complist drop  drop-order
+
+
+
+options-wl dup push-order exchange-complist ( wid.prev )
+
+: --help
+  (TITLE) \ display the title regardless of other options
+  ." Supported options:" options-wl nlist cr
+  ." See the option definitions in " s" lib/ext/spf4e.f" +ModuleDirName type cr
+  ." Type help to load Help" cr
+  option-forcerepl-id is-option-disabled if bye then
+;
+synonym -h --help
+
+( wid.prev ) exchange-complist drop  drop-order
+
+
+: help
+  warning @ >r warning off
+  [ complist lit, ] exchange-complist >r get-order n>r
+    only complist push-order
+    s" lib/ext/help.f" ['] included ['] execute-sensitively catch
+  nr> set-order r> exchange-complist drop
+  r> warning !   throw
+;

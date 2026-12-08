@@ -6,8 +6,8 @@ REQUIRE-WORD OFF  lib/ext/onoff.f
 
 LOCALE-ENCODING ERR-CATALOG-ENCODING STRING-EQUALS INVERT [IF]
   .(  File: ) SOURCE-FILE-PATH TYPE CR
-  .(  WARNING: The locale encoding does not match the help file encoding.) CR
-  .(  WARNING: Only English help is available.) CR
+  .(  WARNING: The locale encoding does not match the help file encoding ) ERR-CATALOG-ENCODING TYPE CR
+  .(  WARNING: Only English-language help sections are available.) CR
 [THEN]
 
 
