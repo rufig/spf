@@ -258,11 +258,15 @@ WARNING 0! \ чтобы не было сообщений isn't unique
 
 HERE  DUP HEX .( Base address of the image 0x) U.
 TARGET-POSIX [IF]
+( a-addr.forth-image )
 TO .forth
 .forth >VIRT TC-IMAGE-START <> [IF] .( #Error, assertion failed: `.forth` does not match `TC-IMAGE-START` ) CR ABORT [THEN]
+(  )
 [ELSE]
+( xt.targetsystem.init )
 DUP TO .forth
 HERE TC-CALL,
+( xt.targetsystem.init )
 [THEN]
 
 \ ==============================================================
@@ -418,10 +422,6 @@ TARGET-POSIX [IF]
 S" src/posix/save.f"                 INCLUDED
 [ELSE]
 S" src\win\spf_pe_save.f"            INCLUDED
-: DONE
-  CR ." DONE"
-  S" src/done.f" INCLUDED
-;
 [THEN]
 
 
@@ -494,13 +494,6 @@ S" src/xsave.f" 		  INCLUDED
 
 TC-WINAPLINK @ ' WINAPLINK TC-ADDR!
 
-CR
-\ HERE U.
-\ DUP  HERE OVER - S" spf.bin" R/W CREATE-FILE THROW WRITE-FILE THROW
-
-\ записываем "DONE" в командную строку
-S"  DONE " GetCommandLineA ASCIIZ> S"  " SEARCH 2DROP SWAP 1+ MOVE
-
 [THEN]
 
 CREATE-XML-HELP
@@ -510,10 +503,18 @@ FINISH-XMLHELP
 
 TARGET-POSIX [IF]
 S" src/spf4.o" XSAVE ( never ) \ NB: it does not return control
+
 [ELSE]
-\ на стеке - token слова INIT целевой системы, запускаем её для
-\ того чтобы она сама себя сохранила в spf37x.exe выполнением слова DONE,
-\ переданного ей в командной строке
+( xt.targetsytem.init )
+
+\ We write a specific command into the command line (overwritting the old one; TODO: ensure the new command is shorter)
+S"  src/done.f BYE " GetCommandLineA ASCIIZ> S"  " SEARCH 2DROP SWAP 1+ MOVE
+CR .( DONE )
+
+( xt.targetsytem.init )
+\ The execution token of the INIT word from the target system is on the stack.
+\ We run it, causing the target system to translate a commandline
+\ that results in the system being saved to a binary executable file.
 EXECUTE
 [THEN]
 

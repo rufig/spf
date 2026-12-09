@@ -230,5 +230,7 @@ TRUE VALUE SPF-INIT?
 \ When a new thread is launched, `USER-INIT` calls `POOL-INIT` and `AT-THREAD-STARTING`.
 
 TARGET-POSIX 0 = [IF]
+( xt.targetsystem.init )
 ' INIT OVER - OVER 1+ +!
+( xt.targetsystem.init )
 [THEN]
