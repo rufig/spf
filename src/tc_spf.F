@@ -221,15 +221,18 @@ M\ ' DROP TO DTST
 ; IMMEDIATE
 
 : TC[  ( -- tc-state-sys )
-  GET-ORDER
-  LATEST @
-  ['] [ EXECUTE  ONLY FORTH
+  \ Set the default search order, enter interpretation state, and translate the following input up to `]TC`.
+  \ Then, restore the state and search order.
+  GET-ORDER   COMPILATION   LATEST-NAME \ "nt" at the top acts as a simple integrity check marker
+  LEAVE-COMPILATION  ONLY FORTH
 ; IMMEDIATE
 
 : ]TC ( tc-state-sys -- )
-  ['] ] EXECUTE
-  LATEST @ <> ABORT" Not paired `TC[ ... ]TC`"
-  SET-ORDER
+  LATEST-NAME <> ABORT" Control structure mismatch in `TC[ ... ]TC`"
+  \ NB: "nt" from `LATEST-NAME` as a marker also ensures that the compilation wordlist remains unchanged.
+  COMPILATION ABORT" Expected interpretation state before `]TC`"
+  IF ENTER-COMPILATION THEN \ Restore compilation state (if it was active before `TC[`)
+  SET-ORDER \ Restore the search order
 ; IMMEDIATE
 
 : TC-LIT, ( x -- )
