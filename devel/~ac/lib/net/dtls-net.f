@@ -107,6 +107,7 @@ CELL -- pr.verified        \ application hooks only see authenticated lifetimes
 CELL -- pr.app-u           \ pending SSL_write; same bytes/address until it completes
 CELL -- pr.out-u           \ encrypted records retained across UDP backpressure
 CELL -- pr.out-data        \ owned lazy buffer, freed with the peer
+CELL -- pr.socket          \ 0 = shared DHT socket; otherwise an outbound-only socket
 1024 -- pr.app-data
 20 -- pr.identity          \ verified SPKI hash; valid only in ST-UP
 ALIGNED CONSTANT /PR
@@ -179,6 +180,7 @@ CREATE NCACHE  /NCACHE /NC *  ALLOT   NCACHE /NCACHE /NC *  ERASE
 : PR-IP    ( idx -- ip )    PR pr.ip @ ;
 : PR-PORT  ( idx -- port )  PR pr.port @ ;
 : PR-SSL   ( idx -- ssl )   PR pr.ssl @ ;
+: PR-SOCKET ( idx -- sock ) PR pr.socket @ ?DUP 0= IF DHT-SOCK @ THEN ;
 : PR-RBIO  ( idx -- bio )   PR pr.rbio @ ;
 : PR-WBIO  ( idx -- bio )   PR pr.wbio @ ;
 : PR-STATE ( idx -- st )    PR pr.state @ ;
@@ -202,7 +204,7 @@ CREATE NCACHE  /NCACHE /NC *  ALLOT   NCACHE /NCACHE /NC *  ERASE
    MAXPEERS 0 ?DO I PR-STATE ST-FREE = IF I UNLOOP EXIT THEN LOOP -1 ;
 : PR-FIND { ip port -- idx }
    MAXPEERS 0 ?DO
-      I PR-STATE ST-FREE <> IF
+      I PR-STATE ST-FREE <> I PR pr.socket @ 0= AND IF
          I PR-IP ip = I PR-PORT port = AND IF I UNLOOP EXIT THEN
       THEN
    LOOP -1 ;
@@ -213,7 +215,7 @@ CREATE NCACHE  /NCACHE /NC *  ALLOT   NCACHE /NCACHE /NC *  ERASE
    0 idx PR-EXPECT!  NOW-MS CONNECT-TIMEOUT + idx PR-DL!
    NOW-MS idx PR-RX!
    1 PR-GENERATION +! PR-GENERATION @ p pr.generation !
-   0 p pr.app-u ! 0 p pr.out-u ! 0 p pr.out-data !
+   0 p pr.app-u ! 0 p pr.out-u ! 0 p pr.out-data ! 0 p pr.socket !
    0 p pr.verified ! p pr.identity 20 ERASE
 ;
 : PR-NEW { ip port server? \ idx ssl rb wb -- idx }
@@ -254,7 +256,7 @@ CREATE NCACHE  /NCACHE /NC *  ALLOT   NCACHE /NCACHE /NC *  ERASE
       rl n > IF                                      \ record still incomplete ...
          wbio BIO-PENDING 0= IF n idx PR pr.out-u ! EXIT THEN
       ELSE
-         idx PR-IP idx PR-PORT buf rl DHT-SOCK @ DTLS-SEND-XT EXECUTE
+         idx PR-IP idx PR-PORT buf rl idx PR-SOCKET DTLS-SEND-XT EXECUTE
          UDP-SEND-RETRY? IF n idx PR pr.out-u ! EXIT THEN
          rl n < IF buf rl + buf n rl - CMOVE THEN
          n rl - -> n
@@ -279,9 +281,10 @@ CREATE NCACHE  /NCACHE /NC *  ALLOT   NCACHE /NCACHE /NC *  ERASE
    idx PR-SSL SSL-FREE 0 idx PR pr.ssl ! ;
 : PR-FAIL { idx reason-a reason-u ttl -- }        \ reject a peer: log, negative-cache for ttl ms, free its SSL
    ." >>> REJECTED " idx PR-IP idx PR-PORT .IPPORT ."  (" reason-a reason-u TYPE ." )" CR
-   idx PR-IP idx PR-PORT ttl NCACHE-ADD
+   idx PR pr.socket @ 0= IF idx PR-IP idx PR-PORT ttl NCACHE-ADD THEN
    idx PR-RELEASE ;
 : PR-TIMEOUT { idx \ fails ttl -- }               \ handshake never completed: escalating negative-cache, then free
+   idx PR pr.socket @ IF idx PR-RELEASE EXIT THEN
    idx PR-IP idx PR-PORT NCACHE-TIMEOUT -> ttl -> fails
    ." >>> REJECTED " idx PR-IP idx PR-PORT .IPPORT ."  (handshake timeout, attempt " fails .
    ttl NCACHE-SLOW-TTL U> IF ." -- dead, backoff " ttl 60000 / . ." min" THEN ." )" CR
@@ -315,10 +318,10 @@ CREATE NCACHE  /NCACHE /NC *  ALLOT   NCACHE /NCACHE /NC *  ERASE
       PEER-IDBUF SWAP 20 MEM= 0= IF idx S" identity hash mismatch" NCACHE-BAD-TTL PR-FAIL EXIT THEN
    THEN
    ." <<< MEMBER verified " idx PR-IP idx PR-PORT .IPPORT ."  SPKI=" PEER-IDBUF .HASH CR
-   idx PR-IP idx PR-PORT NCACHE-CLEAR                               \ recovered here: reset its timeout backoff
+   idx PR pr.socket @ 0= IF idx PR-IP idx PR-PORT NCACHE-CLEAR THEN \ reset shared-socket backoff
    PEER-IDBUF idx PR pr.identity 20 MOVE
    TRUE idx PR pr.verified !
-   MEMBER-UP-XT IF PEER-IDBUF idx PR-IP idx PR-PORT MEMBER-UP-XT EXECUTE THEN
+   MEMBER-UP-XT idx PR pr.socket @ 0= AND IF PEER-IDBUF idx PR-IP idx PR-PORT MEMBER-UP-XT EXECUTE THEN
    idx PR-APP-UP ?DUP IF
       ." swarm: app up hook ior=" . CR
       idx S" application up hook failed" NCACHE-SLOW-TTL PR-FAIL
@@ -368,6 +371,13 @@ CREATE NCACHE  /NCACHE /NC *  ALLOT   NCACHE /NCACHE /NC *  ERASE
    ip port FALSE PR-NEW  DUP 0< IF EXIT THEN
    expect-a OVER PR-EXPECT!
    DUP PR-ADVANCE ;
+
+: SWARM-DTLS-CONNECT-ON { ip port expect-a socket ctx \ idx ssl rb wb -- idx }
+   PR-ALLOC DUP 0< IF EXIT THEN -> idx
+   ctx FALSE DTLS-WRAP1 -> wb -> rb -> ssl
+   ip port ssl rb wb idx PR-INIT
+   socket idx PR pr.socket ! expect-a idx PR-EXPECT!
+   idx PR-ADVANCE idx ;
 
 \ ===== non-blocking re-announce ============================================================
 \ A DHT lookup+announce as a state machine driven by the shared serve loop, so re-announcing never
@@ -739,8 +749,8 @@ VARIABLE LISTEN-SSL   VARIABLE LISTEN-RB   VARIABLE LISTEN-WB
 : PR-PING-CHECK { idx -- }
    NOW-MS  idx PR-PING@  U< 0= IF                            \ NOW-MS >= next-ping deadline
       idx PR-IP SIGN-FOR
-      idx PR-IP idx PR-PORT  PING-MSG  DHT-SOCK @ UDP-SEND   \ a DHT ping keeps the NAT 4-tuple open
-      TXBUF TID@  idx PR-IP  idx PR-PORT  OQ-ADD             \ register it like every other query we send:
+      idx PR-IP idx PR-PORT PING-MSG idx PR-SOCKET UDP-SEND  \ keep the NAT 4-tuple open
+      idx PR pr.socket @ 0= IF TXBUF TID@ idx PR-IP idx PR-PORT OQ-ADD THEN
       NOW-MS PING-INTERVAL + idx PR-PING!                    \ nobody consumes the pong, but leaving it
                                                              \ unregistered made our own keepalives count
                                                              \ as uncorrelated replies -- and miss=0 is
