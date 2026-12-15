@@ -27,7 +27,13 @@ USER CASE-INS \ switcher  (do not use it directly, use the the getter and setter
 
 ignore-lettercase \ Initialize: switch to the case-insensitive mode
 
-..: AT-THREAD-STARTING ignore-lettercase ;.. \ Default in each thread
+TRUE VALUE lettercase-initially-ignored \ true: case-insensitive, false: case-sensitive
+: ignore-lettercase-initially ( -- ) TRUE TO lettercase-initially-ignored ;
+: respect-lettercase-initially ( -- ) FALSE TO lettercase-initially-ignored ;
+
+..: AT-THREAD-STARTING lettercase-initially-ignored IF ignore-lettercase ELSE respect-lettercase THEN ;..
+\ NB: Do not change variables directly, use the getter and setters instead.
+
 
 
 : FIND-NAME-IN.MAYBE-INSENSITIVE ( sd.name wid -- nt|0 )
@@ -66,24 +72,3 @@ ignore-lettercase \ Initialize: switch to the case-insensitive mode
 ;
 
 ' UDIGIT ' DIGIT REPLACE-WORD
-
-
-
-\ Helper that can be used to load a file in a specific mode
-
-: execute-respecting-lettercase ( any1 xt[ any1 -- any2 ] -- any2 )
-  \ Execute xt in case-sensitive mode.
-  \ NB: xt may affect the mode and this is visible to the caller.
-  lettercase-ignored >r respect-lettercase
-  ( xt ) catch
-  r> if ignore-lettercase then
-  throw
-;
-: execute-ignoring-lettercase ( any1 xt[ any1 -- any2 ] -- any2 )
-  \ Execute xt in case-insensitive mode.
-  \ NB: xt may affect the mode and this is visible to the caller.
-  lettercase-ignored >r ignore-lettercase
-  ( xt ) catch
-  r> invert if respect-lettercase then
-  throw
-;

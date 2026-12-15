@@ -9,6 +9,7 @@
 
 
 S" lib/include/ansi.f" INCLUDED
+S" lib/ext/lettercase.f" INCLUDED
 
 [UNDEFINED] SEE [IF]
 MODULE: disasm-voc
@@ -28,7 +29,8 @@ REQUIRE-WORD FCONSTANT      lib/include/float2.f
 REQUIRE-WORD [:             lib/include/quotations.f
 
 
-REQUIRE-WORD CASE-INS       lib/ext/caseins.f
+ignore-lettercase-initially \ change the default
+ignore-lettercase \ change the current mode
 
 
 
@@ -133,7 +135,7 @@ synonym -h --help
   warning @ >r warning off
   [ complist lit, ] exchange-complist >r get-order n>r
     only complist push-order
-    s" lib/ext/help.f" ['] included ['] execute-respecting-lettercase catch
+    [: respect-lettercase s" lib/ext/help.f" included ;] ['] execute-preserving-lettercase catch
   nr> set-order r> exchange-complist drop
   r> warning !   throw
 ;
