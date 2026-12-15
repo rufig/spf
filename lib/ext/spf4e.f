@@ -75,8 +75,8 @@ option-forcerepl-id disable-option \ spf4e will terminate on error in the comman
 
 options-wl dup push-order exchange-complist ( wid.prev )
 
-: --case-sensitive ( -- ) enter-sensitivity-mode ;
-: --ignore-case ( -- ) leave-sensitivity-mode ;
+: --case-sensitive ( -- ) respect-lettercase ;
+: --ignore-case ( -- ) ignore-lettercase ;
 synonym -s --case-sensitive
 synonym -i --ignore-case
 
@@ -133,7 +133,7 @@ synonym -h --help
   warning @ >r warning off
   [ complist lit, ] exchange-complist >r get-order n>r
     only complist push-order
-    s" lib/ext/help.f" ['] included ['] execute-sensitively catch
+    s" lib/ext/help.f" ['] included ['] execute-respecting-lettercase catch
   nr> set-order r> exchange-complist drop
   r> warning !   throw
 ;

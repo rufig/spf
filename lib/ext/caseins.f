@@ -1,6 +1,13 @@
 ( Case insensitivity for SP-FORTH )
 ( CASE-INS - case sensitivity switcher )
-( just include this lib :)
+( After loading this module, case-insensitive mode is turned on by default, in ASCII charset only. )
+\
+\ API words:
+\   lettercase-ignored ( -- flag ) \ check if case-insensitive mode is active
+\   respect-lettercase ( -- )  \ switch to case-sensitive mode
+\   ignore-lettercase ( -- )  \ switch to case-insensitive mode
+\ Note: effect of these words is limited to the current thread only.
+
 
 REQUIRE REPLACE-WORD lib/ext/patch.f
 REQUIRE ON           lib/ext/onoff.f
@@ -10,20 +17,21 @@ REQUIRE string-ascii-ci  lib/ext/string/comparison-ascii-ci.f
 
 USER CASE-INS \ switcher  (do not use it directly, use the the getter and setters instead)
 
-: sensitivity-mode ( -- flag ) CASE-INS @ 0= ; \ flag is true iff case-sensitive mode is active
-: enter-sensitivity-mode ( -- ) CASE-INS OFF ;
-: leave-sensitivity-mode ( -- ) CASE-INS ON ;
+: lettercase-ignored ( -- flag ) CASE-INS @ 0<> ; \ flag is true iff case-insensitive mode is active
+: respect-lettercase ( -- ) CASE-INS OFF ;
+: ignore-lettercase ( -- ) CASE-INS ON ;
 
 
 \ After loading this module, sensitivity-mode is turned off by default.
+\ This was probably an unfortunate decision, but it cannot be changed due to backward compatibility requirements.
 
-leave-sensitivity-mode \ Initialize: switch to the case-insensitive mode
+ignore-lettercase \ Initialize: switch to the case-insensitive mode
 
-..: AT-THREAD-STARTING leave-sensitivity-mode ;..
+..: AT-THREAD-STARTING ignore-lettercase ;.. \ Default in each thread
 
 
 : FIND-NAME-IN.MAYBE-INSENSITIVE ( sd.name wid -- nt|0 )
-  sensitivity-mode IF
+  lettercase-ignored INVERT IF \ original behavior
     [ ' FIND-NAME-IN BEHAVIOR COMPILE, ] EXIT
   THEN
   LATEST-NAME-IN ( sd.name nt|0 )
@@ -63,17 +71,19 @@ leave-sensitivity-mode \ Initialize: switch to the case-insensitive mode
 
 \ Helper that can be used to load a file in a specific mode
 
-: execute-sensitively ( any1 xt[ any1 -- any2 ] -- any2 )
+: execute-respecting-lettercase ( any1 xt[ any1 -- any2 ] -- any2 )
   \ Execute xt in case-sensitive mode.
-  sensitivity-mode >r enter-sensitivity-mode
+  \ NB: xt may affect the mode and this is visible to the caller.
+  lettercase-ignored >r respect-lettercase
   ( xt ) catch
-  r> invert if leave-sensitivity-mode then
+  r> if ignore-lettercase then
   throw
 ;
-: execute-insensitively ( any1 xt[ any1 -- any2 ] -- any2 )
+: execute-ignoring-lettercase ( any1 xt[ any1 -- any2 ] -- any2 )
   \ Execute xt in case-insensitive mode.
-  sensitivity-mode >r leave-sensitivity-mode
+  \ NB: xt may affect the mode and this is visible to the caller.
+  lettercase-ignored >r ignore-lettercase
   ( xt ) catch
-  r> if enter-sensitivity-mode then
+  r> invert if respect-lettercase then
   throw
 ;
