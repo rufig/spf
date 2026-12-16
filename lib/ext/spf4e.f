@@ -107,10 +107,14 @@ align here bl c, 0 c, here over - 2constant posix-param-prefix
   drop  r> parse  drop  over -
 ;
 
+: execute-under-order-top ( .a xt[.a -- .b] -- .b )
+  pop-order >r  ( xt ) execute  r> push-order
+;
+
 options-wl dup push-order exchange-complist ( wid.prev )
 
-: --include ( any "ccc" -- any ) take-sliteral included ;
-: --eval ( any "ccc" -- any ) take-sliteral evaluate ;
+: --include   ( any "ccc" -- any ) take-sliteral ['] included execute-under-order-top ;
+: --eval      ( any "ccc" -- any ) take-sliteral ['] evaluate execute-under-order-top ;
 synonym -e --eval
 
 ( wid.prev ) exchange-complist drop  drop-order
