@@ -92,19 +92,17 @@ align here bl c, 0 c, here over - 2constant posix-param-prefix
     \ see `(PREPARE-COMMANDLINE-OPTIONS)` in "src/posix/envir.f"
     0 parse 2drop  0 parse  exit
   then
-  take-lexeme  ( sd.lexeme[ c-addr u\0 ] )
+  take-lexeme  ( sd.lexeme[ c-addr1 u1\0 ] )
   over c@  ( sd.lexeme pchar.first )
   dup [char] " <> if
   dup [char] ' <> if
     drop exit  \ return a whitespace delimited string
   then then  ( sd.lexeme pchar.first )
-  >r  1 /string \ skip the first char that is a delimiter
-  ( sd.head )
-  dup if ( sd.head[ c-addr u\0 ] )
-  over c@ r@ = if \ a string literal without whitespaces like "foobar"
-    1- rdrop exit
-  then then  ( sd.head )
-  drop  r> parse  drop  over -
+  >r over >r ( S: sd.lexeme ; R: pchar.first c-addr1[+ pchar.first] )
+  1 /string \ skip the first char that is a delimiter
+  r> 1 match-tail if rdrop exit then \ a literal without spaces, such as "foobar", is already entirely taken
+  ( S: sd.head ; R: pchar.first )
+  drop  r> parse +  over -
 ;
 
 : execute-under-order-top ( .a xt[.a -- .b] -- .b )
