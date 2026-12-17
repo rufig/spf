@@ -2,21 +2,24 @@
 \ dlopen-аналог ~ac/lib/win/winsock/SOCKETS.F.  API как у SOCKETS.F:
 \   CreateSocket BindSocket ListenSocket AcceptSocket ConnectSocket ReuseAddrSocket CloseSocket
 \   WriteSocket ReadSocket ConnectHost   (+ FdRead / FdWrite = read()/write() для файлов и сокетов).
-\ От архитектуры не зависит; Linux и macOS различаются лишь первыми двумя байтами sockaddr_in (BSD
-\ sin_len), числами SOL_SOCKET / SO_REUSEADDR, раскладкой struct addrinfo и именем errno-функции -- по [DEFINED] DLFN:.
+\ Linux/MIPS o32, Linux 64-bit and macOS have different socket constants and addrinfo layouts.
 REQUIRE {   lib/ext/locals.f
 DECIMAL
+\ Linux/MIPS o32 uses the historical BSD socket constants and reversed types.
+[DEFINED] _CB-CODE-mips CONSTANT LINUX-MIPS?
+LINUX-MIPS? [IF] 2 [ELSE] 1 [THEN] CONSTANT SOCK-STREAM
+LINUX-MIPS? [IF] 1 [ELSE] 2 [THEN] CONSTANT SOCK-DGRAM
 [DEFINED] DLFN: [IF]   528 [ELSE]   2 [THEN] CONSTANT AF-INIT       \ mac sin_len|AF_INET=0x0210 ; Linux 0x0002
-[DEFINED] DLFN: [IF] 65535 [ELSE]   1 [THEN] CONSTANT SOL-SOCKET    \ mac SOL_SOCKET=0xffff ; Linux 1
-[DEFINED] DLFN: [IF]     4 [ELSE]   2 [THEN] CONSTANT SO-REUSEADDR  \ mac SO_REUSEADDR=4 ; Linux 2
-[DEFINED] DLFN: [IF]    32 [ELSE]  24 [THEN] CONSTANT AI-ADDR-OFF   \ addrinfo.ai_addr: mac +32, Linux +24
-40 CONSTANT AI-NEXT-OFF                                             \ addrinfo.ai_next (последнее поле, +40 на обеих ОС)
+[DEFINED] DLFN: LINUX-MIPS? OR [IF] 65535 [ELSE]   1 [THEN] CONSTANT SOL-SOCKET
+[DEFINED] DLFN: LINUX-MIPS? OR [IF]     4 [ELSE]   2 [THEN] CONSTANT SO-REUSEADDR
+[DEFINED] DLFN: [IF]    32 [ELSE]  20 ALIGNED [THEN] CONSTANT AI-ADDR-OFF
+20 ALIGNED 2 CELLS + CONSTANT AI-NEXT-OFF
 2 CONSTANT AF_INET
 USER-CREATE sock_addr 16 USER-ALLOT          \ sockaddr_in на поток (реентерабельно)
 USER-CREATE hostz    256 USER-ALLOT          \ буфер имени (0-терминированный) для getaddrinfo, на поток
 USER-CREATE gai-res    8 USER-ALLOT          \ результат getaddrinfo, свой на поток (освобождается freeaddrinfo)
 CREATE sockopt-one 8 ALLOT   1 sockopt-one !  \ optval=1 (только чтение) для setsockopt
-CREATE gai-hints  48 ALLOT   gai-hints 48 0 FILL   AF_INET gai-hints 4 + !   1 gai-hints 8 + !  \ подсказка: AF_INET, SOCK_STREAM
+CREATE gai-hints  48 ALLOT   gai-hints 48 0 FILL   AF_INET gai-hints 4 + !   SOCK-STREAM gai-hints 8 + !  \ подсказка: AF_INET, SOCK_STREAM
 
 \ ---- вызовы libc через виртуальный словарь SO (порядок как в spf4: aN..a1 N имя) ----
 [DEFINED] DLFN: [IF] ALSO SO NEW: libSystem.B.dylib [ELSE] ALSO SO NEW: libc.so.6 [THEN]
@@ -26,7 +29,7 @@ CREATE gai-hints  48 ALLOT   gai-hints 48 0 FILL   AF_INET gai-hints 4 + !   1 g
                 [THEN]
 : FdRead   ( a u fd -- n )    >R SWAP R>  3 read ;                  \ read(fd, a, u) -- ssize_t (64-бит)
 : FdWrite  ( a u fd -- n )    >R SWAP R>  3 write ;                 \ write(fd, a, u)
-: (mksock) ( -- fd )          6 1 AF_INET 3 socket ;               \ socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)
+: (mksock) ( -- fd )          6 SOCK-STREAM AF_INET 3 socket ;               \ socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)
 : (connect) ( fd -- r )       16 sock_addr ROT 3 connect ;         \ connect(fd, &sock_addr, 16)
 : (bind)   ( fd -- r )        16 sock_addr ROT 3 bind ;            \ bind(fd, &sock_addr, 16)
 : (listen) ( fd -- r )        16 SWAP 2 listen ;                   \ listen(fd, 16)
