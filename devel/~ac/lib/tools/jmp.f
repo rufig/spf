@@ -6,7 +6,7 @@ BASE @ HEX
 : JMP ( addr-to addr-from -- )
   >R
   0E9 R@ C!
-  R@ 1+ CELL+ - R> 1+ !
+  R@ 1+ 4 + - R> 1+ L!   \ 32->64: x86 JMP rel32 = 4-byte disp rel (addr-from+5)
 ;
 BASE !
 
