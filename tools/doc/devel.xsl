@@ -4,7 +4,7 @@
 
 <!-- $Id$ -->
 <!--
- Script for converting devel.xml to HTML 
+ Script for converting devel.xml to HTML
  Expects string params :
  lang = en | ru
  usage = web | local
@@ -37,7 +37,7 @@
         </style>
     </head>
     <body>
-    
+
     <!-- SF logo -->
     <xsl:if test="$usage='web'">
         <a href="http://sourceforge.net">
@@ -48,7 +48,7 @@
     <div align="center">
     <table width="800">
     <tr><td align="left">
-    
+
     <h1>
     <a href="readme.{$lang}.html">SP-Forth</a>
     <xsl:choose>
@@ -56,7 +56,7 @@
         <xsl:when test="$lang='ru'"><xsl:text>: Дополнительные библиотеки</xsl:text></xsl:when>
     </xsl:choose>
     </h1>
-    
+
     <p><small><xsl:value-of select="meta/date"/></small></p>
 
     <p><em>
@@ -69,7 +69,7 @@
         </xsl:when>
     </xsl:choose>
     </em></p>
-    
+
     <hr/>
 
     <p>
@@ -120,11 +120,11 @@
             <xsl:apply-templates select="lib | other"/>
         </xsl:element>
     </xsl:for-each>
-    
+
     <!-- footer with copyrights -->
-    
+
     <hr />
-    
+
     <p><em>
     <xsl:choose>
         <xsl:when test="$lang='en'">

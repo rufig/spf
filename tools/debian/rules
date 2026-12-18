@@ -49,12 +49,12 @@ clean: unpatch
 	rm -f spf4.1
 	rm -f src/spf4
 
-	dh_clean 
+	dh_clean
 
 install: build
 	dh_testdir
 	dh_testroot
-	dh_clean -k 
+	dh_clean -k
 	dh_installdirs
 
 	# Add here commands to install the package into debian/spforth4.
@@ -81,7 +81,7 @@ binary-arch: build install
 #	dh_install help.fhlp $(LIBDIR) # fixme
 #	dh_install
 	dh_installmenu
-#	dh_installdebconf	
+#	dh_installdebconf
 #	dh_installlogrotate
 #	dh_installemacsen
 #	dh_installpam

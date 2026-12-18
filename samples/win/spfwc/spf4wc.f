@@ -162,7 +162,7 @@ TRUE VALUE EnableEmit
 ' KEY?-GUI ' KEY? REPLACE-WORD
 
 : LastLineChange ( addr -- )
-  \ Çàìåíÿåò ïîñëåäíşş ñòğîêó òåêñòîì - ïğîìïò+ñòğîêà addr 
+  \ Çàìåíÿåò ïîñëåäíşş ñòğîêó òåêñòîì - ïğîìïò+ñòğîêà addr
    ASCIIZ> 1+ promptbuf *promptbuf + SWAP CMOVE
    (( SendToClVoid
      LastLineIndex
@@ -433,7 +433,7 @@ TO RunScript
 ;
 
 : RR
-  R0 @ RP@ - CELL / 2+ 1 DO 
+  R0 @ RP@ - CELL / 2+ 1 DO
     R0 @ I CELLS - STACK-ADDR. DROP
   LOOP
 ;
@@ -457,7 +457,7 @@ TO RunScript
       ELSE
         CASE
           cmdInclude    OF OpenFile IF TOtib (VK_RETURN) THEN ENDOF
-          cmdDbgInclude OF OpenFile IF 
+          cmdDbgInclude OF OpenFile IF
                          POSTPONE [DBG EVALUATE POSTPONE DBG] S" " TOtib (VK_RETURN)
                         THEN ENDOF
           cmdRunScript  OF clhwnd SetFocus DROP
@@ -587,7 +587,7 @@ VK_RETURN :M
   C/L tib W!
   tib SWAP EM_GETLINE SendToCl TO >in \ â tib
   \ åñëè ïîñëåäíÿÿ ñòğîêà, òî óäàëèì èç tib'à ïğîìïò
-  R> GETLINECOUNT 1- =   *promptbuf >in > 0=  AND IF 
+  R> GETLINECOUNT 1- =   *promptbuf >in > 0=  AND IF
     tib *promptbuf +  tib  >in *promptbuf -  DUP TO >in  MOVE
   THEN
   0 tib >in + C!

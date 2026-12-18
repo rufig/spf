@@ -1044,7 +1044,7 @@ TESTING PARSE-NAME
 \ test empty parse area
 { PARSE-NAME
   NIP -> 0 }
-{ PARSE-NAME   
+{ PARSE-NAME
   NIP -> 0 }
 
 { : parse-name-test ( "name1" "name2" -- n )
@@ -1055,5 +1055,5 @@ TESTING PARSE-NAME
 { parse-name-test abcdf abcde -> 1 }
 { parse-name-test abcde abcde
   -> 0 }
-{ parse-name-test abcde abcde  
+{ parse-name-test abcde abcde
   -> 0 }

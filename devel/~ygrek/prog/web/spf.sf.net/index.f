@@ -17,7 +17,7 @@ ALSO XHTML
 
 : notes-4.20 `https://sourceforge.net/project/shownotes.php?group_id=17919&release_id=655371 ;
 
-: bytes ( n -- s ) 
+: bytes ( n -- s )
   DUP 1024 < IF " {n} bytes" EXIT THEN
   1024 /MOD DUP 1024 < IF NIP " {n} KB" EXIT THEN
   NIP
@@ -27,8 +27,8 @@ ALSO XHTML
 
 : release ( `dl size `notes `date `comment )
   [env]
-  `comment env! `date env! `notes env! `size env HASH!N `dl env! 
-  
+  `comment env! `date env! `notes env! `size env HASH!N `dl env!
+
   << tr
    << td `dl env@ link-dl >>
    << td `size env HASH@N IF bytes STYPE THEN >>
@@ -44,7 +44,7 @@ ALSO XHTML
  %[ `0 `cellpadding $$ `0 `cellspacing $$ ]% `table atag
  << tr *> `File th <*> `Size th <*> ( `Notes th <*>) `Date th <*> `Comment th <* >>
 
- `spf4-20-setup.exe 
+ `spf4-20-setup.exe
  2257644
  notes-4.20
  S" 21 Jan 2009"
@@ -71,20 +71,20 @@ ALSO XHTML
  S" 21 Jan 2009"
  S" Linux devel tarball"
  release
- 
+
  `spforth4_4.20-1_i386.deb
  545120
  notes-4.20
  S" 21 Jan 2009"
  S" Debian GNU/Linux binary package, without devel"
- release 
- 
+ release
+
  ;
 
 : intro
    .block
    << `caps :span
- << `http://sourceforge.net/projects/spf link-tag 
+ << `http://sourceforge.net/projects/spf link-tag
     %[ `spf.png `src $$ `32px `height $$ `32px `width $$ S" SP-Forth" `alt $$ ]% `img /atag >> SPACE
    ." SP-Forth" >> "  is an ANS forth system for Windows and Linux.
 It features optimized native code generation, high speed execution, full ANS'94 support, small yet highly-extensible kernel,
@@ -118,17 +118,17 @@ big number of additional libraries for developing sophisticated windows applicat
 
 : link-tracker ( `name `extra -- )
    " http://sourceforge.net/tracker/?group_id=17919{s}" { s }
-   s STR@ link-text 
+   s STR@ link-text
    s STRFREE ;
 
 : tracker
  .block
-  `Bugtracker S" " link-tracker 
+  `Bugtracker S" " link-tracker
   mdash
   ." feel free to leave tickets concerning "
   `bugs `&atid=117919&func=browse link-tracker
   ." , documentation omissions, "
-  S" feature requests" `&atid=367919&func=browse link-tracker 
+  S" feature requests" `&atid=367919&func=browse link-tracker
   ." , etc." ;
 
 : link-list
@@ -149,18 +149,18 @@ big number of additional libraries for developing sophisticated windows applicat
  .block
  ." Docs available online:"
  ul plaintags
-  << li 
+  << li
     `SPF_README `docs/readme.en.html link-text
     ."  (" `ru `docs/readme.ru.html link-text ." )." >>
   << li `SPF_INTRO `docs/intro.en.html link-text
     ."  (" `ru `docs/intro.ru.html link-text ." )"
     mdash ." a short introduction, for those already familiar with some Forth-system and ANS'94 standard." >>
   << li `SPF_DEVEL `docs/devel.en.html link-text
-    ."  (" `ru `docs/devel.ru.html link-text ." )" 
+    ."  (" `ru `docs/devel.ru.html link-text ." )"
     mdash ." description and links to most used/useful libraries for SPF." >>
-  << li ." SPF_SRC (" `ru `docs/src.ru.html link-text ." )" 
+  << li ." SPF_SRC (" `ru `docs/src.ru.html link-text ." )"
     mdash ." quick overview of SPF kernel." >>
-  << li `SPF_ANS `docs/ans.en.html link-text 
+  << li `SPF_ANS `docs/ans.en.html link-text
     mdash ." documentation as required by ANS." >> ;
 
 : rufig
@@ -174,7 +174,7 @@ big number of additional libraries for developing sophisticated windows applicat
    %[ `http://sflogo.sourceforge.net/sflogo.php?group_id=17919&type=12 `src $$
       `120 `width $$
       `30 `height $$
-      S" Get SP-Forth - ANS Forth compiler at SourceForge.net. Fast, secure and Free Open Source software downloads" `alt $$ ]% 
+      S" Get SP-Forth - ANS Forth compiler at SourceForge.net. Fast, secure and Free Open Source software downloads" `alt $$ ]%
       `img /atag >>
 
   icon-valid
@@ -184,7 +184,7 @@ big number of additional libraries for developing sophisticated windows applicat
      S" View source" `alt $$ ]% `img /atag >>
 
 \  `small tag
-\   S" $Id$" TYPE 
+\   S" $Id$" TYPE
 ;
 
 : index
@@ -199,7 +199,7 @@ big number of additional libraries for developing sophisticated windows applicat
 
 `body tag
 
-<< `content :div 
+<< `content :div
 intro
 first
 \ download

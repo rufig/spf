@@ -89,7 +89,7 @@ SP-Forth v4.0 (SPF/4.0) может свободно использоваться
 работа с блоками (в них могут храниться форт  исходники/любые данные)
 
         BLK     BLOCK   BUFFER  EVALUATE
-        FLUSH   LOAD    SAVE-BUFFERS    UPDATE  
+        FLUSH   LOAD    SAVE-BUFFERS    UPDATE
 
 *** BLOCK-EXT
 работа с блоками - расширения
@@ -103,7 +103,7 @@ SP-Forth v4.0 (SPF/4.0) может свободно использоваться
         FILE-POSITION   FILE-SIZE       INCLUDE-FILE    INCLUDED
         OPEN-FILE       R/O     R/W     READ-FILE       READ-LINE
         REPOSITION-FILE RESIZE-FILE     S"      SOURCE-ID
-        W/O     WRITE-FILE      WRITE-LINE      
+        W/O     WRITE-FILE      WRITE-LINE
 
 *** FILE-EXT
 работа с файлами - расширения
@@ -138,7 +138,7 @@ SP-Forth v4.0 (SPF/4.0) может свободно использоваться
 ***  LOCALS-EXT
 локальные переменные - расширения
 
-       LOCALS| 
+       LOCALS|
 
 ***  MEMORY
 работа с локальной памятью
@@ -207,7 +207,7 @@ SP-Forth v4.0 (SPF/4.0) может свободно использоваться
 *** PTOOLS-EXT
 Вспомогательные слова 2.
         ;CODE   AHEAD   ASSEMBLER       BYE     CODE    CS-PICK
-        CS-ROLL EDITOR  FORGET  STATE   [ELSE]  [IF]    [THEN]  
+        CS-ROLL EDITOR  FORGET  STATE   [ELSE]  [IF]    [THEN]
 
 ***  STACK
 работа со стеком возвратов
@@ -347,14 +347,14 @@ SP-Forth v4.0 (SPF/4.0) может свободно использоваться
 ***  TIME
 время
 
-    FACILITY:           MS      TIME&DATE       
+    FACILITY:           MS      TIME&DATE
 
 ***  ERROR
 обработка ошибок
 
     CORE:               ABORT   ABORT"  QUIT
     EXCEPTION:          CATCH   THROW
-    EXCEPTION_EXT:      ABORT   ABORT"  
+    EXCEPTION_EXT:      ABORT   ABORT"
 
 ***  COND
 условия трансляции [IF]...

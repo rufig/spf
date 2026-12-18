@@ -16,7 +16,7 @@ VARIABLE NestOut
 
 
 : OUT
-\ прекратить отладку текущего определения, 
+\ прекратить отладку текущего определения,
 \ восстановить на уровне выше
    Nesting @ NestOut !
 ;
@@ -45,21 +45,21 @@ CREATE debugTIB 80 CHARS ALLOT
    cell - адрес CLINE
    cell - смещение_относительно_CLINE/длина_слова
    CALL XT - само слово
-    
+
    Посему используется R@ @...
 )
 
 : DBG-XT ( addr u -- )
-   DBG-RTime @  
+   DBG-RTime @
    Nesting @ NestOut @ < AND
-   IF 
+   IF
       R@ @ 1+ ( skip счетчик)
       R@ CELL+ @ DUP 0xFFFF AND \ длина
       SWAP 16 RSHIFT \ смещение
       ROT + SWAP \ addr u
       R> 2 CELLS + >R
       SPACE R@ WordByAddr TYPE SPACE
-      ." Nxt[" Nesting @ 0 <# #S #> 
+      ." Nxt[" Nesting @ 0 <# #S #>
       TYPE ." ]: "
       TYPE  1000 NestOut !
       eval_debug_statements
@@ -73,9 +73,9 @@ VARIABLE DBG-ADDR?
 
 : DBG-TOKEN
    STATE @ DBG-CTime @ AND DBG-ADDR? @ AND
-   IF 
+   IF
       C-LINE @ DBG-ADDR @ !
-      DBG-IN @ 16 LSHIFT 
+      DBG-IN @ 16 LSHIFT
       >IN @ DBG-IN @ - OR DBG-ADDR @ CELL+ !
       DBG-ADDR? 0!
    THEN
@@ -84,8 +84,8 @@ VARIABLE DBG-ADDR?
 : CLINE,
 \ компилирует SOURCE в HERE как строку со счетчиком,
 \ dbg-xt берет отсюда слова для вывода
-   STATE @ DBG-CTime @ AND 
-   IF 
+   STATE @ DBG-CTime @ AND
+   IF
       HERE BRANCH, >MARK
       HERE C-LINE !
       SOURCE DUP C,
@@ -98,7 +98,7 @@ VARIABLE DBG-ADDR?
 : DBG-ALLOT
 \ зарезервировать место под отладочный код,
 \ посткомпиляция
-     STATE @ DBG-CTime @ AND 
+     STATE @ DBG-CTime @ AND
      IF  POSTPONE DBG-XT
          HERE DBG-ADDR !
          TRUE DBG-ADDR? !
@@ -110,7 +110,7 @@ VARIABLE DBG-ADDR?
    CLINE,
    BEGIN
      STATE @ IF >IN @ DBG-IN ! THEN
-     NextWord DUP 
+     NextWord DUP
    WHILE
      DBG-ALLOT
      2DUP S" ;" COMPARE 0= IF DBG-TOKEN THEN
@@ -143,6 +143,6 @@ FALSE WARNING !
 
 : ;
    DBG-CTime @ IF POSTPONE -Nest THEN
-   POSTPONE ; 
+   POSTPONE ;
 ; IMMEDIATE
 TRUE WARNING !

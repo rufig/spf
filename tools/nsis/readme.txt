@@ -45,7 +45,7 @@ XSLT процессор нужен для конвертации списка библиотек docs/devel.xml в html.
 2. Скопировать содержимое spf4root в корневой каталог рабочей копии.
 3. Скопировать html и сопутствующие файлы с http://www.forth.org.ru/~yz
    (например wget'ом) и положить в devel/~yz
-4. Увеличить (если требуется) SPF-KERNEL-VERSION в 
+4. Увеличить (если требуется) SPF-KERNEL-VERSION в
    src/spf.f
    src/win/res/spf.manifest
    src/win/res/spf.rc

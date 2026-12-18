@@ -4,7 +4,7 @@ spforth4 (4.20-1) unstable; urgency=low
   * This is my first Debian package
   * Adjusted the Makefile to install in $DESTDIR
   * Use quilt
-  * +LibRootDirName 
+  * +LibRootDirName
   * FIND-FULLNAME will correctly find installed spforth files
   * +HomeDirName
   * patch for ~/.spf4.ini

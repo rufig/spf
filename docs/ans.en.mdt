@@ -27,7 +27,7 @@
 ###[General notes](#general)
 
 Maximum ANS conformity is achieved by including `lib/include/ansi.f`.
-Additional words are defined, some of them dummies, etc. 
+Additional words are defined, some of them dummies, etc.
 
 Also, a non-standard optimization of FILE wordset is fixed - `OPEN-FILE`,
 `CREATE-FILE` and other implicitly treat the input string as zero-ended (ignoring the
@@ -42,13 +42,13 @@ helpful for using non-SPF libraries.
 <a id="impl"/>
 ###[Implementation-defined options](#impl)
 
-* aligned address requirements ({std 3.1.3.3} Addresses); 
+* aligned address requirements ({std 3.1.3.3} Addresses);
 
   No requirements. You can access data at any address. Though `CREATE` aligns
   code to even adresses for more speed.
 
 * behavior of {std 6.1.1320} EMIT for non-graphic characters;
-  
+
   `TYPE` and `EMIT` fully depend on the OS API for handling special chracters,
   on Windows this results in performing special assigned actions such as Line
   Feed, Carriage Return, Beep etc
@@ -59,40 +59,40 @@ helpful for using non-SPF libraries.
   capabilities of the shell. On Windows by default it provides command history
   and convenient one line editing with arrows, Ins, Del, Bksp etc
 
-* character set ({std 3.1.2} Character types, {std 6.1.1320} EMIT, {std 6.1.1750} KEY); 
+* character set ({std 3.1.2} Character types, {std 6.1.1320} EMIT, {std 6.1.1750} KEY);
 
   ?
 
-* character-aligned address requirements ({std 3.1.3.3} Addresses); 
+* character-aligned address requirements ({std 3.1.3.3} Addresses);
 
   No requirements are imposed. Character aligned data can start at any address.
 
-* character-set-extensions matching characteristics ({std 3.4.2} Finding definition names); 
+* character-set-extensions matching characteristics ({std 3.4.2} Finding definition names);
 
   The definition name matches the search string when and only when the
   corresponding characters in both strings are equal. As a consequence, SPF is
   case-sensitive.
 
-* conditions under which control characters match a space delimiter ({std 3.4.1.1} Delimiters); 
+* conditions under which control characters match a space delimiter ({std 3.4.1.1} Delimiters);
 
   Parser treats all characters with ascii code less or equal to 32 (`BL`) as
   delimiters. This behaviour doesn't depend on the input source.
 
-* format of the control-flow stack ({std 3.2.3.2} Control-flow stack); 
+* format of the control-flow stack ({std 3.2.3.2} Control-flow stack);
 
   Control flow stack is available and implemented using the data stack.
   Separate control flow stack implementation is available as an extension
   `~mak/lib/a_if.f`.
 
-* conversion of digits larger than thirty-five ({std 3.2.1.2} Digit conversion); 
+* conversion of digits larger than thirty-five ({std 3.2.1.2} Digit conversion);
 
-  SPF converts digits according to the ASCII character table, so `50 BASE ! a 0[ DECIMAL . .` 
+  SPF converts digits according to the ASCII character table, so `50 BASE ! a 0[ DECIMAL . .`
   will produce `36 42`.
 
   An ambiguous condition exists if current number-conversion radix is more then 255.
 
 
-* display after input terminates in {std 6.1.0695} ACCEPT and {std 6.2.1390} EXPECT; 
+* display after input terminates in {std 6.1.0695} ACCEPT and {std 6.2.1390} EXPECT;
 
   Depends on the shell, by default the input is echoed while typing and
   remains on the screen at the same position when input is finished, with
@@ -102,45 +102,45 @@ helpful for using non-SPF libraries.
 
   ?
 
-* input line terminator ({std 3.2.4.1} User input device); 
+* input line terminator ({std 3.2.4.1} User input device);
 
   Input line is terminated with the sequence of two characters CRLF (ASCII codes
   hex 0D 0A). `UNIX-LINES` switches to LF (ASCII hex 0x0A), `DOS-LINES` restores
   default behavior. Current input line terminator is `EOLN ( -- a u )`.
 
-* maximum size of a counted string, in characters ({std 3.1.3.4} Counted strings, {std 6.1.2450} WORD); 
+* maximum size of a counted string, in characters ({std 3.1.3.4} Counted strings, {std 6.1.2450} WORD);
 
   255 characters
 
-* maximum size of a parsed string ({std 3.4.1} Parsing); 
+* maximum size of a parsed string ({std 3.4.1} Parsing);
 
   255 characters ?
 
-* maximum size of a definition name, in characters ({std 3.3.1.2} Definition names); 
+* maximum size of a definition name, in characters ({std 3.3.1.2} Definition names);
 
   255 characters ?
 
-* maximum string length for {std 6.1.1345} ENVIRONMENT?, in characters; 
+* maximum string length for {std 6.1.1345} ENVIRONMENT?, in characters;
 
   not limited by implementation of `ENVIRONMENT?`
 
-* method of selecting {std 3.2.4.1} User input device; 
+* method of selecting {std 3.2.4.1} User input device;
 
   User input is taken from file handle `H-STDIN`. By default it is a standard
-  input stream, i.e. console. 
+  input stream, i.e. console.
 
-* method of selecting {std 3.2.4.2} User output device; 
+* method of selecting {std 3.2.4.2} User output device;
 
   TYPE outputs to the file which handle is `H-STDOUT`. By default it goes to
   standard output i.e. console window.
 
-* methods of dictionary compilation ({std 3.3} The Forth dictionary); 
+* methods of dictionary compilation ({std 3.3} The Forth dictionary);
 
-* number of bits in one address unit ({std 3.1.3.3} Addresses); 
+* number of bits in one address unit ({std 3.1.3.3} Addresses);
 
   8 bits in one address unit.
 
-* number representation and arithmetic ({std 3.2.1.1} Internal number representation); 
+* number representation and arithmetic ({std 3.2.1.1} Internal number representation);
 
   ?
 
@@ -153,55 +153,55 @@ helpful for using non-SPF libraries.
   -   0 <= +d <= 2^63 - 1
   -   0 <= ud <= 2^64 - 1
 
-* read-only data-space regions ({std 3.3.3} Data space); 
+* read-only data-space regions ({std 3.3.3} Data space);
 
-* size of buffer at {std 6.1.2450} WORD ({std 3.3.3.6} Other transient regions); 
+* size of buffer at {std 6.1.2450} WORD ({std 3.3.3.6} Other transient regions);
 
   255 bytes.
 
-* size of one cell in address units ({std 3.1.3} Single-cell types); 
+* size of one cell in address units ({std 3.1.3} Single-cell types);
 
   4 address units
 
-* size of one character in address units ({std 3.1.2} Character types); 
+* size of one character in address units ({std 3.1.2} Character types);
 
   1 address unit
 
-* size of the keyboard terminal input buffer ({std 3.3.3.5} Input buffers); 
+* size of the keyboard terminal input buffer ({std 3.3.3.5} Input buffers);
 
   1024 bytes
 
-* size of the pictured numeric output string buffer ({std 3.3.3.6} Other transient regions); 
+* size of the pictured numeric output string buffer ({std 3.3.3.6} Other transient regions);
 
   4096 bytes
 
-* size of the scratch area whose address is returned by {std 6.2.2000} PAD ({std 3.3.3.6} Other transient regions); 
+* size of the scratch area whose address is returned by {std 6.2.2000} PAD ({std 3.3.3.6} Other transient regions);
 
   1024 bytes
 
-* system case-sensitivity characteristics ({std 3.4.2} Finding definition names); 
+* system case-sensitivity characteristics ({std 3.4.2} Finding definition names);
 
   SPF kernel is case sensitive. Extension `lib/ext/caseins.f` replaces
   `SEARCH-WORDLIST` to perform case-insensitive search.
 
-* system prompt ({std 3.4} The Forth text interpreter, {std 6.1.2050} QUIT); 
+* system prompt ({std 3.4} The Forth text interpreter, {std 6.1.2050} QUIT);
 
   None
 
-* type of division rounding ({std 3.2.2.1} Integer division, {std 6.1.0100} */, {std 6.1.0110} */MOD, {std 6.1.0230} /, {std 6.1.0240} /MOD, {std 6.1.1890} MOD); 
+* type of division rounding ({std 3.2.2.1} Integer division, {std 6.1.0100} */, {std 6.1.0110} */MOD, {std 6.1.0230} /, {std 6.1.0240} /MOD, {std 6.1.1890} MOD);
 
   ?
 
-* values of {std 6.1.2250} STATE when true; 
+* values of {std 6.1.2250} STATE when true;
 
   TRUE i.e. -1
 
 
 
 
-* values returned after arithmetic overflow ({std 3.2.2.2} Other integer operations); 
+* values returned after arithmetic overflow ({std 3.2.2.2} Other integer operations);
 
-  
+
 
 * whether the current definition can be found after {std 6.1.1250} DOES> ({std 6.1.0450} :).
 
@@ -307,32 +307,32 @@ helpful for using non-SPF libraries.
 <a id="amb"/>
 ###[Ambiguous conditions](#amb)
 
-* a name is neither a valid definition name nor a valid number during text interpretation ({std 3.4} The Forth text interpreter); 
+* a name is neither a valid definition name nor a valid number during text interpretation ({std 3.4} The Forth text interpreter);
 
   Context vocabulary is searched for the `NOTFOUND` word. If it is present - it is executed
   with the name in question as a parameter. More details in [intro](intro.en.html#notfound).
   If the word is not processed by `NOTFOUND` or `NOTFOUND` itself is missing - exception `-2003`
-  is thrown. By default exception is caught by main handler and system `QUIT`s. 
+  is thrown. By default exception is caught by main handler and system `QUIT`s.
 
-* a definition name exceeded the maximum length allowed ({std 3.3.1.2} Definition names); 
+* a definition name exceeded the maximum length allowed ({std 3.3.1.2} Definition names);
 
   exception
 
-* addressing a region not listed in {std 3.3.3} Data Space; 
+* addressing a region not listed in {std 3.3.3} Data Space;
 
-* argument type incompatible with specified input parameter, e.g., passing a flag to a word expecting an n ({std 3.1} Data types); 
+* argument type incompatible with specified input parameter, e.g., passing a flag to a word expecting an n ({std 3.1} Data types);
 
   No types verification available. Everything on the data stack is a cell.
 
-* attempting to obtain the execution token, (e.g., with {std 6.1.0070} ', {std 6.1.1550} FIND, etc.) of a definition with undefined interpretation semantics; 
+* attempting to obtain the execution token, (e.g., with {std 6.1.0070} ', {std 6.1.1550} FIND, etc.) of a definition with undefined interpretation semantics;
 
   Returns execution token which will fail when executed
 
-* dividing by zero ({std 6.1.0100} \*/, {std 6.1.0110} \*/MOD, {std 6.1.0230} /, {std 6.1.0240} /MOD, {std 6.1.1561} FM/MOD, {std 6.1.1890} MOD, {std 6.1.2214} SM/REM, {std 6.1.2370} UM/MOD, {std 8.6.1.1820} M*/); 
+* dividing by zero ({std 6.1.0100} \*/, {std 6.1.0110} \*/MOD, {std 6.1.0230} /, {std 6.1.0240} /MOD, {std 6.1.1561} FM/MOD, {std 6.1.1890} MOD, {std 6.1.2214} SM/REM, {std 6.1.2370} UM/MOD, {std 8.6.1.1820} M*/);
 
   Exception 0xC0000094
 
-* insufficient data-stack space or return-stack space (stack overflow); 
+* insufficient data-stack space or return-stack space (stack overflow);
 
   Data stack and return stack share the same space (data stack grows up from
   the start, return stack grows down from the end), so stack overflow results
@@ -340,105 +340,105 @@ helpful for using non-SPF libraries.
   exception. Extension `~ss/ext/stack-guard.f` tries to detect stack overflow
   and throw the appropriate exception.
 
-* insufficient space for loop-control parameters; 
+* insufficient space for loop-control parameters;
 
   ?
 
-* insufficient space in the dictionary; 
+* insufficient space in the dictionary;
 
   Ordinary dictionary size is limited by the size of data space. On overflow AV exception occurs
-  (0xC0000005). Data space size can be increased by N bytes before `SAVE`ing new system with 
+  (0xC0000005). Data space size can be increased by N bytes before `SAVE`ing new system with
 
 		HERE IMAGE-BASE - N + TO IMAGE-SIZE
 
   This will take effect only after `SAVE`ing and launching saved system.
-  
+
   <small>It is possible to reallocate data space in live system (?)</small>
 
-* interpretating a word with undefined interpretation semantics; 
+* interpretating a word with undefined interpretation semantics;
 
   Usually it will raise exception -312 (Compilation mode only), but can be an undefined behaviour
 
-* modifying the contents of the input buffer or a string literal ({std 3.3.3.4} Text-literal regions, {std 3.3.3.5} Input buffers); 
+* modifying the contents of the input buffer or a string literal ({std 3.3.3.4} Text-literal regions, {std 3.3.3.5} Input buffers);
 
   no problems as long as you don't exceed the buffer space
 
-* overflow of a pictured numeric output string; 
+* overflow of a pictured numeric output string;
 
   AV
 
-* parsed string overflow; 
+* parsed string overflow;
 
   AV
 
-* producing a result out of range, e.g., multiplication (using \*) results in a value too big to be represented by a single-cell integer ({std 6.1.0090} \*, {std 6.1.0100} \*/, {std 6.1.0110} \*/MOD, {std 6.1.0570} >NUMBER, {std 6.1.1561} FM/MOD, {std 6.1.2214} SM/REM, {std 6.1.2370} UM/MOD, {std 6.2.0970} CONVERT, {std 8.6.1.1820} M*/); 
+* producing a result out of range, e.g., multiplication (using \*) results in a value too big to be represented by a single-cell integer ({std 6.1.0090} \*, {std 6.1.0100} \*/, {std 6.1.0110} \*/MOD, {std 6.1.0570} >NUMBER, {std 6.1.1561} FM/MOD, {std 6.1.2214} SM/REM, {std 6.1.2370} UM/MOD, {std 6.2.0970} CONVERT, {std 8.6.1.1820} M*/);
 
   silent truncation modulo maximum value size (2^32, 2^64)
 
-* reading from an empty data stack or return stack (stack underflow); 
+* reading from an empty data stack or return stack (stack underflow);
 
-  data stack underflow results in exception -4, underflowing return stack will either 
+  data stack underflow results in exception -4, underflowing return stack will either
   do nothing or silently take down the system
 
-* unexpected end of input buffer, resulting in an attempt to use a zero-length string as a name; 
+* unexpected end of input buffer, resulting in an attempt to use a zero-length string as a name;
 
 
 
-* \>IN greater than size of input buffer ({std 3.4.1} Parsing); 
+* \>IN greater than size of input buffer ({std 3.4.1} Parsing);
 
-* {std 6.1.2120} RECURSE appears after {std 6.1.1250} DOES>; 
+* {std 6.1.2120} RECURSE appears after {std 6.1.1250} DOES>;
 
-* argument input source different than current input source for {std 6.2.2148} RESTORE-INPUT; 
+* argument input source different than current input source for {std 6.2.2148} RESTORE-INPUT;
 
-* data space containing definitions is de-allocated ({std 3.3.3.2} Contiguous regions); 
+* data space containing definitions is de-allocated ({std 3.3.3.2} Contiguous regions);
 
-* data space read/write with incorrect alignment ({std 3.3.3.1} Address alignment); 
-
-  Ok
-
-* data-space pointer not properly aligned ({std 6.1.0150} ,, {std 6.1.0860} C,); 
+* data space read/write with incorrect alignment ({std 3.3.3.1} Address alignment);
 
   Ok
 
-* less than u+2 stack items ({std 6.2.2030} PICK, {std 6.2.2150} ROLL); 
+* data-space pointer not properly aligned ({std 6.1.0150} ,, {std 6.1.0860} C,);
+
+  Ok
+
+* less than u+2 stack items ({std 6.2.2030} PICK, {std 6.2.2150} ROLL);
 
   Silently returns some random number
 
-* loop-control parameters not available ( {std 6.1.0140} +LOOP, {std 6.1.1680} I, {std 6.1.1730} J, {std 6.1.1760} LEAVE, {std 6.1.1800} LOOP, {std 6.1.2380} UNLOOP); 
+* loop-control parameters not available ( {std 6.1.0140} +LOOP, {std 6.1.1680} I, {std 6.1.1730} J, {std 6.1.1760} LEAVE, {std 6.1.1800} LOOP, {std 6.1.2380} UNLOOP);
 
-* most recent definition does not have a name ({std 6.1.1710} IMMEDIATE); 
-
-  AV
-
-* name not defined by {std 6.2.2405} VALUE used by {std 6.2.2295} TO; 
+* most recent definition does not have a name ({std 6.1.1710} IMMEDIATE);
 
   AV
 
-* name not found ({std 6.1.0070} ', {std 6.1.2033} POSTPONE, {std 6.1.2510} ['], {std 6.2.2530} [COMPILE]); 
+* name not defined by {std 6.2.2405} VALUE used by {std 6.2.2295} TO;
+
+  AV
+
+* name not found ({std 6.1.0070} ', {std 6.1.2033} POSTPONE, {std 6.1.2510} ['], {std 6.2.2530} [COMPILE]);
 
   exception -321 (Not found)
 
-* parameters are not of the same type ({std 6.1.1240} DO, {std 6.2.0620} ?DO, {std 6.2.2440} WITHIN); 
+* parameters are not of the same type ({std 6.1.1240} DO, {std 6.2.0620} ?DO, {std 6.2.2440} WITHIN);
 
   not verified, all types are treated the same
 
-* {std 6.1.2033} POSTPONE or {std 6.2.2530} [COMPILE] applied to {std 6.2.2295} TO; 
+* {std 6.1.2033} POSTPONE or {std 6.2.2530} [COMPILE] applied to {std 6.2.2295} TO;
 
   ?
 
-* string longer than a counted string returned by {std 6.1.2450} WORD; 
+* string longer than a counted string returned by {std 6.1.2450} WORD;
 
   ?
 
-* u greater than or equal to the number of bits in a cell ({std 6.1.1805} LSHIFT, {std 6.1.2162} RSHIFT); 
+* u greater than or equal to the number of bits in a cell ({std 6.1.1805} LSHIFT, {std 6.1.2162} RSHIFT);
 
   the number of bits is taken modulo 32
 
-* word not defined via {std 6.1.1000} CREATE ({std 6.1.0550} >BODY, {std 6.1.1250} DOES>); 
+* word not defined via {std 6.1.1000} CREATE ({std 6.1.0550} >BODY, {std 6.1.1250} DOES>);
 
   undefined behaviour
 
-* words improperly used outside {std 6.1.0490} <# and {std 6.1.0040} #> ({std 6.1.0030} #, {std 6.1.0050} #S, {std 6.1.1670} HOLD, {std 6.1.2210} SIGN). 
+* words improperly used outside {std 6.1.0490} <# and {std 6.1.0040} #> ({std 6.1.0030} #, {std 6.1.0050} #S, {std 6.1.1670} HOLD, {std 6.1.2210} SIGN).
 
   UB
 
@@ -569,14 +569,14 @@ helpful for using non-SPF libraries.
 <a id="other"/>
 ###[Other system documentation](#other)
 
-* list of non-standard words using {std 6.2.2000} PAD ({std 3.3.3.6} Other transient regions); 
+* list of non-standard words using {std 6.2.2000} PAD ({std 3.3.3.6} Other transient regions);
 
-* operator's terminal facilities available; 
+* operator's terminal facilities available;
 
-* program data space available, in address units; 
+* program data space available, in address units;
 
-* return stack space available, in cells; 
+* return stack space available, in cells;
 
-* stack space available, in cells; 
+* stack space available, in cells;
 
-* system dictionary space required, in address units. 
+* system dictionary space required, in address units.

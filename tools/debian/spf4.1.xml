@@ -47,7 +47,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
   <!-- Fill in your name for FIRSTNAME and SURNAME. -->
   <!ENTITY dhfirstname "ygrek">
   <!ENTITY dhsurname   "">
-  <!-- dhusername could also be set to "&firstname; &surname;". -->  
+  <!-- dhusername could also be set to "&firstname; &surname;". -->
   <!ENTITY dhusername  "ygrek">
   <!ENTITY dhemail     "ygrek@forth.org.ru">
   <!-- SECTION should be 1-8, maybe w/ subsection other parameters are
@@ -117,7 +117,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
   <refsect1 id="options">
     <title>OPTIONS</title>
     <para><command>&dhpackage;</command> doesn't have any usual command line options, but instead evaluates
-    whole command line as forth code. One can define special words to imitate 
+    whole command line as forth code. One can define special words to imitate
     command line options if needed.</para>
     <para>
     When run without any arguments <command>&dhpackage;</command> will print informative title
@@ -178,8 +178,8 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
   <refsect1 id="diagnostics">
     <title>DIAGNOSTICS</title>
     <para>Any errors (during evaluating user input or file) will QUIT into interpreter awaiting user input.
-    Error number and the corresponding text (taken from <filename>/usr/lib/spforth4/lib/SPF.ERR</filename>) 
-    will be issued to <filename class="devicefile">stdout</filename>. When this behaviour is undesired (e.g. 
+    Error number and the corresponding text (taken from <filename>/usr/lib/spforth4/lib/SPF.ERR</filename>)
+    will be issued to <filename class="devicefile">stdout</filename>. When this behaviour is undesired (e.g.
     in scripts) &mdash; wrap the main word with CATCH and process errors programmatically.</para>
     <para><command>&dhpackage;</command> provides some return codes, that can
       be used in scripts:</para>

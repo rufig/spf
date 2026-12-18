@@ -21,7 +21,7 @@
 start
 
 0 [IF]
-Introduction 
+Introduction
 ============
 The application tests have been separated from the primitive tests.
 Constants have been declared and modified so that the runtimes
@@ -319,7 +319,7 @@ previous
 iForth ForthSystem = [IF]
 
 1 CELLS constant CELL
-   0    constant HWND_DESKTOP 
+   0    constant HWND_DESKTOP
    1    constant WM_CLOSE
 
 : NOT ( u1 -- u2 )
@@ -337,7 +337,7 @@ iForth ForthSystem = [IF]
 [then]
 
 : buffer: \ n -- ; -- addr
-  create here  over allot  swap erase IMMEDIATE 
+  create here  over allot  swap erase IMMEDIATE
   does> ALITERAL ;
 
 : [o/n]   \ -- ; stop optimiser treating * DROP etc as no code
@@ -639,7 +639,7 @@ ALIGN-CACHE
   R@  8 and 0<>       \ Tap at position 28.
   xor                                   \ If the XOR of the taps is non-zero...
   if
-    R> 1 RSHIFT $40000000 OR 
+    R> 1 RSHIFT $40000000 OR
     ShiftRegister !
   else
     R> 1 RSHIFT ShiftRegister !
@@ -650,7 +650,7 @@ ALIGN-CACHE
   ShiftRegister @
   dup dup 3 rshift  xor  1 and    \ XOR of bits 31 and 28, where bit 31=lsb
   if
-    dup 1 RSHIFT $40000000 OR 
+    dup 1 RSHIFT $40000000 OR
     ShiftRegister !
   else
     dup 1 RSHIFT ShiftRegister !
@@ -780,7 +780,7 @@ ALIGN-CACHE
 : checked \ flag --
   ABORT" File Access Error. " ;
 
-: read-char \ file -- char 
+: read-char \ file -- char
         drop getnextchar 0= if -1 then
 ;
 
@@ -1119,7 +1119,7 @@ Author:  Reinhold P. Weicker, CACM Vol 27, No 10, 10/84 pg. 1013
         appropriate for Forth.
 
         The following program contains statements of a high-level
-        programming language (Forth) in a distribution considered 
+        programming language (Forth) in a distribution considered
         representative:
 
         statements                      53%
@@ -1143,10 +1143,10 @@ Author:  Reinhold P. Weicker, CACM Vol 27, No 10, 10/84 pg. 1013
         The source code was "pre-optimized" on a word-to-word basis with
         the programmer acting as a pre-processor to the compiler.
 
-        Real Forth programmers would rather be found dead than 
+        Real Forth programmers would rather be found dead than
         write disgusting programs like this.
 
-        If you understand what both DHRYSTON.C and DHRYSTON.FRT are doing, 
+        If you understand what both DHRYSTON.C and DHRYSTON.FRT are doing,
         you'll never trust a benchmark again.
 
 [THEN]
@@ -1155,15 +1155,15 @@ ANSSYSTEM [IF]
 DECIMAL
 
 \ -- Control human fatigue factor
-500000 VALUE LOOPS     
+500000 VALUE LOOPS
 
 \ -- Some types
-1 CONSTANT Ident1       
-2 CONSTANT Ident2       
-3 CONSTANT Ident3       
-4 CONSTANT Ident4       
-5 CONSTANT Ident5       
-0 CONSTANT NIL          
+1 CONSTANT Ident1
+2 CONSTANT Ident2
+3 CONSTANT Ident3
+4 CONSTANT Ident4
+5 CONSTANT Ident5
+0 CONSTANT NIL
 
 SPF4 ForthSystem = [IF] CASE-INS OFF [THEN]
 CHAR A CONSTANT 'A'
@@ -1175,16 +1175,16 @@ CHAR X CONSTANT 'X'
 CHAR Z CONSTANT 'Z'
 SPF4 ForthSystem = [IF] CASE-INS ON [THEN]
 
-CREATE  Array1Glob      50        CELLS ALLOT   
-CREATE  Array2Glob      50 DUP *  CELLS ALLOT   
+CREATE  Array1Glob      50        CELLS ALLOT
+CREATE  Array2Glob      50 DUP *  CELLS ALLOT
 
-0 VALUE /bytes  
+0 VALUE /bytes
 ALIGN-CACHE
 
 \ -- Some obvious macro's
-: []Array1Par    S" CELLS Array1Par + "        EVALUATE ; IMMEDIATE 
-: [][]Array2Par  S" 50 * + CELLS Array2Par + " EVALUATE ; IMMEDIATE 
-: ADDRESS ; IMMEDIATE 
+: []Array1Par    S" CELLS Array1Par + "        EVALUATE ; IMMEDIATE
+: [][]Array2Par  S" 50 * + CELLS Array2Par + " EVALUATE ; IMMEDIATE
+: ADDRESS ; IMMEDIATE
 
 : RECORD        CREATE  0 TO /bytes  HERE 0 ,   \ ( -- sys )
                 DOES>   @ ALLOCATE THROW  ;     \ ( -- addr )
@@ -1192,16 +1192,16 @@ ALIGN-CACHE
 : END           /bytes SWAP ! ;                 \ ( sys -- )
 
 : SIMPLE-TYPE   CREATE  ,                       \ ( fieldlength> -- )
-                DOES>   @ 
+                DOES>   @
                   CREATE IMMEDIATE
                         /bytes ,
                         /bytes + TO /bytes
                   DOES> @                       \ ( 'record -- 'offset )
-                        S" LITERAL + " EVALUATE ; 
+                        S" LITERAL + " EVALUATE ;
 
- 1  CELLS SIMPLE-TYPE   RecordPtr       
+ 1  CELLS SIMPLE-TYPE   RecordPtr
  1  CELLS SIMPLE-TYPE   Enumeration             \ one of Ident1 .. Ident5
- 1  CELLS SIMPLE-TYPE   OneToFifty      
+ 1  CELLS SIMPLE-TYPE   OneToFifty
 31  CHARS SIMPLE-TYPE   String30                \ extra count byte
 
 RECORD RecordType                               \ offset
@@ -1210,17 +1210,17 @@ RECORD RecordType                               \ offset
                 Enumeration  EnumComp           \ 2 CELLS
                 OneToFifty   IntComp            \ 3 CELLS
                 String30     StringComp         \ 4 CELLS
-END 
+END
 
 \ -- Some global variables
-0 VALUE IntGlob         
-0 VALUE BoolGlob        
-0 VALUE Char1Glob       
-0 VALUE Char2Glob       
-0 VALUE p^      
+0 VALUE IntGlob
+0 VALUE BoolGlob
+0 VALUE Char1Glob
+0 VALUE Char2Glob
+0 VALUE p^
 
-NIL VALUE PtrGlb        
-NIL VALUE PtrGlbNext    
+NIL VALUE PtrGlb
+NIL VALUE PtrGlbNext
 ALIGN-CACHE
 
 : Proc7         S" + 2 + " EVALUATE ; IMMEDIATE \ ( n1 n2 -- n3 )
@@ -1229,9 +1229,9 @@ ALIGN-CACHE
                           SWAP !
                      ELSE DROP 100 TO IntGlob
                      THEN
-                10 IntGlob  Proc7   PtrGlb IntComp ! ; 
+                10 IntGlob  Proc7   PtrGlb IntComp ! ;
 
-: Func3         S" Ident3 = " EVALUATE ; IMMEDIATE 
+: Func3         S" Ident3 = " EVALUATE ; IMMEDIATE
 
 : Proc6 ( n1 n2 -- n )
                 OVER LOCALS| n n2 n1 |
@@ -1240,16 +1240,16 @@ ALIGN-CACHE
                     Ident1 OF Ident1            ENDOF
                     Ident2 OF IntGlob
                                100 > IF Ident1
-                                   ELSE Ident4 
+                                   ELSE Ident4
                                    THEN         ENDOF
                     Ident3 OF Ident2            ENDOF
                     Ident4 OF n                 ENDOF
                     Ident5 OF Ident3            ENDOF
                     ABORT" Proc6: argument out of range"
-                ENDCASE ; 
+                ENDCASE ;
 
 : Proc1 ( 'record -- )
-                TO p^                           
+                TO p^
                 PtrGlb  p^ PtrComp !
                 5       p^ IntComp !
                 p^ IntComp @   p^ PtrComp @ IntComp !
@@ -1261,18 +1261,18 @@ ALIGN-CACHE
                       PtrGlb PtrComp  p^ PtrComp @ PtrComp !
                       p^ PtrComp @ IntComp DUP @  10  Proc7 SWAP !
                 ELSE  p^ PtrComp @ p^ !
-                THEN ; 
+                THEN ;
 
 : Proc2 ( val -- val' )
                 DUP 10 + LOCALS| IntLoc |
                 BEGIN   Char1Glob 'A' =         \ This one never ends
                 WHILE   IntLoc 1- TO IntLoc     \ unless Char = 'A' ??
-                        DROP IntLoc IntGlob - 
+                        DROP IntLoc IntGlob -
                         TRUE
-                UNTIL   THEN ; 
+                UNTIL   THEN ;
 
-: Proc4         S" 'B' TO Char2Glob "                    EVALUATE ; IMMEDIATE 
-: Proc5         S" 'A' TO Char1Glob  FALSE TO BoolGlob " EVALUATE ; IMMEDIATE 
+: Proc4         S" 'B' TO Char2Glob "                    EVALUATE ; IMMEDIATE
+: Proc5         S" 'A' TO Char1Glob  FALSE TO BoolGlob " EVALUATE ; IMMEDIATE
 
 : Proc8 ( 'array1 'array2 n1 n2 -- )
                 SWAP 5 + LOCALS| IntLoc IntParI2 Array2Par Array1Par |
@@ -1326,48 +1326,48 @@ ALIGN-CACHE
                 Ident1      PtrGlb Discr    !
                 Ident3      PtrGlb EnumComp !
                 40          PtrGlb IntComp  !
-                C" DHRYSTONE PROGRAM, SOME STRING" 
+                C" DHRYSTONE PROGRAM, SOME STRING"
                 DUP C@ 1+  PtrGlb StringComp  SWAP MOVE
-   LOOPS 0 DO   
-                Proc5  
+   LOOPS 0 DO
+                Proc5
                 Proc4
                 2 TO IntLoc1  3 TO IntLoc2
-                C" DHRYSTONE PROGRAM, 2'ND STRING" 
+                C" DHRYSTONE PROGRAM, 2'ND STRING"
                 DUP C@ 1+ String2Loc SWAP MOVE
                 Ident2 TO EnumLoc
-                String1Loc String2Loc  Func2 INVERT  TO BoolGlob  
+                String1Loc String2Loc  Func2 INVERT  TO BoolGlob
 
-                BEGIN  
+                BEGIN
                    IntLoc1 IntLoc2 <
-                WHILE  
+                WHILE
                    IntLoc1 5 * IntLoc2 - TO IntLoc3
                    IntLoc1 IntLoc2 Proc7 TO IntLoc3     \ The Forth way
                    IntLoc1 1+ TO IntLoc1
                 REPEAT
 
-                ADDRESS Array1Glob ADDRESS Array2Glob IntLoc1 IntLoc2  
+                ADDRESS Array1Glob ADDRESS Array2Glob IntLoc1 IntLoc2
     Proc8
                 PtrGlb Proc1
                 'A' TO CharIndex
 
-                BEGIN  
+                BEGIN
                   CharIndex Char2Glob <=
-                WHILE  
+                WHILE
                   CharIndex 'C' Func1
                   EnumLoc = IF  Ident1 EnumLoc Proc6 TO EnumLoc
                           THEN
-                  CharIndex 1+ TO CharIndex     
+                  CharIndex 1+ TO CharIndex
                 REPEAT
 
                 IntLoc1 IntLoc2 * TO IntLoc3
                 IntLoc3 IntLoc1 / TO IntLoc2
                 IntLoc3 IntLoc2 - 7 * IntLoc1 - TO IntLoc2
                 IntLoc1 Proc2 TO IntLoc1                \ the Forth way
-         LOOP   
+         LOOP
                 PtrGlb     FREE THROW
                 PtrGlbNext FREE THROW
                 String1Loc FREE THROW
-                String2Loc FREE THROW ; 
+                String2Loc FREE THROW ;
 
 : $DHRY$        \ --
   .ann ." Dhrystone (integer)"
@@ -1416,7 +1416,7 @@ HWND_DESKTOP VALUE hWnd
 : BENCHMARK
    .ann ." This system's primitives" .specifics cr
    .header
-   [$  
+   [$
      $DO$
      $+$  $M+$
      $*$  $/$  $M*$  $M/$  $/MOD$  $*/$
@@ -1441,7 +1441,7 @@ cr ." BigForth cannot run the KEY? test"
    cr cr
    .ann ." This system's application performance" .specifics CR
    .header
-   [$  
+   [$
      $SIEVE$  $FIB$  $SORT$  $RAND$  $CODE77$
    [ ANSSYSTEM ] [IF]  $DHRY$  [THEN]
    CR  ." Total:"  1 $]

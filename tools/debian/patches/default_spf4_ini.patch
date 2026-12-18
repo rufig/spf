@@ -7,13 +7,13 @@
 -\ At startup SP-Forth automatically includes file spf4.ini from the root directory where it starts
 +\ At startup SP-Forth will automatically include ~/.spf4.ini
  \ This file is provided as an example
- 
+
 -
  \ useful exentions
  \ uncomment to use
- 
+
  \ WARNING 0!
- 
+
 -\ REQUIRE QuickSWL ~pinka\spf\quick-swl3.f
 -\ REQUIRE HELP lib\ext\help.f
 +\ fast search in wordlists
@@ -24,5 +24,5 @@
 +
 +\ REQUIRE HELP lib/ext/help.f
  \ STARTLOG
- 
+
  \ -1 WARNING !

@@ -53,16 +53,16 @@ Forth-system and ANS'94 standard.</i>
 ###[Installed SPF4. And what's next?](#devel)
 
 The first and the most important - placement of your working files. There is a
-subdir `devel` in the SPF directory where all the the developers' code is located. 
-Create a subdir there, for example ~john. Now you can refer to 
-your files in short form, `~john/prog/myprog.f`. It simplifies mutual access to 
-contributed code. The general convention is to place libraries in the subdirectory 
-named `lib`, and example programs in `prog`. Alternatively you can place your code 
-wherever you want and use relative paths when including. Or better yet add your 
+subdir `devel` in the SPF directory where all the the developers' code is located.
+Create a subdir there, for example ~john. Now you can refer to
+your files in short form, `~john/prog/myprog.f`. It simplifies mutual access to
+contributed code. The general convention is to place libraries in the subdirectory
+named `lib`, and example programs in `prog`. Alternatively you can place your code
+wherever you want and use relative paths when including. Or better yet add your
 working directory to the [search path](#included-path) for INCLUDED.
 
 The `devel` directory contains the contributed code of other SP-Forth'ers, the
-short (very short) list with descriptions is available: 
+short (very short) list with descriptions is available:
 [SPF_DEVEL](devel.en.html), or you can scan the directory yourself.
 
 There is also a fancy GUI frontend for SPF on Windows. It is located in
@@ -73,13 +73,13 @@ binary `spf4wc.exe` in the root installation folder.
 <a id="include"/>
 ###[How to run and include forth code?](#include)
 
-* Running the file from the command line is fairly simple, just start SPF with 
-the file path as a command line parameter, 
+* Running the file from the command line is fairly simple, just start SPF with
+the file path as a command line parameter,
 
 		spf4.exe ~john/prog/myprog.f
 
 	Note, that include path can be either absolute or relative to the
-[devel](#devel) directory. 
+[devel](#devel) directory.
 
 * In SPF console (interpretation mode) just type in the name of the file:
 
@@ -96,8 +96,8 @@ the file path as a command line parameter,
 ###[REQUIRE](#require)
 
 SPF has a non-standard word `REQUIRE ("word" "file" -- )`, where `word` is
-some word defined in the library `file`. If `word` is present in the 
-context vocabulary, `REQUIRE` will consider the library already loaded. 
+some word defined in the library `file`. If `word` is present in the
+context vocabulary, `REQUIRE` will consider the library already loaded.
 This prevents from loading the same libraries again. At contrary, if `REQUIRE`
 fails to find `word` - the library is included as always (via `INCLUDED`).
 For example:
@@ -114,11 +114,11 @@ first argument for `REQUIRE`.
 <a id="included-path"/>
 ###[INCLUDED search path](#included-path)
 
-`S" file.f" INCLUDED` will search following locations in specified order 
+`S" file.f" INCLUDED` will search following locations in specified order
 
 * the short name `file.f` (i.e. in the current directory)
-* `PATH_TO_SPF.EXE/devel/file.f` (thus allowing to use other spf developers' code), 
-* `PATH_TO_SPF.EXE/file.f` (thus including standard libraries and other files from SPF distribution). 
+* `PATH_TO_SPF.EXE/devel/file.f` (thus allowing to use other spf developers' code),
+* `PATH_TO_SPF.EXE/file.f` (thus including standard libraries and other files from SPF distribution).
 
 If you need to specify more paths (for example to use some forth code shared between
 several forth systems, or whatever - any code that is not in the spf
@@ -133,7 +133,7 @@ spf4.ini
 
 and all the files will be searched in `my_path` in addition to the
 earlier described algorithm (`my_path` can be either absolute or relative
-spf4.exe). 
+spf4.exe).
 
 
 ----
@@ -163,7 +163,7 @@ by `MODULE:` is a simple [vocabulary](#voc).
 
 SPF is case-sensitive, i.e. the words `CHAR`, `Char` and `char` are different
 words. Switching to case-insensitive mode is as simple as including file
-`lib/ext/caseins.f`. 
+`lib/ext/caseins.f`.
 
 Switching case-insensitivity on and off is possible with `CASE-INS` variable :
 
@@ -181,9 +181,9 @@ Switching case-insensitivity on and off is possible with `CASE-INS` variable :
 
 You can input hexadecimal numbers at any time independently of the current
 BASE in the following manner:
- 
+
 	0x7FFFFFFF
-The number is treated as double (i.e. represented with 2 cells on the stack) 
+The number is treated as double (i.e. represented with 2 cells on the stack)
 if it has dot at the end :
 
 	9999999999. 1. D+ D.
@@ -205,12 +205,12 @@ Float wordset is implemented as defined by ANS-94 :
 	a F@ F.
 
 The words `D>F ( D: d -- F: f )` and `F>D ( F: f -- D: d )` transfer double integer
-values from data to float stack and reverse. The fractional part of float number is 
+values from data to float stack and reverse. The fractional part of float number is
 truncated in this case. Similar words for single values are available :
 
 	10 DS>F 3 DS>F F+ F>DS .
 
-Float stack is implemented using the hardware x87 stack, hence the inherited 
+Float stack is implemented using the hardware x87 stack, hence the inherited
 features (circular stack with maximum capacity of 8 elements).
 
 
@@ -241,11 +241,11 @@ Structures can be inherited:
 	CELL -- x
 	CELL -- y
 	CONSTANT point \ point owns two fields
-	
+
 	point
 	CELL -- radius
 	CONSTANT circle \ circle owns: x, y, radius
-	
+
 	point
 	CELL -- w
 	CELL -- h
@@ -262,16 +262,16 @@ No `FORGET`. But we have `MARKER ( "name" -- )` (use `lib/include/core-ext.f`).
 <a id="not"/>
 ###[Where is NOT?](#not)
 
-The word `NOT` (logical negation) is not implemented. It can be added with 
-`~profit/lib/logic.f` extension. Companion words `>=` (more or equal) and 
+The word `NOT` (logical negation) is not implemented. It can be added with
+`~profit/lib/logic.f` extension. Companion words `>=` (more or equal) and
 `<=` (less or equal) are also defined there.
 
- 
+
 ----
 <a id="defer"/>
 ###[Where DEFER?](#defer)
 
-Deferred words in SPF are created with `VECT ( "word" -- )` (as 'VECTor'). 
+Deferred words in SPF are created with `VECT ( "word" -- )` (as 'VECTor').
 `TO ( xt "word" -- )` assigns action to the deferred word.
 
 If you really have to use `DEFER` and `IS`, you can include `lib/include/defer.f`.
@@ -310,23 +310,23 @@ file.
 	comment till eof
 Additionally `SPF/Linux` understands [`#!`][shebang] comment. Make your forth source file executable
 and put the following line at the top
- 
+
     #! absolute_path_to_spf_binary
 and you will be able to execute this file without specifying spf path at the command line.
 Shell interpeter will run spf and pass the location of source file as command-line parameter.
 SPF interpreter itself will treat the first line as a comment.
- 
+
 [shebang]: http://en.wikipedia.org/wiki/Shebang_(Unix)
 
 ----
 <a id="string"/>
 ###[Strings](#string)
 
-Mainly SPF uses strings with counter on the stack - i.e. two values `(addr u)`. 
+Mainly SPF uses strings with counter on the stack - i.e. two values `(addr u)`.
 The string literals are defined with `S"`, which performs slightly different
 depending on the current state:
 
-* During interpretation state the string is located in the input parse buffer (`TIB`), 
+* During interpretation state the string is located in the input parse buffer (`TIB`),
 and so, it is valid only in this line of input.
 
 * During compilation state the string is compiled directly into the word code area.
@@ -335,7 +335,7 @@ and so, it is valid only in this line of input.
 compiled directly after the symbols of the string (it is not represented in counter).
 
 `S"` defines a so called static string, which is located in the buffer, or in the
-code area. If you need dynamic string, the one that uses memory on the heap, 
+code area. If you need dynamic string, the one that uses memory on the heap,
 use `~ac/lib/str5.f`. Example of usage:
 
 	REQUIRE STR@ ~ac/lib/str5.f
@@ -353,15 +353,15 @@ Additionally to such handy concatenation, library provides substitution:
 
 Read full description and more examples in the library itself.
 
-Note, SPF kernel adopts the following naming convention for word prefix `S-` 
+Note, SPF kernel adopts the following naming convention for word prefix `S-`
 and suffix `-ED`.
 
-`S-` means that the word takes two values denoting a string from the stack (e.g. 
+`S-` means that the word takes two values denoting a string from the stack (e.g.
 we have `SFIND` and standard `FIND`, `SLITERAL` and `LITERAL`, and so on).
 
 `-ED` in the words `CREATED`, `INCLUDED`, `REQUIRED`, `ALIGNED` means that the
 arguments are taken from the stack, contrary to the original words taking
-arguments from the input stream (or global variable as in `ALIGN` and `ALIGNED`). 
+arguments from the input stream (or global variable as in `ALIGN` and `ALIGNED`).
 Consider equivalent examples `CREATE some` and `S" some" CREATED`.
 
 ----
@@ -369,12 +369,12 @@ Consider equivalent examples `CREATE some` and `S" some" CREATED`.
 ###[Multitasking](#task)
 
 Threads are created with `TASK: ( xt "name" -- )` and started with
-`START ( u task -- tid )`, 
+`START ( u task -- tid )`,
 `xt` is an executable token to get control at the thread start with one
 parameter on the stack - `u`. The returned value `tid` can be used to stop the
 thread from outside with `STOP ( tid -- )`. `SUSPEND ( tid -- )` and
-`RESUME ( tid -- )` will pause the requested thread, and resume its execution 
-(this words should be executed from the context of another thread than the one 
+`RESUME ( tid -- )` will pause the requested thread, and resume its execution
+(this words should be executed from the context of another thread than the one
 being paused or resumed)
 
 `PAUSE ( ms -- )` will pause the current thread for the given time (in milliseconds).
@@ -387,7 +387,7 @@ being paused or resumed)
 	   u 10 * 100 + PAUSE
 	  AGAIN
 	; TASK: thread
-	
+
 	: go
 	  10 0 DO I thread START LOOP
 	  2000 PAUSE
@@ -398,8 +398,8 @@ being paused or resumed)
 	go
 
 Variables defined with `VARIABLE`, `VALUE` etc will share their values among
-all threads. If you need a thread-local variable - define it with 
-`USER ("name" -- )` or `USER-VALUE ( "name" -- )`. 
+all threads. If you need a thread-local variable - define it with
+`USER ("name" -- )` or `USER-VALUE ( "name" -- )`.
 USER-variables are zero-initialized at thread start.
 
 
@@ -407,8 +407,8 @@ USER-variables are zero-initialized at thread start.
 <a id="voc"/>
 ###[Vocabularies](#voc)
 
-One creates vocabularies with standard word `VOCABULARY ( "name" -- )` 
-or `WORDLIST ( -- wid )`. 
+One creates vocabularies with standard word `VOCABULARY ( "name" -- )`
+or `WORDLIST ( -- wid )`.
 To be precise, `WORDLIST` is a more general object - just a list of words.
 The word `TEMP-WORDLIST ( -- wid )` will create a temporary wordlist, which
 must be freed with `FREE-WORDLIST`. The contents of the temporary wordlist
@@ -429,7 +429,7 @@ will print 6, not 5.
 Not available in the kernel, but included.
 
 	REQUIRE { lib/ext/locals.f
-	
+
 	\ sample usage
     : test { a b | c d }  \ a b get their values from the stack, c and d are zeroes
 	  a TO c
@@ -444,7 +444,7 @@ See full description and more examples in the library `lib/ext/locals.f`.
 local variables are implemented in `~af/lib/locals-ans.f`:
 
 	REQUIRE LOCALS| ~af/lib/locals-ans.f
-	
+
 	: plus  LOCALS| a b |
 	a b + TO a
 	a b * ;
@@ -468,7 +468,7 @@ spf4.ini auto-including:
 	TRUE TO ?GUI
 	' NOOP TO <MAIN>
 	' run MAINX !
-	S" gui.exe" SAVE  
+	S" gui.exe" SAVE
 
 or
 
@@ -491,14 +491,14 @@ variable number of arguments :
     2 CAPI: strstr msvcrt.dll
 
 If you want to import automatically all DLL functions as forth words,
-use (for stdcall) : 
+use (for stdcall) :
 
 	REQUIRE UseDLL ~nn/lib/usedll.f
 	UseDLL "DLL name"
 or:
 
 	REQUIRE DLL ~ac/lib/ns/dll-xt.f
-	DLL NEW: "DLL name" 
+	DLL NEW: "DLL name"
 For cdecl :
 
 	REQUIRE USES_C ~af/lib/c/capi-func.f
@@ -534,8 +534,8 @@ overcome this limitation.
 <a id="debug"/>
 ###[Debugging facilities](#debug)
 
-`STARTLOG` starts logging all console output (`TYPE`, `.`, etc) 
-to the `spf.log` file in the current directory. `ENDLOG`, respectively, 
+`STARTLOG` starts logging all console output (`TYPE`, `.`, etc)
+to the `spf.log` file in the current directory. `ENDLOG`, respectively,
 stops such behaviour.
 
 [More in devel](devel.en.html#debug)
@@ -556,7 +556,7 @@ probably you dont need these options!)*
 * `DIS-OPT` disables macrooptimization
 * `SET-OPT` enables macrooptimization (it is on by default)
 * `0 TO MM_SIZE` disables inlining (remember that inlining of `DO` `LOOP` and
-  some other words is performed by the spf kernel itself and thus is not affected with this option)  
+  some other words is performed by the spf kernel itself and thus is not affected with this option)
 * `TRUE TO ?C-JMP` enables recursion tail-call optimization (experimental,
   disabled by default, may not work in some cases)
 * `FALSE TO VECT-INLINE?` disables direct compilation of vector calls
@@ -566,7 +566,7 @@ temporarily turn off the optimizer using `DIS-OPT`, probably (very unlikely!) yo
 have encountered a bug in optimizer. If so - locate the piece of code where the
 bug occurs and file a bugreport please.
 
-You can examine results of the word compilation as a native code with 
+You can examine results of the word compilation as a native code with
 disassembler:
 
 	REQUIRE SEE lib/ext/disasm.f
@@ -606,7 +606,7 @@ Result:
 	...
 	@@1:
 
-Logical operations are also optimized (`0=` is used as logical negation here, thus 
+Logical operations are also optimized (`0=` is used as logical negation here, thus
 `0< 0=` means "more or equal to zero"):
 
 	lib/ext/disasm.f
@@ -628,10 +628,10 @@ words) inlines the corresponding code. E.g.:
 	lib/ext/disasm.f
 	10 CONSTANT c
 	:NONAME c ; REST
-	
+
 	10 VALUE vl
 	:NONAME vl ; REST
-	
+
 	VARIABLE vr
 	:NONAME vr @ ; REST
 
@@ -641,12 +641,12 @@ Result:
 	mov     eax , # A
 	lea     ebp , -4 [ebp}
 	ret
-	
+
 	mov     -4 [ebp] , eax
 	mov     eax , 572410  ( vl+5  )
 	lea     ebp , -4 [ebp]
 	ret
-	
+
 	mov     -4 [ebp] , eax
 	mov     eax , 57243C  ( vr+5  )
 	lea     ebp , -4 [ebp]
@@ -658,7 +658,7 @@ Result:
 ###[ANS support](#ans)
 
 Maximum ANS conformity is achieved by including `lib/include/ansi.f`.
-Additional words are defined, some of them dummies, etc. 
+Additional words are defined, some of them dummies, etc.
 
 Also, a non-standard optimization of FILE wordset is fixed - `OPEN-FILE`,
 `CREATE-FILE` and other implicitly treat the input string as zero-ended (ignoring the
@@ -713,7 +713,7 @@ with your own code only if previous one fails with exception. Example:
     : DO-MY ( a u -- ) ." My NOTFOUND: " TYPE CR ;
 
     : NOTFOUND ( a u -- )
-      2DUP 2>R ['] NOTFOUND CATCH 
+      2DUP 2>R ['] NOTFOUND CATCH
       IF
         2DROP
         2R@ MY? IF 2R@ DO-MY ELSE -2003 THROW THEN
@@ -740,11 +740,11 @@ Definition][scatter]" in English. Briefly: new actions can be added to the
 word after its compilation. The word `...` prepares space for the future
 extending, `..:` and `;..` link the code as an extension.
 
-	: INIT ... orig ; 
+	: INIT ... orig ;
 	\ INIT called here will execute orig
-	..: INIT extend1 ;.. 
+	..: INIT extend1 ;..
 	\ here - extend1 and orig will be executed sequentially
-	..: INIT extend2 ;.. 
+	..: INIT extend2 ;..
 	\ equal to : INIT extend1 extend2 orig ;
 	\ and so forth
 
@@ -768,7 +768,7 @@ syntax `Wordlist::word` is used. Example:
 	MODULE: someWords
 	: TYPE 2DROP ;
 	;MODULE
-	
+
 	ALSO someWords \ adding someWords vocabulary to context
 	S" foo" TYPE \ nothing happens - TYPE from someWords was used
 	S" bar" FORTH::TYPE \ explicit usage of "ordinary" TYPE from the main vocabulary
@@ -778,9 +778,9 @@ When performing actions on words via `'` (get xt by name), `POSTPONE`
 
     Wordlist::' word
     Wordlist::POSTPONE word
-    etc 
+    etc
 
-because such words do parse the input stream on their own and `word` is not handled by `INTERPRET` 
+because such words do parse the input stream on their own and `word` is not handled by `INTERPRET`
 and corresponding `NOTFOUND`.
 
 
@@ -790,30 +790,30 @@ and corresponding `NOTFOUND`.
 
 Exceptions handling in SPF is performed according to ANS-94 with `THROW` and `CATCH`.
 
-`THROW ( n -- )` raises an exception with numeric code `n` (except `n` is zero), 
+`THROW ( n -- )` raises an exception with numeric code `n` (except `n` is zero),
 i.e. execution of the current and all parent words is aborted until the exception is caught.
 
-`CATCH ( i*x xt -- i*x n | 0 )` executes `xt` and catches all exceptions raised within `xt`. 
-Result is zero in case there were no exceptions, else exception code is returned (that same `n` 
+`CATCH ( i*x xt -- i*x n | 0 )` executes `xt` and catches all exceptions raised within `xt`.
+Result is zero in case there were no exceptions, else exception code is returned (that same `n`
 that was passed as argument to `THROW` which raised this exception, or the system error code)
 and stack depth is set equal to the one before `xt` was executed (but the data on the stack may be
 corrupted if `xt` was writing stack at this depth).
 
 All exceptions can be divided in two groups - system (memory access vioaltion, division by zero, etc)
-and native (`THROW` word with non-zero argument). All exceptions are caught identically, but 
+and native (`THROW` word with non-zero argument). All exceptions are caught identically, but
 system ones do print additional exception report.
 
-Many words return `ior` (input/output result code), e.g. file operations (`CREATE-FILE`, 
-`OPEN-FILE`, `READ-FILE`, `WRITE-FILE`, `CLOSE-FILE` etc) and memory operations (`ALLOCATE`, 
+Many words return `ior` (input/output result code), e.g. file operations (`CREATE-FILE`,
+`OPEN-FILE`, `READ-FILE`, `WRITE-FILE`, `CLOSE-FILE` etc) and memory operations (`ALLOCATE`,
 `FREE`, `RESIZE`). This `ior` is equal to error code (in case there was one) and can be `THROW`n directly.
 
     : file S" rewdsadwerdfstrg" R/O OPEN-FILE THROW ; \ try to open non-existing file
-    : divide 
+    : divide
         ['] / CATCH  \ catch exception from division
         IF ." Dont divide by " . DROP  \ there was an exception - two numbers on the stack
         ELSE ." Result : " . \ result of successful division
-        THEN CR ; 
-    : test 
+        THEN CR ;
+    : test
        10 2 divide \ everything ok
        1 0 divide  \ system exception - SPF report and our message from the divide word
        ['] file CATCH IF ." Caught exception" CR THEN \ catch native exception

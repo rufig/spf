@@ -13,7 +13,7 @@
 +++ b/src/spf_module.f
 @@ -34,12 +34,22 @@
  ;
- 
+
  : +LibraryDirName ( addr u -- addr2 u2 )
 -\ Добавить addr u к "полный_путь_приложения/devel/"
 +\ Add a u to the spf devel path
@@ -21,7 +21,7 @@
 -  ModuleDirName 2DUP +
 -  S" devel/" ROT SWAP CHARS MOVE
 -  6 + 2DUP +
--  2R> DUP >R ROT SWAP CHAR+ CHARS MOVE 
+-  2R> DUP >R ROT SWAP CHAR+ CHARS MOVE
 +  S" /usr/lib/spforth4/devel/" >R PAD R@ CHARS MOVE
 +  PAD R>
 +  2DUP +
@@ -38,4 +38,4 @@
 +  2R> DUP >R ROT SWAP CHAR+ CHARS MOVE
    R> +
  ;
- 
+

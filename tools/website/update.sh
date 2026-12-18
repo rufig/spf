@@ -2,7 +2,7 @@
 #
 # Update SPF website manually (as cron is disabled at sf.net)
 # Usage:
-#   ./update.sh <sfusername> 
+#   ./update.sh <sfusername>
 
 host=$1,spf@shell.sf.net
 

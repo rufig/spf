@@ -27,7 +27,7 @@ cp $spf4orig $out/spf4orig
 mkdir $out/tools
 cp -R $spf_cvs/tools/doc $out/tools/doc
 
-# create compile.ini 
+# create compile.ini
 echo "TRUE TO UNIX-ENVIRONMENT" > $out/src/compile.ini
 echo "TRUE TO TARGET-POSIX" >> $out/src/compile.ini
 

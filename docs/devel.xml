@@ -11,8 +11,8 @@
 <lib><key></key><src></src><comment><en></en><ru></ru></comment></lib>
 -->
 
-<!-- 
-Requirements : 
+<!--
+Requirements :
  <en></en> tags should always be present and positioned first in the list of children tags (e.g. in <comment>)
 -->
 
@@ -178,7 +178,7 @@ Requirements :
   </comment>
   <link rel="doc" lang="ru" href="~yz/winlib.html">окна и общая функциональность</link>
   <link rel="doc" lang="ru" href="~yz/winctl.html">элементы управления</link>
-  <link rel="doc" lang="ru" href="~yz/wincc.html">новые элементы управления</link> 
+  <link rel="doc" lang="ru" href="~yz/wincc.html">новые элементы управления</link>
   <link rel="example" href="~yz/prog/winlib"/>
 </lib>
 <lib><key>through-control</key><src>~profit/lib/winlibex.f</src><comment><en>Some extensions to winlib</en><ru>Некоторые дополнения к winlib</ru></comment></lib>
@@ -194,7 +194,7 @@ Requirements :
 </section>
 
 <section id="WinCOM">
-<name><en>Windows COM</en></name> 
+<name><en>Windows COM</en></name>
 <lib><key>ComInit</key><src>~ac/lib/win/com/COM.F</src><comment><en>basic COM support</en><ru>базовая поддержка COM</ru></comment></lib>
 <lib><key>Extends</key><src>~ac/lib/win/com/com_server.f</src><comment><en>COM-server</en><ru>COM сервер</ru></comment></lib>
 </section>
@@ -241,7 +241,7 @@ Requirements :
 
 <section id="ini-registry">
 <name><en>Windows registry and ini-files</en><ru>Реестр Windows</ru></name>
-<lib><key>RG_CreateKey</key><src>~ac/lib/win/registry2.f</src><comment><en>Windows registry</en><ru>реестр Windows</ru></comment></lib> 
+<lib><key>RG_CreateKey</key><src>~ac/lib/win/registry2.f</src><comment><en>Windows registry</en><ru>реестр Windows</ru></comment></lib>
 <lib><key>IniFile@</key><src>~ac/lib/win/ini.f</src><comment><en>ini-files</en><ru>ini-файлы</ru></comment></lib>
 </section>
 

@@ -3,7 +3,7 @@
 @@ -158,9 +158,21 @@
    COMMANDLINE-OPTIONS ['] (OPTIONS) EVALUATE-WITH
  ;
- 
+
 +: +HomeDirName ( a u -- a2 u2 )
 +   S" HOME" ENVIRONMENT? 0= IF EXIT THEN
 +   2SWAP 2>R
@@ -18,9 +18,9 @@
 +
  : SPF-INI
 -   S" spf4.ini" INCLUDED-EXISTING IF EXIT THEN
--   +ModuleDirName INCLUDED-EXISTING IF EXIT THEN 
+-   +ModuleDirName INCLUDED-EXISTING IF EXIT THEN
 +   S" .spf4.ini" INCLUDED-EXISTING IF EXIT THEN
 +   +HomeDirName INCLUDED-EXISTING IF EXIT THEN
     2DROP ;
- 
+
  \ Scattering a Colon Definition

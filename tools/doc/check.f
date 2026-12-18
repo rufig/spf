@@ -13,6 +13,6 @@ TRUE VALUE ok
   FALSE TO ok
   DUP STR@ ." Not found : " TYPE CR ;
 
-: check: 
-  PARSE-NAME check 
+: check:
+  PARSE-NAME check
   ok IF ." All ok" ELSE ." Errors" THEN CR ;

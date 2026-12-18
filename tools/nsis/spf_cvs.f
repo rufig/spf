@@ -52,16 +52,16 @@ SPF-PATH double-slashed VALUE path\\
 
 \ эти файлы из корня без дальнейших проверок пропускаем в список
 : root-files=>
-   PRO 
+   PRO
    S" spf4.exe" CONT
-   S" jpf375c.exe" CONT 
+   S" jpf375c.exe" CONT
    S" spf4.ini" CONT
    S" help.fhlp" CONT
    S" uninstall.exe" CONT ;
 
 \ пропускать только файлы из следующих каталогов
-: root-dirs=> 
-   PRO 
+: root-dirs=>
+   PRO
    S" devel" CONT
    S" docs" CONT
    S" lib" CONT
@@ -92,22 +92,22 @@ SPF-PATH double-slashed VALUE path\\
 
 
 : FILTER ( a u -- a u ? )
-   PREDICATE 
-     root-files=> 
-     " {SPF-PATH}\{s}" STR@ 
+   PREDICATE
+     root-files=>
+     " {SPF-PATH}\{s}" STR@
      2OVER COMPARE-U 0= ONTRUE
    SUCCEEDS IF TRUE EXIT THEN
 
    PREDICATE
-     root-dirs=> 
+     root-dirs=>
      " {SPF-PATH-\\}\\{s}\\*" STR@ 2OVER 2SWAP ULIKE ONTRUE
    SUCCEEDS 0= IF FALSE EXIT THEN
 
    PREDICATE
      exceptions=>
      2OVER 2SWAP ULIKE ONTRUE
-   SUCCEEDS 
-   0= 
+   SUCCEEDS
+   0=
 ;
 
 : FILE-FILTER ( a u f1 f2 -- a u ? )
@@ -122,7 +122,7 @@ SPF-PATH double-slashed VALUE path\\
   0= IF 2DROP EXIT THEN
 
   2DUP " {s}" STR@
-  CUT-PATH 
+  CUT-PATH
   1-
   DUP SPF-PATH-LEN < ABORT" STRANGE"
   SPF-PATH-LEN /STRING

@@ -3892,20 +3892,20 @@ Run-time: ( -- c-addr2 u )
   the returned string.
 
 *** >FLOAT
-to-float FLOATING 
+to-float FLOATING
 
-        ( c-addr u -- true | false ) ( F: -- r |  )  
+        ( c-addr u -- true | false ) ( F: -- r |  )
         or ( c-addr u -- r true | false)
 
 An attempt is made to convert the string specified by c-addr and u
 to internal floating-point representation. If the string represents
 a valid floating-point number in the syntax below, its value r and
 true are returned. If the string does not represent a valid
-floating-point number only false is returned. 
+floating-point number only false is returned.
 
 A string of blanks should be treated as a special case representing zero.
 
-The syntax of a convertible string := <significand>[<exponent>] 
+The syntax of a convertible string := <significand>[<exponent>]
 
 <significand> := [<sign>]{<digits>[.<digits0>] |
 .<digits> }
@@ -3920,29 +3920,29 @@ format. It accepts a much broader syntax than does the text interpreter
 since the latter defines rules for composing source programs whereas
 >FLOAT defines rules for accepting data. >FLOAT is defined as broadly
 as is feasible to permit input of data from ANS Forth systems as well
-as other widely used standard programming environments. 
+as other widely used standard programming environments.
 
 This is a synthesis of common FORTRAN practice. Embedded spaces are
 explicitly forbidden in much scientific usage, as are other field
-separators such as comma or slash. 
+separators such as comma or slash.
 
 While >FLOAT is not required to treat a string of blanks as zero,
 this behavior is strongly encouraged, since a future version of
-ANS Forth may include such a requirement. 
+ANS Forth may include such a requirement.
 
 *** D>F
-d-to-f FLOATING 
+d-to-f FLOATING
 
-        ( d -- ) ( F: -- r ) 
+        ( d -- ) ( F: -- r )
         or ( d -- r )
 
 r is the floating-point equivalent of d. An ambiguous condition exists
-if d cannot be precisely represented as a floating-point value. 
+if d cannot be precisely represented as a floating-point value.
 
 *** DF!
-d-f-store FLOATING EXT 
+d-f-store FLOATING EXT
 
-        ( df-addr -- ) ( F: r -- ) 
+        ( df-addr -- ) ( F: r -- )
         or ( r df-addr -- )
 
 Store the floating-point number r as a 64-bit IEEE double-precision
@@ -3950,13 +3950,13 @@ number at df-addr. If the significand of the internal representation
 of r has more precision than the IEEE double-precision format, it will
 be rounded using the round to nearest rule. An ambiguous condition
 exists if the exponent of r is too large to be accommodated in IEEE
-double-precision format. 
+double-precision format.
 
 *** DF@
-12.6.2.1204 DF@ 
-d-f-fetch FLOATING EXT 
+12.6.2.1204 DF@
+d-f-fetch FLOATING EXT
 
-        ( df-addr -- ) ( F: -- r ) 
+        ( df-addr -- ) ( F: -- r )
         or ( df-addr -- r )
 
 Fetch the 64-bit IEEE double-precision number stored at df-addr to
@@ -3965,15 +3965,15 @@ If the IEEE double-precision significand has more precision than the
 internal representation it will be rounded to the internal
 representation using the round to nearest rule. An ambiguous condition
 exists if the exponent of the IEEE double-precision representation
-is too large to be accommodated by the internal representation. 
+is too large to be accommodated by the internal representation.
 
-*** FROUND 
-f-round FLOATING 
+*** FROUND
+f-round FLOATING
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-Round r1 to an integral value using the round to nearest rule, giving r2. 
+Round r1 to an integral value using the round to nearest rule, giving r2.
 
 *** DF!
 *** DF@
@@ -3983,29 +3983,29 @@ Round r1 to an integral value using the round to nearest rule, giving r2.
 Round to nearest means round the result of a floating-point operation
 to the representable value nearest the result. If the two nearest
 representable values are equally near the result, the one having zero
-as its least significant bit shall be delivered. 
+as its least significant bit shall be delivered.
 Round toward negative infinity means round the result of a floating-point
 operation to the representable value nearest to and no greater
 than the result
 
 *** DFALIGN
-d-f-align FLOATING EXT 
+d-f-align FLOATING EXT
 
         ( -- )
 
 If the data-space pointer is not double-float aligned, reserve
-enough data space to make it so. 
+enough data space to make it so.
 
 *** DFALIGNED
-d-f-aligned FLOATING EXT 
+d-f-aligned FLOATING EXT
 
         ( addr -- df-addr )
 
 df-addr is the first double-float-aligned address greater than or
-equal to addr. 
+equal to addr.
 
 *** DFLOAT+
-d-float-plus FLOATING EXT 
+d-float-plus FLOATING EXT
 
         ( df-addr1 -- df-addr2 )
 
@@ -4019,99 +4019,99 @@ number to df-addr1, giving df-addr2
 The set of float-aligned addresses is an implementation-defined
 subset of the set of aligned addresses. Adding the size of a
 floating-point number to a float-aligned address shall produce a
-float-aligned address. 
+float-aligned address.
 The set of double-float-aligned addresses is an implementation-defined
 subset of the set of aligned addresses. Adding the size of a 64-bit
 IEEE double-precision floating-point number to a double-float-aligned
-address shall produce a double-float-aligned address. 
+address shall produce a double-float-aligned address.
 
 The set of single-float-aligned addresses is an implementation-defined
 subset of the set of aligned addresses. Adding the size of a 32-bit
 IEEE single-precision floating-point number to a single-float-aligned
-address shall produce a single-float-aligned address. 
+address shall produce a single-float-aligned address.
 
 *** DFLOATS
-d-floats FLOATING EXT 
+d-floats FLOATING EXT
 
         ( n1 -- n2 )
 
 n2 is the size in address units of n1 64-bit IEEE
 double-precision numbers.
 
-*** F! 
-f-store FLOATING 
+*** F!
+f-store FLOATING
 
-        ( f-addr -- ) ( F: r -- ) 
+        ( f-addr -- ) ( F: r -- )
         or ( r f-addr -- )
 
-Store r at f-addr. 
+Store r at f-addr.
 
 
-*** F* 
-f-star FLOATING 
+*** F*
+f-star FLOATING
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
-Multiply r1 by r2 giving r3. 
+Multiply r1 by r2 giving r3.
 
 
-*** F+ 
-f-plus FLOATING 
+*** F+
+f-plus FLOATING
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
-Add r1 to r2 giving the sum r3. 
+Add r1 to r2 giving the sum r3.
 
 
-*** F- 
-f-minus FLOATING 
+*** F-
+f-minus FLOATING
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
-Subtract r2 from r1, giving r3. 
+Subtract r2 from r1, giving r3.
 
 
-*** F/ 
-f-slash FLOATING 
+*** F/
+f-slash FLOATING
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
  Divide r1 by r2, giving the quotient r3. An ambiguous condition
 exists if r2 is zero, or the quotient lies outside of the range
-of a floating-point number. 
+of a floating-point number.
 
 
-*** F0< 
-f-zero-less-than FLOATING 
+*** F0<
+f-zero-less-than FLOATING
 
-        ( -- flag ) ( F: r -- ) 
+        ( -- flag ) ( F: r -- )
         or ( r -- flag )
 
-flag is true if and only if r is less than zero. 
+flag is true if and only if r is less than zero.
 
 
-*** F0= 
-f-zero-equals FLOATING 
+*** F0=
+f-zero-equals FLOATING
 
-        ( -- flag ) ( F: r -- ) 
+        ( -- flag ) ( F: r -- )
         or ( r -- flag )
 
-flag is true if and only if r is equal to zero. 
+flag is true if and only if r is equal to zero.
 
 
-*** F< 
-f-less-than FLOATING 
+*** F<
+f-less-than FLOATING
 
-        ( -- flag ) ( F: r1 r2 -- ) 
+        ( -- flag ) ( F: r1 r2 -- )
         or ( r1 r2 -- flag )
 
-flag is true 
+flag is true
 
-if and only if r1 is less than 
+if and only if r1 is less than
 
 *** F**
 f-star-star FLOATING EXT
@@ -4139,9 +4139,9 @@ exceeds the size of the pictured numeric output string buffer.
 For example, 1E3 F. displays 1000. .
 
 *** F>D
-f-to-d FLOATING 
+f-to-d FLOATING
 
-        ( -- d ) ( F: r -- ) 
+        ( -- d ) ( F: r -- )
         or ( r -- d )
 
 d is the double-cell signed-integer equivalent of the integer
@@ -4150,93 +4150,93 @@ An ambiguous condition exists if the integer portion of r cannot
 be precisely represented as a double-cell signed integer.
 
 *** F@
-f-fetch FLOATING 
+f-fetch FLOATING
 
-        ( f-addr -- ) ( F: -- r )  
+        ( f-addr -- ) ( F: -- r )
         or  ( f-addr -- r )
 
-r is the value stored at f-addr. 
+r is the value stored at f-addr.
 
 *** FABS
-f-abs FLOATING EXT 
+f-abs FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the absolute value of r1. 
+r2 is the absolute value of r1.
 
-*** FACOS 
-f-a-cos FLOATING EXT 
+*** FACOS
+f-a-cos FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
 r2 is the principal radian angle whose cosine is r1.
-An ambiguous condition exists if |r1| is greater than one. 
+An ambiguous condition exists if |r1| is greater than one.
 
 
-*** FACOSH 
-f-a-cosh FLOATING EXT 
+*** FACOSH
+f-a-cosh FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
 r2 is the floating-point value whose hyperbolic cosine is r1.
-An ambiguous condition exists if r1 is less than one. 
+An ambiguous condition exists if r1 is less than one.
 
 
-*** FALOG 
-f-a-log FLOATING EXT 
+*** FALOG
+f-a-log FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-Raise ten to the power r1, giving r2. 
+Raise ten to the power r1, giving r2.
 
 
-*** FASIN 
-f-a-sine FLOATING EXT 
+*** FASIN
+f-a-sine FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
 r2 is the principal radian angle whose sine is r1.
-An ambiguous condition exists if |r1| is greater than one. 
+An ambiguous condition exists if |r1| is greater than one.
 
 
-*** FASINH 
-f-a-cinch FLOATING EXT 
+*** FASINH
+f-a-cinch FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
 r2 is the floating-point value whose hyperbolic sine is r1.
-An ambiguous condition exists if r1 is less than zero. 
+An ambiguous condition exists if r1 is less than zero.
 
 
-*** FATAN 
-f-a-tan FLOATING EXT 
+*** FATAN
+f-a-tan FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the principal radian angle whose tangent is r1. 
+r2 is the principal radian angle whose tangent is r1.
 
 
-*** FATAN2 
-f-a-tan-two FLOATING EXT 
+*** FATAN2
+f-a-tan-two FLOATING EXT
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
   r3 is the radian angle whose tangent is r1/r2.
-An ambiguous condition exists if r1 and r2 are zero. 
+An ambiguous condition exists if r1 and r2 are zero.
 
   FSINCOS and FATAN2 are a complementary pair of operators which
 convert angles to 2-vectors and vice-versa. They are essential
 to most geometric and physical applications since they correctly
 and unambiguously handle this conversion in all cases except
-null vectors, even when the tangent of the angle would be infinite. 
+null vectors, even when the tangent of the angle would be infinite.
 
   FSINCOS returns a Cartesian unit vector in the direction of the
 given angle, measured counter-clockwise from the positive X-axis.
@@ -4248,7 +4248,7 @@ only a limited and discontinuous range of angles, whereas FSINCOS
 and FATAN2 are useful for all angles. This ordering has been found
 convenient for nearly two decades, and has the added benefit of
 being easy to remember. A corollary to this observation is that
-vectors in general should appear on the stack in this order. 
+vectors in general should appear on the stack in this order.
 
   The argument order for FATAN2 is the same, converting a vector
 in the conventional representation to a scalar angle. Thus, for
@@ -4256,226 +4256,226 @@ all angles, FSINCOS FATAN2 is an identity within the accuracy
 of the arithmetic and the argument range of FSINCOS. Note that
 while FSINCOS always returns a valid unit vector, FATAN2 will
 accept any non-null vector. An ambiguous condition exists if the
-vector argument to FATAN2 has zero magnitude. 
+vector argument to FATAN2 has zero magnitude.
 
 
-*** FATANH 
-f-a-tan-h FLOATING EXT 
+*** FATANH
+f-a-tan-h FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
 r2 is the floating-point value whose hyperbolic tangent is r1.
-An ambiguous condition exists if r1 is outside the range of -1E0 to 1E0. 
+An ambiguous condition exists if r1 is outside the range of -1E0 to 1E0.
 
 
-*** FCOS 
-f-cos FLOATING EXT 
+*** FCOS
+f-cos FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the cosine of the radian angle r1. 
+r2 is the cosine of the radian angle r1.
 
 
-*** FCOSH 
-f-cosh FLOATING EXT 
+*** FCOSH
+f-cosh FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the hyperbolic cosine of r1. 
+r2 is the hyperbolic cosine of r1.
 
 
-*** FALIGN 
-f-align FLOATING 
+*** FALIGN
+f-align FLOATING
 
         ( -- )
 
  If the data-space pointer is not float aligned, reserve enough
-data space to make it so. 
+data space to make it so.
 
 
-*** FALIGNED 
-f-aligned FLOATING 
+*** FALIGNED
+f-aligned FLOATING
 
         ( addr -- f-addr )
 
-f-addr is the first float-aligned address greater than or equal to addr. 
+f-addr is the first float-aligned address greater than or equal to addr.
 
 
-*** FCONSTANT 
-f-constant FLOATING 
+*** FCONSTANT
+f-constant FLOATING
 
-        ( "<spaces>name" -- ) ( F: r -- ) 
+        ( "<spaces>name" -- ) ( F: r -- )
         or ( r "<spaces>name" -- )
 
 Skip leading space delimiters. Parse name delimited by a space.
-Create a definition for name with the execution semantics defined below. 
+Create a definition for name with the execution semantics defined below.
 
-name is referred to as an f-constant. 
+name is referred to as an f-constant.
 
-        name Execution: ( -- ) ( F: -- r ) 
+        name Execution: ( -- ) ( F: -- r )
                                or ( -- r )
 
-Place r on the floating-point stack. 
+Place r on the floating-point stack.
 
-Typical use: r FCONSTANT name 
+Typical use: r FCONSTANT name
 
 
-*** FDEPTH 
-f-depth FLOATING 
+*** FDEPTH
+f-depth FLOATING
 
         ( -- +n )
 
 +n is the number of values contained on the default separate
 floating-point stack. If floating-point numbers are kept on
 the data stack, +n is the current number of possible
-floating-point values contained on the data stack. 
+floating-point values contained on the data stack.
 
 
-*** FDROP 
-f-drop 
-FLOATING 
-        ( F: r -- ) 
+*** FDROP
+f-drop
+FLOATING
+        ( F: r -- )
         or ( r -- )
 
-Remove r from the floating-point stack. 
+Remove r from the floating-point stack.
 
 
-*** FDUP 
-f-dupe FLOATING 
+*** FDUP
+f-dupe FLOATING
 
-        ( F: r -- r r ) 
+        ( F: r -- r r )
         or ( r -- r r )
 
-Duplicate r. 
+Duplicate r.
 
 
-*** FLITERAL 
-f-literal FLOATING 
+*** FLITERAL
+f-literal FLOATING
 
         Interpretation: Interpretation semantics for this word are undefined.
 
-        Compilation: ( F: r -- ) 
+        Compilation: ( F: r -- )
         or ( r -- )
 
-Append the run-time semantics given below to the current definition. 
+Append the run-time semantics given below to the current definition.
 
-        Run-time: ( F: -- r ) 
+        Run-time: ( F: -- r )
         or ( -- r )
 
-Place r on the floating-point stack. 
+Place r on the floating-point stack.
 
-See: A.12.6.1.1552 FLITERAL 
+See: A.12.6.1.1552 FLITERAL
 
 
-*** FLOAT+ 
-FLOAT-plus FLOATING 
+*** FLOAT+
+FLOAT-plus FLOATING
 
         ( f-addr1 -- f-addr2 )
 
 Add the size in address units of a floating-point number to
-f-addr1, giving f-addr2. 
+f-addr1, giving f-addr2.
 
 
-*** FLOATS 
-FLOATING 
+*** FLOATS
+FLOATING
 
         ( n1 -- n2 )
 
-n2 is the size in address units of n1 floating-point numbers. 
+n2 is the size in address units of n1 floating-point numbers.
 
 
-*** FLOOR 
-FLOATING 
+*** FLOOR
+FLOATING
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
 Round r1 to an integral value using the round toward negative
-infinity rule, giving r2. 
+infinity rule, giving r2.
 
 
-*** FMAX 
-f-max FLOATING 
+*** FMAX
+f-max FLOATING
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
-r3 is the greater of r1 and r2. 
+r3 is the greater of r1 and r2.
 
 
-12.6.1.1565 FMIN 
-f-min FLOATING 
+12.6.1.1565 FMIN
+f-min FLOATING
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
-r3 is the lesser of r1 and r2. 
+r3 is the lesser of r1 and r2.
 
 
-*** FNEGATE 
-f-negate FLOATING 
+*** FNEGATE
+f-negate FLOATING
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the negation of r1. 
+r2 is the negation of r1.
 
 
-*** FOVER 
-f-over FLOATING 
+*** FOVER
+f-over FLOATING
 
-        ( F: r1 r2 -- r1 r2 r1 ) 
+        ( F: r1 r2 -- r1 r2 r1 )
         or ( r1 r2 -- r1 r2 r1 )
 
-Place a copy of r1 on top of the floating-point stack. 
+Place a copy of r1 on top of the floating-point stack.
 
 
-*** FROT 
-f-rote FLOATING 
+*** FROT
+f-rote FLOATING
 
-        ( F: r1 r2 r3 -- r2 r3 r1 ) 
+        ( F: r1 r2 r3 -- r2 r3 r1 )
         or ( r1 r2 r3 -- r2 r3 r1 )
 
-Rotate the top three floating-point stack entries. 
+Rotate the top three floating-point stack entries.
 
 
-*** FSWAP 
-f-swap FLOATING 
+*** FSWAP
+f-swap FLOATING
 
-        ( F: r1 r2 -- r2 r1 ) 
+        ( F: r1 r2 -- r2 r1 )
         or ( r1 r2 -- r2 r1 )
 
-Exchange the top two floating-point stack items. 
+Exchange the top two floating-point stack items.
 
 
-*** FVARIABLE 
-f-variable FLOATING 
+*** FVARIABLE
+f-variable FLOATING
 
         ( "<spaces>name" -- )
 
 Skip leading space delimiters. Parse name delimited by a space.
 Create a definition for name with the execution semantics
 defined below. Reserve 1 FLOATS address units of data space
-at a float-aligned address. 
+at a float-aligned address.
 
-name is referred to as an f-variable. 
+name is referred to as an f-variable.
 
         name Execution: ( -- f-addr )
 
 f-addr is the address of the data space reserved by FVARIABLE
 when it created name. A program is responsible for initializing
-the contents of the reserved space. 
+the contents of the reserved space.
 
-Typical use: FVARIABLE name 
+Typical use: FVARIABLE name
 
 
-*** REPRESENT 
-FLOATING 
+*** REPRESENT
+FLOATING
 
-        ( c-addr u -- n flag1 flag2 )  (F: r -- )  
+        ( c-addr u -- n flag1 flag2 )  (F: r -- )
         or ( r c-addr u -- n flag1 flag2 )
 
   At c-addr, place the character-string external representation of the
@@ -4489,13 +4489,13 @@ is rounded to u digits following the round to nearest rule; n
 is adjusted, if necessary, to correspond to the rounded magnitude
 of the significand. If flag2 is true then r was in the
 implementation-defined range of floating-point numbers.
-If flag1 is true then r is negative. 
+If flag1 is true then r is negative.
 
-An ambiguous condition exists if the value of BASE is not decimal ten. 
+An ambiguous condition exists if the value of BASE is not decimal ten.
 
   When flag2 is false, n and flag1 are implementation defined,
 as are the contents of c-addr. Under these circumstances,
-the string at c-addr shall consist of graphic characters. 
+the string at c-addr shall consist of graphic characters.
 
   This word provides a primitive for floating-point display.
 Some floating-point formats, including those specified by IEEE-754,
@@ -4503,131 +4503,131 @@ allow representations of numbers outside of an implementation-defined
 range. These include plus and minus infinities, denormalized numbers,
 and others. In these cases we expect that REPRESENT will usually
 be implemented to return appropriate character strings, such as
-+infinity or nan, possibly truncated. 
++infinity or nan, possibly truncated.
 
 *** FE.
-f-e-dot FLOATING EXT 
+f-e-dot FLOATING EXT
 
-        ( -- ) ( F: r -- ) 
+        ( -- ) ( F: r -- )
         or ( r -- )
 
 Display, with a trailing space, the top number on the floating-point
 stack using engineering notation, where the significand is greater
 than or equal to 1.0 and less than 1000.0 and the decimal exponent
-is a multiple of three. 
+is a multiple of three.
 
 An ambiguous condition exists if the value of BASE is not (decimal)
 ten or if the character string representation exceeds the size of
 the pictured numeric output string buffer.
 
 *** FEXP
-f-e-x-p FLOATING EXT 
+f-e-x-p FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-Raise e to the power r1, giving r2. 
+Raise e to the power r1, giving r2.
 
 
-*** FEXPM1 
-f-e-x-p-m-one FLOATING EXT 
+*** FEXPM1
+f-e-x-p-m-one FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-Raise e to the power r1 and subtract one, giving r2. 
+Raise e to the power r1 and subtract one, giving r2.
 
 This function allows accurate computation when its arguments are
 close to zero, and provides a useful base for the standard
 exponential functions. Hyperbolic functions such as cosh(x)
 can be efficiently and accurately implemented by using FEXPM1;
 accuracy is lost in this function for small values of x if the
-word FEXP is used. 
+word FEXP is used.
 
 An important application of this word is in finance; say a loan
 is repaid at 15% per year; what is the daily rate? On a computer
-with single precision (six decimal digit) accuracy: 
+with single precision (six decimal digit) accuracy:
 
-1. Using FLN and FEXP: 
+1. Using FLN and FEXP:
 
 FLN of 1.15 = 0.139762, divide by 365 = 3.82910E-4, form the
 exponent using FEXP = 1.00038, and subtract one (1) and convert
-to percentage = 0.038%. 
+to percentage = 0.038%.
 
-Thus we only have two digit accuracy. 
+Thus we only have two digit accuracy.
 
-2. Using FLNP1 and FEXPM1: 
+2. Using FLNP1 and FEXPM1:
 
 FLNP1 of 0.15 = 0.139762, (this is the same value as in the
 first example, although with the argument closer to zero it
 may not be so) divide by 365 = 3.82910E-4, form the exponent
 and subtract one (1) using FEXPM1 = 3.82983E-4, and convert
-to percentage = 0.0382983%. 
+to percentage = 0.0382983%.
 
-This is full six digit accuracy. 
+This is full six digit accuracy.
 
 The presence of this word allows the hyperbolic functions to
 be computed with usable accuracy. For example, the hyperbolic
-sine can be defined as: 
+sine can be defined as:
 
 : FSINH  ( r1 -- r2 )
     FEXPM1  FDUP  FDUP 1.0E0 F+  F/  F+  2.0E0 F/ ;
 
-*** FLN 
-f-l-n FLOATING EXT 
+*** FLN
+f-l-n FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
   r2 is the natural logarithm of r1. An ambiguous condition exists
-if r1 is less than or equal to zero. 
+if r1 is less than or equal to zero.
 
 
-*** FLNP1 
-f-l-n-p-one FLOATING EXT 
+*** FLNP1
+f-l-n-p-one FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
   r2 is the natural logarithm of the quantity r1 plus one.
-An ambiguous condition exists if r1 is less than or equal to negative one. 
+An ambiguous condition exists if r1 is less than or equal to negative one.
 
   This function allows accurate compilation when its arguments
 are close to zero, and provides a useful base for the standard
-logarithmic functions. For example, FLN can be implemented as: 
+logarithmic functions. For example, FLN can be implemented as:
 
         : FLN   1.0E0 F-  FLNP1 ;
 
 
 *** FLOG
-f-log FLOATING EXT 
+f-log FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
   r2 is the base-ten logarithm of r1. An ambiguous condition
-exists if r1 is less than or equal to zero. 
+exists if r1 is less than or equal to zero.
 
 *** FMIN
-f-min FLOATING 
+f-min FLOATING
 
-        ( F: r1 r2 -- r3 ) 
+        ( F: r1 r2 -- r3 )
         or ( r1 r2 -- r3 )
 
-r3 is the lesser of r1 and r2. 
+r3 is the lesser of r1 and r2.
 
 *** FS.
-f-s-dot FLOATING EXT 
+f-s-dot FLOATING EXT
 
-        ( -- ) ( F: r -- ) 
+        ( -- ) ( F: r -- )
         or ( r -- )
 
 Display, with a trailing space, the top number on the floating-point
-stack in scientific notation: 
+stack in scientific notation:
 
         <significand><exponent>
 
-where: 
+where:
 
 
         <significand>  :=  [-]<digit>.<digits0>
@@ -4637,104 +4637,104 @@ where:
 ten or if the character string representation exceeds the size of
 the pictured numeric output string buffer
 
-*** FSIN 
-f-sine FLOATING EXT 
+*** FSIN
+f-sine FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the sine of the radian angle r1. 
+r2 is the sine of the radian angle r1.
 
 
-*** FSINCOS 
-f-sine-cos FLOATING EXT 
+*** FSINCOS
+f-sine-cos FLOATING EXT
 
-        ( F: r1 -- r2 r3 ) 
+        ( F: r1 -- r2 r3 )
         or ( r1 -- r2 r3 )
 
   r2 is the sine of the radian angle r1. r3 is the cosine of the
-radian angle r1. 
+radian angle r1.
 
-*** FSINH 
-f-cinch FLOATING EXT 
+*** FSINH
+f-cinch FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the hyperbolic sine of r1. 
+r2 is the hyperbolic sine of r1.
 
 
-*** FSQRT 
-f-square-root FLOATING EXT 
+*** FSQRT
+f-square-root FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
 r2 is the square root of r1. An ambiguous condition exists
-if r1 is less than zero. 
+if r1 is less than zero.
 
 
-*** FTAN 
-f-tan FLOATING EXT 
+*** FTAN
+f-tan FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
   r2 is the tangent of the radian angle r1. An ambiguous condition
-exists if cos(r1) is zero. 
+exists if cos(r1) is zero.
 
 
-*** FTANH 
-f-tan-h FLOATING EXT 
+*** FTANH
+f-tan-h FLOATING EXT
 
-        ( F: r1 -- r2 ) 
+        ( F: r1 -- r2 )
         or ( r1 -- r2 )
 
-r2 is the hyperbolic tangent of r1. 
+r2 is the hyperbolic tangent of r1.
 
 
-*** F~ 
-f-proximate FLOATING EXT 
- 
-        ( -- flag ) ( F: r1 r2 r3 -- ) 
+*** F~
+f-proximate FLOATING EXT
+
+        ( -- flag ) ( F: r1 r2 r3 -- )
         or ( r1 r2 r3 -- flag )
 
  If r3 is positive, flag is true if the absolute value of (r1 minus r2)
-is less than r3. 
+is less than r3.
 
  If r3 is zero, flag is true if the implementation-dependent
 encoding of r1 and r2 are exactly identical (positive and negative
-zero are unequal if they have distinct encodings). 
+zero are unequal if they have distinct encodings).
 
  If r3 is negative, flag is true if the absolute value of
 (r1 minus r2) is less than the absolute value of r3 times the
-sum of the absolute values of r1 and r2. 
+sum of the absolute values of r1 and r2.
 
  This provides the three types of floating point equality in common
 use -- close in absolute terms, exact equality as represented, and
-relatively close. 
+relatively close.
 
 *** PRECISION
-FLOATING EXT 
+FLOATING EXT
 
         ( -- u )
 
 Return the number of significant digits currently used by F., FE.,
-or FS. as u. 
+or FS. as u.
 
 *** SET-PRECISION
-FLOATING EXT 
+FLOATING EXT
 
         ( u -- )
 
 Set the number of significant digits currently used by F., FE.,
-or FS. to u. 
+or FS. to u.
 
 
-*** SF! 
-s-f-store FLOATING EXT 
+*** SF!
+s-f-store FLOATING EXT
 
-        ( sf-addr -- ) ( F: r -- ) 
+        ( sf-addr -- ) ( F: r -- )
         or ( r sf-addr -- )
 
   Store the floating-point number r as a 32-bit IEEE single-precision
@@ -4742,13 +4742,13 @@ number at sf-addr. If the significand of the internal representation
 of r has more precision than the IEEE single-precision format,
 it will be rounded using the round to nearest rule. An ambiguous
 condition exists if the exponent of r is too large to be
-accommodated by the IEEE single-precision format. 
+accommodated by the IEEE single-precision format.
 
 
-*** SF@ 
-s-f-fetch FLOATING EXT 
+*** SF@
+s-f-fetch FLOATING EXT
 
-        ( sf-addr -- ) ( F: -- r ) 
+        ( sf-addr -- ) ( F: -- r )
         or ( sf-addr -- r )
 
 Fetch the 32-bit IEEE single-precision number stored at sf-addr
@@ -4758,45 +4758,45 @@ than the internal representation, it will be rounded to the
 internal representation using the round to nearest rule.
 An ambiguous condition exists if the exponent of the IEEE
 single-precision representation is too large to be accommodated
-by the internal representation. 
+by the internal representation.
 
 
 
-*** SFALIGN 
-s-f-align FLOATING EXT 
+*** SFALIGN
+s-f-align FLOATING EXT
 
         ( -- )
 
 If the data-space pointer is not single-float aligned, reserve
-enough data space to make it so. 
+enough data space to make it so.
 
 
 
-*** SFALIGNED 
-s-f-aligned FLOATING EXT 
+*** SFALIGNED
+s-f-aligned FLOATING EXT
 
         ( addr -- sf-addr )
 
 sf-addr is the first single-float-aligned address greater
-than or equal to addr. 
+than or equal to addr.
 
 
 
-*** SFLOAT+ 
-s-float-plus FLOATING EXT 
+*** SFLOAT+
+s-float-plus FLOATING EXT
 
         ( sf-addr1 -- sf-addr2 )
 
 Add the size in address units of a 32-bit IEEE single-precision
-number to sf-addr1, giving sf-addr2. 
+number to sf-addr1, giving sf-addr2.
 
 
 
-*** SFLOATS 
-s-floats FLOATING EXT 
+*** SFLOATS
+s-floats FLOATING EXT
 
         ( n1 -- n2 )
 
-n2 is the size in address units of n1 32-bit IEEE single-precision numbers. 
+n2 is the size in address units of n1 32-bit IEEE single-precision numbers.
 
 

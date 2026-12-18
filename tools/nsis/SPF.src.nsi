@@ -5,7 +5,7 @@
 !include "MUI.nsh"
 
 ;--------------------------------
-; Define SPF-PATH SPF-VER-MAJOR and SPF-VER-MINOR 
+; Define SPF-PATH SPF-VER-MAJOR and SPF-VER-MINOR
 
 ;--------------------------------
 ; Configuration
@@ -109,16 +109,16 @@ LangString LLicenseFile ${LANG_ENGLISH} "docs\license\gpl.en.txt"
 LangString LLicenseFile ${LANG_RUSSIAN} "docs\license\gpl.ru.txt"
 
 LangString LReadmeFile ${LANG_ENGLISH} "docs\readme.en.html"
-LangString LReadmeFile ${LANG_RUSSIAN} "docs\readme.ru.html" 
+LangString LReadmeFile ${LANG_RUSSIAN} "docs\readme.ru.html"
 
 LangString LWhatsnewFile ${LANG_ENGLISH} "docs\whatsnew.en.txt"
-LangString LWhatsnewFile ${LANG_RUSSIAN} "docs\whatsnew.ru.txt" 
+LangString LWhatsnewFile ${LANG_RUSSIAN} "docs\whatsnew.ru.txt"
 
 LangString LIntroFile ${LANG_ENGLISH} "docs\intro.en.html"
-LangString LIntroFile ${LANG_RUSSIAN} "docs\intro.ru.html" 
+LangString LIntroFile ${LANG_RUSSIAN} "docs\intro.ru.html"
 
 LangString LDevelFile ${LANG_ENGLISH} "docs\devel.en.html"
-LangString LDevelFile ${LANG_RUSSIAN} "docs\devel.ru.html" 
+LangString LDevelFile ${LANG_RUSSIAN} "docs\devel.ru.html"
 
 LangString LLinkLicense ${LANG_ENGLISH} "License"
 LangString LLinkLicense ${LANG_RUSSIAN} "Лицензия"
@@ -127,7 +127,7 @@ LangString LDocsAll ${LANG_ENGLISH} "Documentation"
 LangString LDocsAll ${LANG_RUSSIAN} "Documentation"
 
 LangString LViewReadmeText ${LANG_ENGLISH} "View README"
-LangString LViewReadmeText ${LANG_RUSSIAN} "Посмотреть README" 
+LangString LViewReadmeText ${LANG_RUSSIAN} "Посмотреть README"
 
 ;-------------
 ; Sections
@@ -222,7 +222,7 @@ Function un.unlink
 un.unlink.doUnlink:
 	; The extension is associated with SPF, so we must destroy it!
 	DeleteRegKey HKCR $R0
-un.unlink.end:	
+un.unlink.end:
 	pop $R1
 FunctionEnd
 
@@ -274,9 +274,9 @@ WriteRegStr HKCR "spf\Shell\open\command" "" '"$INSTDIR\spf4.exe" S" %1" INCLUDE
 WriteRegStr HKCR "spf\DefaultIcon" "" '"$INSTDIR\spf4.exe",0'
 
 push $R0
-	StrCpy $R0 ".spf" 
+	StrCpy $R0 ".spf"
 	Call Associate
-	
+
 	StrCpy $R0 ".f"
 	Call Associate
 pop $R0
@@ -388,9 +388,9 @@ Section "Uninstall"
   DeleteRegKey HKLM "SOFTWARE\${PROD_VENDOR}\${PROD_NAME}"
 
   push $R0
-	StrCpy $R0 ".spf" 
+	StrCpy $R0 ".spf"
 	Call un.unlink
-	
+
 	StrCpy $R0 ".f"
 	Call un.unlink
   pop $R0

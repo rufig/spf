@@ -6,7 +6,7 @@
     <xsl:for-each select="lib">
     <xsl:value-of select="src"/>
     <xsl:text>
-</xsl:text>  
+</xsl:text>
     </xsl:for-each>
   </xsl:template>
 

@@ -1,4 +1,4 @@
-\ UNIX ELF utilites 
+\ UNIX ELF utilites
 \ Dmitry Yakimov (c) 2004 ftech@tula.net
 \ GNU public license
 
@@ -100,7 +100,7 @@ VALUE /Elf32_Shdr
 4 -- p_offset \ from the beginning of file ( 0x100 for example )
 4 -- p_vaddr  \ where we want to load the first byte of section data ( base addess )
 4 -- p_paddr  \ unspecified for exec ( 0 )
-4 -- p_filesz 
+4 -- p_filesz
 4 -- p_memsz
 4 -- p_flags
 4 -- p_align  \ 0x1000
@@ -117,7 +117,7 @@ VALUE /Elf32_Phdr
 
 CREATE Ident
 0x7F C,
-CHAR E C, 
+CHAR E C,
 CHAR L C,
 CHAR F C,
 1 C, \ ELFCLASS32
@@ -159,7 +159,7 @@ ForthSize ProgramHeader p_memsz !
 
 PF_R PF_X OR PF_W OR ProgramHeader p_flags !
 
-  
+
 0 VALUE SysExitAddr
 0 VALUE SysExitSize
 
@@ -176,12 +176,12 @@ DECIMAL
 : SaveElf
      CodeOffset SysExitSize +
      ProgramHeader p_filesz ! \ file size
-     
+
      S" spf4.elf" W/O CREATE-FILE THROW >R
-     
+
      ElfHeader /Elf32_Ehdr R@ WRITE-FILE THROW
      ProgramHeader /Elf32_Phdr R@ WRITE-FILE THROW
-     
+
      \ write exit call
      SysExitAddr SysExitSize R@ WRITE-FILE THROW
      R> CLOSE-FILE THROW

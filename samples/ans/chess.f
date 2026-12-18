@@ -89,7 +89,7 @@ S" lib\include\tools.f" INCLUDED
 
 : NOTFOUND ( addr u -- )
   2DUP 2>R ['] NOTFOUND CATCH ?DUP
-  IF                    
+  IF
     NIP NIP 2R>
     OVER C@ [CHAR] $ =
     IF
