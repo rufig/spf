@@ -6,6 +6,7 @@ REQUIRE tag ~ygrek/lib/xmltag.f
 REQUIRE AsQWord ~pinka/spf/quoted-word.f
 REQUIRE XHTML ~ygrek/lib/xhtml/core.f
 REQUIRE env ~ygrek/lib/env.f
+REQUIRE icon-valid ~ygrek/lib/xhtml/extra.f
 
 ALSO XMLSAFE
 ALSO XHTML
@@ -125,9 +126,9 @@ big number of additional libraries for developing sophisticated windows applicat
  .block
   `Bugtracker S" " link-tracker
   mdash
-  ." feel free to leave tickets concerning "
+  ." feel free to leave tickets concerning"
   `bugs `&atid=117919&func=browse link-tracker
-  ." , documentation omissions, "
+  ." , documentation omissions,"
   S" feature requests" `&atid=367919&func=browse link-tracker
   ." , etc." ;
 
@@ -215,4 +216,4 @@ footer
 >>
 ;
 
-index BYE
+index FORTH-WORDLIST::CR BYE

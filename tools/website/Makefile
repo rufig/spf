@@ -35,6 +35,9 @@ update:
 make_docs:
 	$(MAKE) -C $(spf)/docs host=linux usage=web
 
+index.html: ../../devel/~ygrek/prog/web/spf.sf.net/index.f
+	spf4 $< > $@
+
 $(web)/docs:
 	if ! test -d "$@"; then mkdir $@; fi
 
