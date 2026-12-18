@@ -62,12 +62,24 @@ synonym filename-exists file-exist
 ; is find-fullname \ spf4-specific
 
 
+' refill behavior ( xt ) s" (original-refill)" enlist
+
+
 options-wl dup push-order exchange-complist ( wid.prev )
 
 : --force-repl ( -- ) option-forcerepl-id enable-option  option-batchrepl-id disable-option ;
 : --batch ( -- ) option-batchrepl-id enable-option  option-forcerepl-id disable-option ;
 synonym -b --batch
 synonym -f --force-repl
+
+: --no-stdin ( -- )
+  \ prevent reading from stdin
+  [: source-id 0= if false exit then (original-refill) ;]
+  is refill
+;
+: --stdin ( -- )
+  ['] (original-refill) is refill
+;
 
 ( wid.prev ) exchange-complist drop  drop-order
 
@@ -108,12 +120,27 @@ align here bl c, 0 c, here over - 2constant posix-param-prefix
 : execute-under-order-top ( .a xt[.a -- .b] -- .b )
   pop-order >r  ( xt ) execute  r> push-order
 ;
+: include-under-order-top ( .a sd.filename -- .b )
+  ['] included execute-under-order-top
+;
 
 options-wl dup push-order exchange-complist ( wid.prev )
 
-: --include   ( any "ccc" -- any ) take-sliteral ['] included execute-under-order-top ;
-: --eval      ( any "ccc" -- any ) take-sliteral ['] evaluate execute-under-order-top ;
+: --include   ( . "ccc" -- . ) take-sliteral include-under-order-top ;
+: --eval      ( . "ccc" -- . ) take-sliteral ['] evaluate execute-under-order-top ;
 synonym -e --eval
+
+: notfound ( . sd.lexeme -- . )
+  s" -i:" match-head if
+    [: ignore-lettercase include-under-order-top ;] execute-preserving-lettercase
+    exit
+  then
+  s" -s:" match-head if
+    [: respect-lettercase include-under-order-top ;] execute-preserving-lettercase
+    exit
+  then
+  notfound
+;
 
 ( wid.prev ) exchange-complist drop  drop-order
 

@@ -22,24 +22,32 @@ The command line arguments may contain file names and Forth code to evaluate:
 spf4 myprogram.fth 2 3 + . BYE
 ```
 
-#### Extendent executable
+#### Extended executable
 
-`spf4e` starts in case-insensitive mode (for ASCII only).
+`spf4e` starts in case-insensitive mode (limited to ASCII letters only).
+
 ```shell
 spf4e myprogram.fth 2 3 + . bye
 ```
-It terminates if an unhandled exception occurs during command-line processing.
-Use the command-line option `--force-repl` (or `-f`) to run REPL anyway.
-Use `--batch` (or `-b`) to terminate the system on any unhandled exception.
 
-Use the option `--case-sensitive` (or `-s`) to enter case-sensitive mode,
-`--ignore-case` (or `-i`) to leave case-sensitive mode.
+If an unhandled exception occurs while the command line is processed, `spf4e` terminates.
+Use `--force-repl` (or `-f`) to enter the REPL anyway.
+Use `--batch` (or `-b`) to terminate on any unhandled exception, including exceptions that occur after the command line has been processed.
 
-Use the option `--eval 'forth phrase'` (or `-e 'forth phrase'`) to evaluate the specified phrase,
-`--include "filename"` to include the specified file.
+- `--force-repl`, `-f` — enter the REPL even if command-line processing raises an unhandled exception. Disables `--batch`.
+- `--batch`, `-b` — terminate on any unhandled exception. Disables `--force-repl`.
+- `--case-sensitive`, `-s` — switch to case-sensitive dictionary search (respect letter case).
+- `--ignore-case`, `-i` — switch to case-insensitive dictionary search (ignore letter case in ASCII).
+- `--eval 'forth phrase'`, `-e 'forth phrase'` — evaluate the given phrase.
+- `--include filename` — include the given file. Quote the name if it contains spaces.
+- `-s:filename` — include `filename`, respecting letter case, then restore the previous mode.
+- `-i:filename` — include `filename`, ignoring letter case in ASCII, then restore the previous mode.
+- `--no-stdin` — assume that standard input is empty.
+- `--stdin` — do not assume that standard input as empty (undoes `--no-stdin`).
+- `--help`, `-h` — list the supported options. Exits unless `--force-repl` is already enabled.
 
-Any option can be used multiple times. The options are evaluated immediately in the specified order.
-The word `help` loads Help.
+Any option may be given more than once. Options take effect immediately, in the order given.
+The word `help` loads the Help system.
 
 
 ## Some useful links
