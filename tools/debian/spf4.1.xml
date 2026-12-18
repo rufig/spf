@@ -40,7 +40,7 @@ found in the docbook-xsl-doc-html package.
 Validation can be done using: `xmllint -''-noout -''-valid manpage.xml`
 
 General documentation about man-pages and man-page-formatting:
-man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
+man(1), man(7), https://tldp.org/HOWTO/Man-Page/
 
 -->
 
@@ -52,10 +52,10 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
   <!ENTITY dhemail     "ygrek@forth.org.ru">
   <!-- SECTION should be 1-8, maybe w/ subsection other parameters are
        allowed: see man(7), man(1) and
-       http://www.tldp.org/HOWTO/Man-Page/q2.html. -->
+       https://tldp.org/HOWTO/Man-Page/q2.html -->
   <!ENTITY dhsection   "1">
   <!-- TITLE should be something like "User commands" or similar (see
-       http://www.tldp.org/HOWTO/Man-Page/q2.html). -->
+       https://tldp.org/HOWTO/Man-Page/q2.html). -->
   <!ENTITY dhtitle     "SP-Forth User Manual">
   <!ENTITY dhucpackage "SPF4">
   <!ENTITY dhpackage   "spf4">
@@ -208,7 +208,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
     <!-- Or use this section to tell about upstream BTS. -->
     <title>BUGS</title>
     <para>The upstream <acronym>BTS</acronym> can be found
-      at <ulink url="http://spf.sf.net"/>.</para>
+      at <ulink url="https://spf.sf.net/"/>.</para>
   </refsect1>
   <refsect1 id="see_also">
     <title>SEE ALSO</title>

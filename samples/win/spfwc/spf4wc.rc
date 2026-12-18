@@ -28,7 +28,7 @@ BEGIN
   BEGIN
     BLOCK "040904E4"
     BEGIN
-      VALUE "CompanyName", "Open source project at http://spf.sf.net\0"
+      VALUE "CompanyName", "Open source project at https://github.com/rufig/spf\0"
       VALUE "FileDescription", "SP-FORTH 4.0 win console\0"
       VALUE "FileVersion", "0.6.0.13\0"
       VALUE "InternalName", "spf4wc\0"

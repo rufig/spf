@@ -121,25 +121,23 @@ DEVELOPMENT
 
 *   Some past projects that use SP-Forth:
 
-    <http://www.eserv.ru>        - HTTP/FTP/SMTP/POP3/IMAP server and proxy for Win32
+    <https://www.eserv.ru>        - HTTP/FTP/SMTP/POP3/IMAP server and proxy for Win32
 
-    <http://nncron.ru>           - scriptable unix-like cron scheduler for Windows
+    <https://nncron.ru>           - scriptable unix-like cron scheduler for Windows
 
-    <http://forth-script.sf.net> - SP-Forth as CGI
+    <https://forth-script.sf.net> - SP-Forth as CGI
 
-    <http://acweb.sf.net>        - web server for Win32
+    <https://acweb.sf.net>        - web server for Win32
 
-    <http://acfreeproxy.sf.net>  - http proxy server
+    <https://acfreeproxy.sf.net>  - http proxy server
 
-    <http://acftp.sf.net>        - ftp server
+    <https://acftp.sf.net>        - ftp server
 
-*   Russian Forth Interest Group, separated into three parts:
+*   Russian Forth Interest Group:
 
     <https://t.me/ruforth> (Telegram chat)
 
-    <http://fforum.winglion.ru> (Web forum)
-
-    <https://www.forth.org.ru> (old website)
+    <https://web.archive.org/web/20261009073907/http://www.forth.org.ru/> (old website)
 
 
 
@@ -148,9 +146,9 @@ LICENSE <a id="license"/>
 -------
 
 You can modify and/or redistribute the core SP-Forth system (i.e. all files in `src`)
-under the terms of [GNU GPL](http://www.fsf.org/licensing/licenses/gpl.html) as published by
-[FSF](http://www.fsf.org). All other files, including contrubuted code in `devel`, are
-licensed under [GNU LGPL](http://www.fsf.org/licensing/licenses/gpl.html) by default (if not stated
+under the terms of [GNU GPL](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html) as published by
+[FSF](https://www.fsf.org/). All other files, including contrubuted code in `devel`, are
+licensed under [GNU LGPL](https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html) by default (if not stated
 otherwise).
 
 Shortly speaking it means that :
@@ -173,4 +171,4 @@ Russian Forth Interest Group with the help of many contributors.
 Started by Andrey Cherezov in 1992
 
 ----
-Last updated: 2023-02-27
+Last updated: 2026-12-18

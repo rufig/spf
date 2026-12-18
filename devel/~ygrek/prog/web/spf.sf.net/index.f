@@ -1,6 +1,6 @@
 \ $Id$
 \
-\ Front page of http://spf.sf.net
+\ Front page of https://spf.sf.net/
 
 REQUIRE tag ~ygrek/lib/xmltag.f
 REQUIRE AsQWord ~pinka/spf/quoted-word.f
@@ -14,9 +14,9 @@ ALSO XHTML
 : .block PRO `block :div CONT ;
 
 \ link to download
-: link-dl ( `name -- ) 2DUP " http://downloads.sourceforge.net/spf/{s}" DUP STR@ link-tag STRFREE TYPE ;
+: link-dl ( `name -- ) 2DUP " https://downloads.sourceforge.net/spf/{s}" DUP STR@ link-tag STRFREE TYPE ;
 
-: notes-4.20 `https://sourceforge.net/project/shownotes.php?group_id=17919&release_id=655371 ;
+: notes-4.20 `https://web.archive.org/web/20121022145741/http://sourceforge.net/project/shownotes.php?group_id=17919&release_id=655371 ;
 
 : bytes ( n -- s )
   DUP 1024 < IF " {n} bytes" EXIT THEN
@@ -85,7 +85,7 @@ ALSO XHTML
 : intro
    .block
    << `caps :span
- << `http://sourceforge.net/projects/spf link-tag
+ << `https://sourceforge.net/projects/spf/ link-tag
     %[ `spf.png `src $$ `32px `height $$ `32px `width $$ S" SP-Forth" `alt $$ ]% `img /atag >> SPACE
    ." SP-Forth" >> "  is an ANS forth system for Windows and Linux.
 It features optimized native code generation, high speed execution, full ANS'94 support, small yet highly-extensible kernel,
@@ -94,17 +94,17 @@ big number of additional libraries for developing sophisticated windows applicat
 : download
 \  .block
   `span tag
-   `Download `http://sourceforge.net/project/showfiles.php?group_id=17919 link-text ;
+   `Download `https://sourceforge.net/projects/spf/files/ link-text ;
 
 : project-page
 \  .block
   `span tag
-  S" Project page" `http://sourceforge.net/projects/spf link-text ;
+  S" Project page" `https://sourceforge.net/projects/spf/ link-text ;
 
 : cvs
 \ .block
   `span tag
-  `CVS `http://sourceforge.net/cvs/?group_id=17919 link-text ( mdash ." get the latest sources.") ;
+  `Git `https://github.com/rufig/spf4-utf8 link-text ( mdash ." get the latest sources.") ;
 
 : first
    S" line block" :div
@@ -118,7 +118,7 @@ big number of additional libraries for developing sophisticated windows applicat
    ." 4.21 &mdash; wide characters" ;
 
 : link-tracker ( `name `extra -- )
-   " http://sourceforge.net/tracker/?group_id=17919{s}" { s }
+   " https://sourceforge.net/p/spf/{s}" { s }
    s STR@ link-text
    s STRFREE ;
 
@@ -127,9 +127,9 @@ big number of additional libraries for developing sophisticated windows applicat
   `Bugtracker S" " link-tracker
   mdash
   ." feel free to leave tickets concerning"
-  `bugs `&atid=117919&func=browse link-tracker
+  `bugs `bugs/ link-tracker
   ." , documentation omissions,"
-  S" feature requests" `&atid=367919&func=browse link-tracker
+  S" feature requests" `feature-requests/ link-tracker
   ." , etc." ;
 
 : link-list
@@ -171,8 +171,8 @@ big number of additional libraries for developing sophisticated windows applicat
 : footer
    .block
 \  `div tag
-  << `http://sourceforge.net/projects/spf link-tag
-   %[ `http://sflogo.sourceforge.net/sflogo.php?group_id=17919&type=12 `src $$
+  << `https://sourceforge.net/projects/spf/ link-tag
+   %[ `https://sflogo.sourceforge.net/sflogo.php?group_id=17919&type=12 `src $$
       `120 `width $$
       `30 `height $$
       S" Get SP-Forth - ANS Forth compiler at SourceForge.net. Fast, secure and Free Open Source software downloads" `alt $$ ]%
@@ -180,9 +180,11 @@ big number of additional libraries for developing sophisticated windows applicat
 
   icon-valid
 
-  << `http://forth.org.ru/~ygrek/prog/web/spf.sf.net/index.f link-tag
-  %[ `http://www.forth.org.ru/img/powered-by-spf-mono-2-ani.gif `src $$
-     S" View source" `alt $$ ]% `img /atag >>
+  << `https://github.com/rufig/spf4-utf8/blob/master/devel/~ygrek/prog/web/spf.sf.net/index.f link-tag
+    \ "http://www.forth.org.ru/img/powered-by-spf-mono-2-ani.gif" \ unavailable
+    \ %[ `spf.png#powered-by `src $$ S" View source" `alt $$ ]% `img /atag
+    ." View source"
+  >>
 
 \  `small tag
 \   S" $Id$" TYPE

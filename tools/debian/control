@@ -4,9 +4,9 @@ Priority: extra
 Maintainer: ygrek <ygrek@forth.org.ru>
 Build-Depends: debhelper (>= 7), docbook-xsl, docbook-xml, xsltproc, quilt (>=0.40)
 Standards-Version: 3.7.3
-Homepage: http://spf.sourceforge.net
-Vcs-Cvs: :pserver:anonymous@spf.cvs.sourceforge.net:/cvsroot/spf
-Vcs-Browser: http://spf.cvs.sourceforge.net/spf
+Homepage: https://spf.sourceforge.net/
+Vcs-Git: https://github.com/rufig/spf4-utf8.git
+Vcs-Browser: https://github.com/rufig/spf4-utf8
 
 Package: spforth4
 Architecture: i386

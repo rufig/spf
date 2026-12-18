@@ -20,7 +20,7 @@ MODULE: qqq
     2DUP
     2DUP get-part
     -ROT
-    " [{s}](http://forth.sourceforge.net/standard/dpans/dpans{n}.htm#{s})" STR@ ;
+    " [{s}](https://forthhub.github.io/forth-sf-net/standard/dpans/dpans{n}.htm#{s})" STR@ ;
 
 ;MODULE
 

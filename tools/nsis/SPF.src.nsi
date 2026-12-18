@@ -78,14 +78,14 @@ InstallDirRegKey HKLM "SOFTWARE\${PROD_VENDOR}\${PROD_NAME}" "InstallLocation"
 LangString LSetup ${LANG_ENGLISH} "Installing"
 LangString LSetup ${LANG_RUSSIAN} "Установка"
 
-LangString LSupportText ${LANG_ENGLISH} "Support site: www.forth.org.ru"
-LangString LSupportText ${LANG_RUSSIAN} "Поддержка на сайте www.forth.org.ru"
+LangString LSupportText ${LANG_ENGLISH} "Support site: https://github.com/rufig/spf/issues"
+LangString LSupportText ${LANG_RUSSIAN} "Поддержка на сайте https://github.com/rufig/spf/issues"
 
-LangString LSupportLink ${LANG_ENGLISH} "http://www.forth.org.ru/"
-LangString LSupportLink ${LANG_RUSSIAN} "http://www.forth.org.ru/"
+LangString LSupportLink ${LANG_ENGLISH} "https://github.com/rufig/spf/issues"
+LangString LSupportLink ${LANG_RUSSIAN} "https://github.com/rufig/spf/issues"
 
-LangString LBrandingSitePlaceHolderPl ${LANG_ENGLISH} "http://www.forth.org.ru/"
-LangString LBrandingSitePlaceHolderPl ${LANG_RUSSIAN} "http://www.forth.org.ru/"
+LangString LBrandingSitePlaceHolderPl ${LANG_ENGLISH} "https://github.com/rufig/spf"
+LangString LBrandingSitePlaceHolderPl ${LANG_RUSSIAN} "https://github.com/rufig/spf"
 
 LangString LEservInstalled ${LANG_ENGLISH} "${PROD_NAME} installed successfully."
 LangString LEservInstalled ${LANG_RUSSIAN} "${PROD_NAME} успешно установлен."
@@ -340,8 +340,8 @@ Section "$(LSecUnRegValText)" SecUnRegVal
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "VersionMajor" '${VER_MAJOR}'
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "VersionMinor" '${VER_MINOR}'
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "Publisher" '${PROD_VENDOR}'
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "URLInfoAbout" 'http://www.forth.org.ru/'
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "URLUpdateInfo" 'http://spf.sourceforge.net'
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "URLInfoAbout" 'https://github.com/rufig/spf'
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "URLUpdateInfo" 'https://github.com/rufig/spf/releases'
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "NoModify" 1
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PROD_NAME}" "NoRepair" 1
 

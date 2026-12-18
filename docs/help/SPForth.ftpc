@@ -24,19 +24,16 @@ SP-Forth v4.0 (SPF/4.0) может свободно использоваться
 
 Разрешается модификация исходных текстов для создания
 собственных вариантов форт-систем. В этом случае ссылка на
-автора и сайт http://www.forth.org.ru/ обязательна.
+автора и сайт https://github.com/rufig/spf обязательна.
 
 *** WHERE
 
-  Главный сайт сп-форта: http://www.forth.org.ru
-
-  Русскоязычная конференция по сп-форту:
-  http://www.egroups.com/group/sp-forth
+  Главный сайт сп-форта: https://github.com/rufig/spf
 
 *** DONE
 
   Большой набор серверов (WWW, FTP, NEWS, PROXY... )
-  сайт:  http://www.eserv.ru
+  сайт:  https://www.eserv.ru/
   автор: Андрей Черезов (~ac) ac@forth.org.ru
 
 *** WORDS

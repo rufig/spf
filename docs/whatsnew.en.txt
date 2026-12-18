@@ -235,7 +235,7 @@ misc:
 ! fixed FILE-EXIST (~ruv, ~ac)
 ! THROW handles 109 correctly
 ! SPF4 now correctly handles end of input stream (H-STDIN)
-  removed hangs while using http://www.codeproject.com/dialog/quickwin.asp
+  removed hangs while using https://web.archive.org/web/20040206211853/http://www.codeproject.com/dialog/quickwin.asp
 * HASH dramatically improved (~day)
 * AT-PROCESS-STARTING starts after system initialization (after setting of
   stacks, heap, variables ans so on)

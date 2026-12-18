@@ -40,9 +40,9 @@
 
     <!-- SF logo -->
     <xsl:if test="$usage='web'">
-        <a href="http://sourceforge.net">
-        <img src="http://sourceforge.net/sflogo.php?group_id=17919" border="0" alt="SourceForge Logo"/>
-        </a>
+      <a href="https://sourceforge.net/">
+        <img src="https://sourceforge.net/sflogo.php?group_id=17919" border="0" alt="SourceForge Logo"/>
+      </a>
     </xsl:if>
 
     <div align="center">
@@ -134,7 +134,7 @@
         <xsl:text>Использованы иконки </xsl:text>
         </xsl:when>
     </xsl:choose>
-    <a href="http://tango.freedesktop.org/Tango_Icon_Library">Tango project</a>
+    <a href="https://github.com/nigeltao/tango-icon-library-pngs">Tango project</a>
     </em></p>
 
     </td></tr>
@@ -225,7 +225,7 @@
 <xsl:template name="addr-resolution">
 <xsl:param name='adr'/>
 <xsl:choose>
-    <xsl:when test="starts-with($adr, 'http://') or starts-with($adr, 'ftp://')">
+    <xsl:when test="starts-with($adr, 'http://') or starts-with($adr, 'https://')">
         <xsl:value-of select="$adr"/>
     </xsl:when>
     <xsl:when test="$usage='web'">

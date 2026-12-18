@@ -316,7 +316,7 @@ and you will be able to execute this file without specifying spf path at the com
 Shell interpeter will run spf and pass the location of source file as command-line parameter.
 SPF interpreter itself will treat the first line as a comment.
 
-[shebang]: http://en.wikipedia.org/wiki/Shebang_(Unix)
+[shebang]: https://en.wikipedia.org/wiki/Shebang_(Unix)
 
 ----
 <a id="string"/>
@@ -547,8 +547,7 @@ stops such behaviour.
 SPF uses the subroutine threaded code, i.e. the compiled code looks like the
 chains of `CALL <word-cfa-address>`. This code can be ran directly, but by
 default it is processed with the optimizer to gain a speedup at runtime. It
-performs inlining and peephole-optimization. More on ForthWiki (in russian):
-"[Optimizing compiler](http://wiki.forth.org.ru/optimizer)".
+performs inlining and peephole-optimization.
 
 **Tuning optimizer** *(default values are ok in the vast majority of cases, most
 probably you dont need these options!)*
@@ -755,7 +754,7 @@ SPF uses scattered colons to define `AT-THREAD-STARTING` and
 started, respectively. For example, `lib/include/float2.f` adds initialization
 of the inner variables in `AT-THREAD-STARTING`.
 
-[scatter]: http://www.forth.org.ru/~mlg/ScatColn/ScatteredColonDef.html
+[scatter]: https://raw.githack.com/rufig/spf4-utf8/master/devel/~mlg/ScatColn/ScatteredColonDef.html
 
 ----
 <a id="doublecolon"/>

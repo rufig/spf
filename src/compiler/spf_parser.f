@@ -144,7 +144,7 @@ SYNONYM PARSE-NAME PLUCK-LEXEME ( -- sd )
 ;
 
 : SKIP \ это временно, конфликт с
-\ http://www.forth.org.ru/~mlg/mirror/home.earthlink.net/~neilbawd/toolbelt.html#SKIP
+\ https://forthhub.github.io/forth-sf-net/mirror/toolbelt-ext/#SKIP  ( sd1 char -- sd2 )
  PSKIP ;
 
 \ PARSE и SKIP оставлены для совместимости, больше не используются

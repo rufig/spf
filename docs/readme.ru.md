@@ -141,25 +141,23 @@ CONTENTS
 
 *   Некоторые прошлые проекты с использованием SP-Forth:
 
-    <http://www.eserv.ru>         - HTTP/FTP/SMTP/POP3/IMAP сервер и прокси для Win32
+    <https://www.eserv.ru>         - HTTP/FTP/SMTP/POP3/IMAP сервер и прокси для Win32
 
-    <http://nncron.ru>            - unix-подобный планировщик cron для Windows с поддержкой скриптов
+    <https://nncron.ru>            - unix-подобный планировщик cron для Windows с поддержкой скриптов
 
-    <http://forth-script.sf.net>  - SP-Forth как CGI
+    <https://forth-script.sf.net>  - SP-Forth как CGI
 
-    <http://acweb.sf.net>         - http сервер для Win32
+    <https://acweb.sf.net>         - http сервер для Win32
 
-    <http://acfreeproxy.sf.net>   - http прокси сервер
+    <https://acfreeproxy.sf.net>   - http прокси сервер
 
-    <http://acftp.sf.net>         - ftp сервер
+    <https://acftp.sf.net>         - ftp сервер
 
-*   Русское Форт-сообщество, разделенное на три части:
+*   Русское Форт-сообщество:
 
     <https://t.me/ruforth> (Telegram chat)
 
-    <http://fforum.winglion.ru> (Web forum)
-
-    <http://www.forth.org.ru> (старый веб-сайт)
+    <https://web.archive.org/web/20261009073907/http://www.forth.org.ru/> (старый веб-сайт)
 
 
 
@@ -168,10 +166,10 @@ CONTENTS
 --------
 
 Вы вправе распространять и/или модифицировать ядро SP-Forth (т.е. все файлы из `src`) в соответствии с
-условиями [GNU GPL](http://www.fsf.org/licensing/licenses/gpl.html), опубликованной
-[Free Software Foundation](http://www.fsf.org).
+условиями [GNU GPL](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), опубликованной
+[Free Software Foundation](https://www.fsf.org).
 Все остальные файлы, включая код из `devel`, по умолчанию лицензированы под
-[GNU LGPL](http://www.fsf.org/licensing/licenses/lgpl.html), если не указано что-либо другое.
+[GNU LGPL](https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html), если не указано что-либо другое.
 
 Коротко говоря это значит следующее :
 
@@ -193,4 +191,4 @@ CONTENTS
 
 
 ----
-Последнее обновление: 2023-02-27
+Последнее обновление: 2026-12-18

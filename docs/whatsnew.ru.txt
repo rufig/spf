@@ -242,7 +242,7 @@ libs:
 ! фикс FILE-EXIST (~ruv, ~ac)
 ! THROW теперь реагирует на 109 правильно
 ! новая схема реагирования на конец входного потока (H-STDIN),
-  устранено зависание с http://www.codeproject.com/dialog/quickwin.asp
+  устранено зависание с https://web.archive.org/web/20040206211853/http://www.codeproject.com/dialog/quickwin.asp
 * HASH переписано и работает как минимум на 50% быстрее и качественнее. (~day)
 * AT-PROCESS-STARTING теперь запускается после системной инициализации
   процесса (стеки, переменные, хип).

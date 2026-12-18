@@ -141,7 +141,7 @@ SPF может и сам собирать себя.
 Пререквизиты для сборки :
 
 * исходники (`src` и `lib`)
-* целевой компилятор (например [jpf375c.exe](http://downloads.sourceforge.net/spf/JPF375C.EXE))
+* целевой компилятор (например [jpf375c.exe](https://downloads.sourceforge.net/spf/JPF375C.EXE))
 
 *Linux:* Для перекомпиляции ядра можно использовать `src/compile` или `src/Makefile`. Во время
 сборки компилируется и выполняется программа на Си (`config.gen`) которая генерирует `src/posix/config.auto.f` с
@@ -153,7 +153,7 @@ SPF может и сам собирать себя.
 Пререквизиты для сборки :
 
 * исходники (`src` и `lib`)
-* целевой компилятор (`spf4orig` (ранее собранный бинарник) либо `jpf375c.exe` под [wine](http://winehq.org/))
+* целевой компилятор (`spf4orig` (ранее собранный бинарник) либо `jpf375c.exe` под [wine](https://www.winehq.org/))
 * gcc (файлы include'ов, препроцессор, компилятор, линкер) **FIXME** точнее (имена пакетов)
 * src/compile.ini
 
