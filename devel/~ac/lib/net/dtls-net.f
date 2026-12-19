@@ -31,8 +31,15 @@ CREATE CB-IDBUF 20 ALLOT
 0 VALUE FCERT-EP-XT                        \ ( ssl -- ip port f ) resolve a handshaking SSL to its endpoint; set below
 TRUE VALUE FCERT-ON?    50 VALUE FCERT-MAX    8192 CONSTANT FCERT-MAXLEN
 VARIABLE FCERT-N   0 FCERT-N !
-CREATE FCERT-PFX 2 CELLS ALLOT   S" swarm-foreigncert-" FCERT-PFX 2!
-: SET-FCERT-FILE ( a u -- )  FCERT-PFX 2! ;               \ e.g. S" /root/dht/foreigncert-" SET-FCERT-FILE
+\ Interpreted S" borrows the input buffer. Own the bytes in the saved dictionary.
+\ Reserve 20 decimal digits, the suffix and a terminator in the 256-byte path.
+231 CONSTANT /FCERT-PREFIX
+CREATE FCERT-PREFIX /FCERT-PREFIX ALLOT
+CREATE FCERT-PFX 2 CELLS ALLOT
+: SET-FCERT-FILE ( a u -- )
+   DUP /FCERT-PREFIX U> IF -18 THROW THEN
+   DUP >R FCERT-PREFIX SWAP MOVE FCERT-PREFIX R> FCERT-PFX 2! ;
+S" swarm-foreigncert-" SET-FCERT-FILE
 256 CONSTANT /FCN   CREATE FCN /FCN ALLOT   VARIABLE FCNP
 : FC{ ( -- )       FCN FCNP ! ;
 : FC+ { a u -- }   u 0 ?DO a I + C@ FCNP @ C!  1 FCNP +! LOOP ;

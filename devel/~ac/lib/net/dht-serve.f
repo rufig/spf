@@ -322,8 +322,15 @@ TRUE VALUE BADPKT-ON?
 100  VALUE BADPKT-MAX
 2048 CONSTANT BADPKT-MAXLEN
 VARIABLE BADPKT-N   0 BADPKT-N !
-CREATE BADPKT-PFX 2 CELLS ALLOT   S" swarm-badpkt-" BADPKT-PFX 2!   \ filename PREFIX; boot sets an absolute one
-: SET-BADPKT-FILE ( a u -- )  BADPKT-PFX 2! ;                       \ e.g.  S" /root/dht/badpkt-" SET-BADPKT-FILE
+\ Interpreted S" borrows the input buffer. Own the bytes in the saved dictionary.
+\ Reserve 20 decimal digits, the suffix and a terminator in the 256-byte path.
+231 CONSTANT /BADPKT-PREFIX
+CREATE BADPKT-PREFIX /BADPKT-PREFIX ALLOT
+CREATE BADPKT-PFX 2 CELLS ALLOT
+: SET-BADPKT-FILE ( a u -- )
+   DUP /BADPKT-PREFIX U> IF -18 THROW THEN
+   DUP >R BADPKT-PREFIX SWAP MOVE BADPKT-PREFIX R> BADPKT-PFX 2! ;
+S" swarm-badpkt-" SET-BADPKT-FILE
 CREATE BADPKT-HDR 8 ALLOT
 256 CONSTANT /BADPKT-FN   CREATE BADPKT-FN /BADPKT-FN ALLOT   VARIABLE FNP
 : FN{ ( -- )       BADPKT-FN FNP ! ;
