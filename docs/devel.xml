@@ -177,15 +177,15 @@ Requirements :
   <link rel="doc" lang="ru" href="~yz/winlib.html">окна и общая функциональность</link>
   <link rel="doc" lang="ru" href="~yz/winctl.html">элементы управления</link>
   <link rel="doc" lang="ru" href="~yz/wincc.html">новые элементы управления</link>
-  <link rel="example" href="~yz/prog/winlib"/>
+  <link rel="example" href="~yz/prog/winlib/"/>
 </lib>
 <lib><key>through-control</key><src>~profit/lib/winlibex.f</src><comment><en>Some extensions to winlib</en><ru>Некоторые дополнения к winlib</ru></comment></lib>
 <lib><key>FrameWindow</key><src>~day/joop/win/framewindow.f</src><comment><en>windows library based on joop</en><ru>библиотка интерфейса поверх joop</ru></comment></lib>
-<other><src>~ac/lib/win/window</src><comment><en>simple and small implementation</en><ru>маленькая и простая реализация</ru></comment></other>
+<other><src>~ac/lib/win/window/</src><comment><en>simple and small implementation</en><ru>маленькая и простая реализация</ru></comment></other>
 <lib>
  <key>WFL</key><src>~day/wfl/wfl.f</src>
  <comment><en>windows library based on hype3</en><ru>библиотека интерфейса поверх hype3</ru></comment>
- <link rel="example" href="~day/wfl/examples"/>
+ <link rel="example" href="~day/wfl/examples/"/>
 </lib>
 <lib><key>AT-XY</key><src>~day/common/console.f</src><comment><en>minimum words for console</en><ru>минимальный набор слов для консоли</ru></comment></lib>
 <lib><key>SetLocate</key><src>~pi/lib/console.f</src><comment><en>console support</en><ru>поддержка консоли</ru></comment></lib>

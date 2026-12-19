@@ -223,13 +223,23 @@
 
 <!-- convert links' addresses -->
 <xsl:template name="addr-resolution">
-<xsl:param name='adr'/>
+<xsl:param name='adr'/><!-- as=" element(src) | attribute(href) " -->
 <xsl:choose>
     <xsl:when test="starts-with($adr, 'http://') or starts-with($adr, 'https://')">
         <xsl:value-of select="$adr"/>
     </xsl:when>
     <xsl:when test="$usage='web'">
-        <xsl:value-of select="concat('http://forth.org.ru/',$adr)"/>
+      <!-- TODO: use "spf4-utf8/" when generating from UTF-8 sources (due to file names normalization) -->
+      <xsl:choose><xsl:when test="not($adr/self::*) and $adr/parent::*[ @rel = 'doc' ]">
+        <xsl:text>https://raw.githack.com/rufig/spf/</xsl:text>
+      </xsl:when><xsl:otherwise>
+        <xsl:text>https://github.com/rufig/spf/</xsl:text>
+        <xsl:choose><xsl:when test="substring($adr, string-length($adr)) = '/'">tree/</xsl:when><xsl:otherwise>blob/</xsl:otherwise></xsl:choose>
+        <!-- NB: XPath 1.0 does not provide f:ends-with -->
+      </xsl:otherwise></xsl:choose>
+      <xsl:text>master/</xsl:text>
+      <xsl:if test="starts-with($adr, '~')">devel/</xsl:if>
+      <xsl:value-of select="$adr"/>
     </xsl:when>
     <xsl:when test="starts-with($adr, '~')"><xsl:value-of select="concat('../devel/',$adr)"/></xsl:when>
     <xsl:otherwise><xsl:value-of select="concat('../',$adr)"/></xsl:otherwise>
