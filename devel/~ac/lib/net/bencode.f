@@ -5,7 +5,7 @@
 \ address just past the value they consumed).  All strings are BINARY (a DHT node id is 20 raw bytes),
 \ so every string is length-prefixed -- never NUL-terminated.  Single-buffer encoder = one message in
 \ flight at a time (fine for a sequential client; make BE-BUF a USER buffer to go per-thread).  CRLF.
-REQUIRE { ~ac/lib/locals.f
+REQUIRE { ~ac/lib/LOCALS.F
 DECIMAL
 
 \ ===== encoder ==============================================================================
