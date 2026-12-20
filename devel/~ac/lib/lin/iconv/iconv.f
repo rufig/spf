@@ -14,9 +14,12 @@ WARNING !
 REQUIRE [IF]          lib/include/tools.f
 
 OS_WINDOWS [IF]
-  ALSO SO NEW: iconv.dll
+  [DEFINED] ICONV-EXT-DLL [IF] ALSO SO NEW: ext/iconv.dll
+  [ELSE] ALSO SO NEW: iconv.dll [THEN]
 [ELSE]
-  ALSO SO NEW: libc.so.6
+  [DEFINED] DLFN: [IF] ALSO SO NEW: /usr/lib/libiconv.dylib [ELSE]
+    [DEFINED] ?BIONIC [IF] ALSO SO NEW: libc.so [ELSE] ALSO SO NEW: libc.so.6 [THEN]
+  [THEN]
   : libiconv_open iconv_open ; : libiconv iconv ; : libiconv_close iconv_close ;
 [THEN]
 
@@ -25,21 +28,47 @@ OS_WINDOWS [IF]
   \ в кодировке cp1251 на месте 0x98 - дырка
   0 ?DO DUP C@ 0x98 = IF BL OVER C! THEN 1+ LOOP DROP
 ;
-: ICONV { a u cpfa cpfu cpta cptu \ ico oa ou aa su sa -- oa ou }
-\ преобразовать строку a u из кодировки cpfa cpfu в cpta cptu,
-\ например: S" тест" S" CP1251" S" UTF-8" ICONV
-\ возвращает результат oa ou; oa освобождать вызывающему по FREE
-  u -> su  a -> sa \ при невозможности конвертации libiconv портит a u
-  u 4 * CELL+ DUP -> ou ALLOCATE THROW DUP -> oa -> aa  
-  cpfa cpta 2 libiconv_open -> ico
-  ^ ou ^ oa ^ u ^ a ico 5 libiconv
-  IF ( ошибка перекодирования, оставляем исходную строку )
-    sa aa su 1+ MOVE aa su
-  ELSE
-    aa oa OVER -
-    2DUP + 0 SWAP W!
+-12130 CONSTANT ICONV-UNKNOWN
+-12131 CONSTANT ICONV-INVALID
+
+\ A charset name is a slice, often followed by '?' or a quote in a header.
+\ Copy both names into the output workspace before opening the descriptor.
+: ICONV-NAME { a u dest -- }
+  u 1 128 WITHIN 0= IF ICONV-UNKNOWN THROW THEN
+  u 0 ?DO a I + C@ 0= IF ICONV-UNKNOWN THROW THEN LOOP
+  a dest u MOVE 0 dest u + C!
+;
+: (ICONV-BYTES) { a u cd out avail \ start -- n }
+  out -> start
+  ^ avail ^ out ^ u ^ a cd 5 libiconv
+  -1 = u 0<> OR IF ICONV-INVALID THROW THEN
+  \ Flush shift sequences for stateful destination encodings.
+  ^ avail ^ out 0 0 cd 5 libiconv -1 = IF ICONV-INVALID THROW THEN
+  out CELL ERASE out start -
+;
+: (ICONV-CHECKED) { a u fa fu ta tu buf cap \ cd rc -- n }
+  fa fu buf ICONV-NAME ta tu buf 128 + ICONV-NAME
+  buf buf 128 + 2 libiconv_open -> cd
+  cd -1 = IF ICONV-UNKNOWN THROW THEN
+  a u cd buf cap ['] (ICONV-BYTES) CATCH -> rc
+  cd 1 libiconv_close rc IF DROP rc THROW THEN THROW
+;
+: ICONV-CHECKED { a u fa fu ta tu \ buf cap rc -- mem len }
+  \ The caller owns the returned buffer. No allocation survives an error.
+  u 0< u 536870900 > OR IF -11 THROW THEN
+  u 4 * 32 + 256 MAX -> cap
+  cap CELL+ ALLOCATE THROW -> buf
+  a u fa fu ta tu buf cap ['] (ICONV-CHECKED) CATCH -> rc
+  rc IF buf FREE DROP rc THROW THEN buf SWAP
+;
+: ICONV { a u fa fu ta tu \ rc buf -- mem len }
+  \ Preserve SPF4's fallback for legacy callers, without reading past the slice.
+  a u fa fu ta tu ['] ICONV-CHECKED CATCH -> rc
+  rc IF
+    rc ICONV-UNKNOWN <> rc ICONV-INVALID <> AND IF rc THROW THEN
+    2DROP 2DROP 2DROP
+    u CELL+ ALLOCATE THROW -> buf a buf u MOVE buf u + CELL ERASE buf u
   THEN
-  ico 1 libiconv_close THROW
 ;
 : BUNICODE> ( addr u -- addr2 u2 )
   S" UTF-16BE" S" CP1251" ICONV
