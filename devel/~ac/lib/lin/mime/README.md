@@ -1,7 +1,27 @@
-# MIME header API
+# MIME parser
 
 The existing `ParseMessageText`, `ParseMessageFile`, multipart parser and header
 structures remain available. `mime.f` retains its original CP1251 encoding.
+
+## Reading an archived message
+
+Load with `REQUIRE ParseMimeBuffer ~ac/lib/lin/mime/mime.f`.
+`ParseMimeBuffer ( addr len -- root )` parses the exact byte range supplied.
+The tree borrows the input. Call `FreeMimeTree ( root -- )` before releasing
+the buffer. Pass the root once, as the destructor follows both child and
+sibling links. The caller limits the message size and handles transfer
+decoding. The legacy `ParseMessageText` additionally recognizes a final SMTP
+dot line. Use the buffer entry point when the archive already supplies the
+message length or a literal dot line must be preserved.
+
+Archive parsing accepts LF and CRLF, long lines, empty parts and a missing
+closing boundary. In the last case the remaining bytes belong to the last
+part. A non-header line starts the body if the separator was omitted.
+The root has depth zero. Limits are depth 16, 256 nodes including the root,
+2048 fields per part and 1 MiB of headers across the tree. Errors release
+the partial tree and restore the caller's parsing context.
+
+## Strict header checks
 
 `ParseMessageHeaders ( addr len -- part )` is a bounded header-only entry point.
 It reuses `ParseHeaderLine`, `EnumMimeHeaders`, `FindMimeHeader`, `/MimeHeader`
@@ -34,7 +54,9 @@ Compatibility fixes also applied to the legacy parser:
 - New header/part structures are explicitly zeroed.
 - Continuation lengths use positions in the source, not the output line ending LTL.
 
-Run `spf64 devel/~ac/lib/lin/mime/headers-test.f` from the SPF root. Tests cover
-CRLF/LF, folded values, unchanged body ranges, error cleanup, allocator failures,
-balanced allocations across repeated calls, and the legacy plain-message API.
-Tested on Windows x64 and Linux x64; other platforms were not run in this change.
+## Tests
+
+Run `spf4 devel/~ac/lib/lin/mime/headers-test.f` or
+`spf64 devel/~ac/lib/lin/mime/headers-test.f` from the SPF root. Tests check
+header and body byte ranges, multipart delimiters, embedded messages, long
+lines, truncated input, error cleanup and simulated allocation failures.

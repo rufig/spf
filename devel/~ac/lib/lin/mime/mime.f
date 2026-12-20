@@ -108,6 +108,11 @@ PREVIOUS
 SET-CURRENT
 
 : EvalParams ( valuea valueu namea nameu -- )
+  \ MIME parameter names are case insensitive, even in a mixed spelling.
+  2DUP S" boundary" COMPARE-U 0= IF 2DROP S" boundary" THEN
+  2DUP S" charset" COMPARE-U 0= IF 2DROP S" charset" THEN
+  2DUP S" name" COMPARE-U 0= IF 2DROP S" name" THEN
+  2DUP S" filename" COMPARE-U 0= IF 2DROP S" filename" THEN
   CP-PARAMS SEARCH-WORDLIST IF EXECUTE ELSE 2DROP THEN
 ;
 : SetContentType { addr u \ a -- }
@@ -116,10 +121,7 @@ SET-CURRENT
      addr a OVER -
   THEN
   2DUP S" multipart" COMPARE-U 0= MimePart @ mpIsMultipart !
-  S" Content-Disposition" MimePart @ FindMimeHeader ?DUP IF S" attachment" SEARCH NIP NIP 0= ELSE DROP TRUE THEN
-  IF
-    2DUP S" message"   COMPARE-U 0= MimePart @ mpIsMessage !
-  THEN
+  2DUP S" message" COMPARE-U 0= MimePart @ mpIsMessage !
   MimePart @ mpTypeLen ! MimePart @ mpTypeAddr !
 
   MimePart @ mpSubTypeAddr @ MimePart @ mpSubTypeLen @
@@ -130,14 +132,25 @@ SET-CURRENT
 ;
 : SetContentID ( addr u -- )
   DUP 0= IF 2DROP EXIT THEN
-  OVER C@ [CHAR] < = IF 2- 0 MAX SWAP 1+ SWAP THEN
+  DUP 1 > IF OVER C@ [CHAR] < = ELSE FALSE THEN IF 2- 0 MAX SWAP 1+ SWAP THEN
   MimePart @ mpCidLen ! MimePart @ mpCidAddr !
 ;
 : ParseParamsWith { xtp -- }
   [CHAR] = PARSE -TRAILING
   SkipDelimiters
-  PeekChar [CHAR] " = IF >IN 1+! [CHAR] " ELSE 1 THEN PARSE
+  >IN @ SOURCE NIP < IF PeekChar [CHAR] " = ELSE FALSE THEN IF >IN 1+! [CHAR] " ELSE 1 THEN PARSE
   2SWAP xtp EXECUTE
+;
+: MimeNextParam { \ start quoted escaped c -- a u }
+  CharAddr -> start
+  BEGIN >IN @ SOURCE NIP < WHILE
+    PeekChar -> c
+    escaped IF FALSE -> escaped ELSE
+      quoted c 92 = AND IF TRUE -> escaped THEN
+      c 34 = IF quoted 0= -> quoted THEN
+      c 59 = quoted 0= AND IF start CharAddr OVER - >IN 1+! EXIT THEN
+    THEN >IN 1+!
+  REPEAT start CharAddr OVER -
 ;
 USER uPhParamNum
 
@@ -146,7 +159,7 @@ USER uPhParamNum
   xt EXECUTE
   uPhParamNum 0!
   BEGIN
-    SkipDelimiters [CHAR] ; PARSE -TRAILING DUP
+    SkipDelimiters MimeNextParam -TRAILING DUP
   WHILE
     uPhParamNum 1+!
     xtp ROT ROT ['] ParseParamsWith EVALUATE-WITH
@@ -170,6 +183,48 @@ USER uPhParamNum
   S" Content-ID" ['] SetContentID ['] EvalParams MimePart @
   ParseHeaderWith
 ;
+-12120 CONSTANT MIME-INVALID-HEADERS
+-12121 CONSTANT MIME-HEADERS-LIMIT
+
+: FreeMimeHeaders { mp \ header next -- }
+  mp 0= IF EXIT THEN mp mpHeaderList @ -> header
+  BEGIN header WHILE
+    header mhNextHeader @ -> next header FREE THROW next -> header
+  REPEAT mp FREE THROW
+;
+: FreeMimeTree { mp \ next -- }
+  BEGIN mp WHILE
+    mp mpNextPart @ -> next
+    mp mpParts @ ?DUP IF RECURSE THEN
+    mp FreeMimeHeaders next -> mp
+  REPEAT
+;
+
+USER mime-nodes
+USER mime-header-total
+: MimeField? { a u -- flag }
+  u 0 ?DO
+    a I + C@ DUP 58 = IF DROP I 0<> UNLOOP EXIT THEN
+    33 127 WITHIN 0= IF FALSE UNLOOP EXIT THEN
+  LOOP FALSE
+;
+: MimeReadHeaders { \ count line -- }
+  BEGIN >IN @ SOURCE NIP < WHILE
+    >IN @ -> line 10 PARSE
+    BEGIN DUP IF 2DUP + 1- C@ 13 = ELSE FALSE THEN WHILE 1- REPEAT
+    DUP 0= IF 2DROP EXIT THEN
+    OVER C@ IsDelimiter IF
+      MimePart @ mpHeaderList @ 0= IF 2DROP line >IN ! EXIT THEN
+    ELSE
+      \ A damaged archive may lack the empty line before its first body line.
+      2DUP MimeField? 0= IF 2DROP line >IN ! EXIT THEN
+      count 1+ -> count count 2048 > IF 2DROP MIME-HEADERS-LIMIT THROW THEN
+    THEN
+    >IN @ 1048576 > IF 2DROP MIME-HEADERS-LIMIT THROW THEN
+    ['] ParseHeaderLine EVALUATE-WITH
+  REPEAT
+;
+USER mime-digest-child
 : ParseHeader
   /MimePart ALLOCATE THROW DUP /MimePart ERASE
   DUP MimePart !
@@ -179,89 +234,92 @@ USER uPhParamNum
   SOURCE MimePart @ mpPartLen ! MimePart @ mpPartAddr !
 
   TIB MimePart @ mpHeaderAddr !
-  BEGIN
-    13 PARSE DUP
-    PeekChar 13 = IF >IN 1+! THEN \ неправильные концы строк CRCRLF
-    PeekChar 10 = IF >IN 1+! THEN
-  WHILE
-    ['] ParseHeaderLine EVALUATE-WITH
-  REPEAT 2DROP
+  MimeReadHeaders
+  >IN @ mime-header-total +! mime-header-total @ 1048576 > IF MIME-HEADERS-LIMIT THROW THEN
   >IN @ MimePart @ mpHeaderLen !
-  ParseContentType
+  mime-digest-child @ S" Content-Type" MimePart @ FindMimeHeader NIP 0= AND IF
+    S" message/rfc822" SetContentType
+  ELSE ParseContentType THEN
+  \ An encoded forwarded message needs decoding before a second MIME parse.
+  MimePart @ mpIsMessage @ IF
+    S" Content-Transfer-Encoding" MimePart @ FindMimeHeader -TRAILING
+    2DUP S" base64" COMPARE-U 0= -ROT S" quoted-printable" COMPARE-U 0= OR
+    IF MimePart @ mpIsMessage 0! THEN
+  THEN
   ParseContentDisposition
   ParseContentID
 ;
-: PartBoundary ( -- addr flag )
-  SOURCE SWAP >IN @ + SWAP >IN @ - 0 MAX
-  MimePart @ mpBoundaryLen @ 0= IF DROP FALSE EXIT THEN
-  2DUP
-  MimePart @  mpBoundaryAddr @ MimePart @ mpBoundaryLen @ ( " {s}{CRLF}" STR@) SEARCH
-  IF 2+ 2SWAP 2DROP TRUE 
-  ELSE 2DROP MimePart @  mpBoundaryAddr @ MimePart @ mpBoundaryLen @ " {s}--" STR@ SEARCH THEN
-  IF
-    DROP DUP 4 - SWAP
-    MimePart @ mpBoundaryLen @ + TIB - >IN !
-    TIB >IN @ + 2 S" --" COMPARE 0<> IF 2 >IN +! TRUE EXIT THEN
-    4 >IN +!
-    PeekChar 0x0A = ( неправильные концы строк )
-    IF >IN 1+! THEN
-    TRUE
-  ELSE
-    DUP 5 < IF DROP FALSE EXIT THEN
-    \ не найден разделитель частей, неверный формат письма, обработаем его хвост
-    DUP >IN +!
-    + TRUE
-  THEN
+\ A delimiter occupies a complete line. Look for its value in the input
+\ buffer, then verify both sides. A matching substring is ordinary data.
+: MimeBoundaryEnd { p end \ kind -- after kind }
+  1 -> kind
+  end p - 1 > IF p 2 S" --" COMPARE 0= IF 2 -> kind p 2 + -> p THEN THEN
+  BEGIN p end < IF p C@ DUP 32 = SWAP 9 = OR ELSE FALSE THEN WHILE p 1+ -> p REPEAT
+  p end = IF p kind EXIT THEN
+  p C@ 13 = IF p 1+ -> p THEN
+  p end < IF p C@ 10 = IF p 1+ kind EXIT THEN THEN
+  0 0
 ;
-: ParseMimeX { addr u i \ mp ch -- mp }
-  MimePart @ -> mp
-  CurrentHeader @ -> ch
-  CurrentHeader 0! MimePart 0!
-  NestingLevel 1+!
-  addr u ['] vParseMime EVALUATE-WITH \ рекурсия
-  i OVER mpIndex !
-  NestingLevel @ 1- NestingLevel !
-  ch CurrentHeader !
-  mp MimePart !
+: PartBoundary { \ first end ba bu p line after kind -- stop kind }
+  CharAddr -> first SOURCE + -> end
+  MimePart @ mpBoundaryAddr @ -> ba MimePart @ mpBoundaryLen @ -> bu
+  bu 0= IF end 0 EXIT THEN
+  first -> p
+  BEGIN p end p - ba bu SEARCH WHILE
+    DROP -> p
+    p first - 1 > IF
+      p 2 - -> line
+      line 2 S" --" COMPARE 0= IF
+        line first = IF TRUE ELSE line 1- C@ 10 = THEN IF
+          p bu + end MimeBoundaryEnd -> kind -> after
+          kind IF
+            after TIB - >IN !
+            line first > IF
+              line 1- -> line
+              line first > IF line 1- C@ 13 = IF line 1- -> line THEN THEN
+            THEN line kind EXIT
+          THEN
+        THEN
+      THEN
+    THEN
+    p 1+ -> p
+  REPEAT 2DROP end 0
 ;
-: ParseMessagePart { \ mp ch r -- }
-  SOURCE >IN @ - 0 MAX  SWAP >IN @ + SWAP 1 ParseMimeX -> r
-  MimePart @ -> mp
-  CurrentHeader @ -> ch
-  CurrentHeader 0! MimePart 0!
-  NestingLevel 1+!
-  vParseMime
-  1 OVER mpIndex !
-  NestingLevel @ 1- NestingLevel !
-  ch CurrentHeader !
-  mp MimePart !
-  MimePart @ mpParts !
+
+: ParseMimeX { addr u i \ mp ch rc child digest -- mp }
+  CurrentHeader @ -> ch MimePart @ -> mp
+  mime-digest-child @ -> digest
+  FALSE NestingLevel @ 0< 0= mp 0<> AND IF
+    mp mpIsMultipart @ IF DROP mp mpSubTypeAddr @ mp mpSubTypeLen @ S" digest" COMPARE-U 0= THEN
+  THEN mime-digest-child !
+  CurrentHeader 0! MimePart 0! NestingLevel 1+!
+  addr u ['] vParseMime ['] EVALUATE-WITH CATCH -> rc
+  rc IF DROP 2DROP MimePart @ FreeMimeTree ELSE -> child THEN
+  digest mime-digest-child ! -1 NestingLevel +! ch CurrentHeader ! mp MimePart ! rc THROW
+  i child mpIndex ! child
 ;
-: ParseMultipartBody { \ i pp -- }
-  PartBoundary NIP 0= IF EXIT THEN
+
+: ParseMessagePart
+  CharAddr SOURCE NIP >IN @ - DUP 0= IF 2DROP EXIT THEN
+  1 ParseMimeX MimePart @ mpParts ! 1 MimePart @ mpChilds# !
+;
+: ParseMultipartBody { \ i slot start stop kind -- }
+  PartBoundary NIP 1 <> IF EXIT THEN
+  MimePart @ mpParts -> slot
   BEGIN
-    CharAddr DUP C@ 0x0A = IF 1+ THEN \ неправильные концы строк
-    PartBoundary
-  WHILE
+    CharAddr -> start PartBoundary -> kind -> stop
+    \ Keep empty entities (including the blank header separator). They
+    \ still occupy a part number. No closing delimiter means EOF.
     i 1+ -> i
-    OVER -
-    i ParseMimeX
+    start stop start - i ParseMimeX DUP slot ! mpNextPart -> slot
     i MimePart @ mpChilds# !
-    DUP i 1 = IF MimePart @ mpParts ! 
-              ELSE pp mpNextPart ! THEN
-    -> pp
-  REPEAT 2DROP
+    kind 1 <>
+  UNTIL
 ;
 : ParsePlainBody
 ;
-: Lines# ( addr u -- n )
-  0 >R
-  BEGIN
-    CRLF SEARCH
-  WHILE
-    R> 1+ >R
-    2- SWAP 2+ SWAP
-  REPEAT 2DROP R>
+: Lines# { addr u \ n -- n }
+  u 0 ?DO addr I + C@ 10 = IF n 1+ -> n THEN LOOP n
 ;
 : GetMimePartMp { addr u mp \ n mp1 -- mp }
   mp -> mp1
@@ -301,6 +359,9 @@ USER uPhParamNum
   THEN
 ;
 : ParseMime ( -- mp ) \ на входе в TIB сообщение
+  NestingLevel @ 0= IF mime-nodes 0! mime-header-total 0! THEN
+  1 mime-nodes +!
+  NestingLevel @ 16 > mime-nodes @ 256 > OR IF MIME-HEADERS-LIMIT THROW THEN
   ParseHeader
   ParseBody
   MimePart @
@@ -309,20 +370,7 @@ USER uPhParamNum
 
 \ Bounded header-only entry point; body/multipart bytes are never parsed or changed.
 \ Returned fields borrow the input buffer, which must outlive the returned part.
--12120 CONSTANT MIME-INVALID-HEADERS
--12121 CONSTANT MIME-HEADERS-LIMIT
-
-: FreeMimeHeaders { mp \ header next -- }
-  mp 0= IF EXIT THEN mp mpHeaderList @ -> header
-  BEGIN header WHILE
-    header mhNextHeader @ -> next header FREE THROW next -> header
-  REPEAT mp FREE THROW
-;
-: MimeHeaderName? { a u \ n -- }
-  a u S" :" SEARCH 0= IF 2DROP MIME-INVALID-HEADERS THROW THEN
-  DROP a - -> n n 0= IF MIME-INVALID-HEADERS THROW THEN
-  n 0 ?DO a I + C@ 33 127 WITHIN 0= IF MIME-INVALID-HEADERS THROW THEN LOOP
-;
+: MimeHeaderName? ( a u -- ) MimeField? 0= IF MIME-INVALID-HEADERS THROW THEN ;
 : (ParseMessageHeaders) { a u max-line max-total \ start len line line-u count -- }
   a -> start a MimePart @ mpPartAddr ! u MimePart @ mpPartLen !
   a MimePart @ mpHeaderAddr ! 1 MimePart @ mpIndex ! 0 -> count
@@ -362,17 +410,28 @@ USER uPhParamNum
 ;
 : ParseMessageHeaders ( a u -- mp ) 998 65536 ParseMessageHeadersLimited ;
 
+\ The caller owns the buffer. Its exact length is already known, including
+\ any literal dot line. Restore the caller's parser context even on failure.
+: ParseMimeBuffer { a u \ mp ch level nodes total -- root }
+  MimePart @ -> mp CurrentHeader @ -> ch NestingLevel @ -> level
+  mime-nodes @ -> nodes mime-header-total @ -> total
+  -1 NestingLevel !
+  a u 1 ['] ParseMimeX CATCH
+  level NestingLevel ! nodes mime-nodes ! total mime-header-total !
+  ch CurrentHeader ! mp MimePart ! THROW
+;
 : ParseMessageText ( addr u -- mp )
-
-  2DUP + 5 - 5 " {CRLF}.{CRLF}" DUP >R STR@ COMPARE 0= R> STRFREE
-  IF 3 - THEN DUP Rfc822MessageSize !
-  ['] ParseMime EVALUATE-WITH
+  DUP 4 > IF
+    2DUP + 5 - 5 " {CRLF}.{CRLF}" DUP >R STR@ COMPARE 0= R> STRFREE
+    IF 3 - THEN
+  THEN DUP Rfc822MessageSize !
+  ParseMimeBuffer
 ;
 
 : ParseMessageFile { addr u -- mp }
   addr u FILE 
 
-  2DUP 8192 MIN S" rom:" SEARCH NIP NIP 0=
+  2DUP MimeField? 0=
   IF 2DROP LastFileFree \ DROP FREE THROW _LASTFILE 0!
     addr u
   " From: message_parser
@@ -392,7 +451,7 @@ not a valid message file
   f FFILEO
   0 0 f REPOSITION-FILE THROW
 
-  2DUP 8192 MIN S" rom:" SEARCH NIP NIP 0=
+  2DUP MimeField? 0=
   IF 2DROP LastFileFree \ DROP FREE THROW _LASTFILE 0!
   " From: message_parser
 To: you
