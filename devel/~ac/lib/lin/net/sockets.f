@@ -64,16 +64,21 @@ PREVIOUS                                                           \ вернуть пор
 \ Если коннект не удался, то ior -- код ошибки (на последнем адресе из списка) и sock=0.
 \ Если удался, то sock -- новый соединённый сокет, ior=0.
 \ getaddrinfo реентерабелен: свой список адресов на вызов, освобождается freeaddrinfo.
-: ConnectHost { a u port \ node s ior -- sock ior }
-   u 255 MIN -> u
-   a hostz u MOVE  0 hostz u + C!                                 \ 0-терминированная копия имени (на поток)
-   gai-res gai-hints 0 hostz (getai)  ?DUP IF  0 SWAP EXIT  THEN  \ не разрешилось: sock=0, ior
-   gai-res @ -> node   -1 -> ior                                  \ ior=-1, если список пуст
-   BEGIN node WHILE                                               \ перебор всех адресов (ai_next)
-      CreateSocket THROW -> s                                     \ свой сокет на попытку; ior от socket() -- THROW, не DROP
-      node AI-ADDR-OFF + @  4 +  @   port s ConnectSocket -> ior  \ connect(node->ai_addr->sin_addr, port)
-      ior 0= IF  gai-res @ (freeai)  s 0 EXIT  THEN               \ соединились: sock, ior=0
-      s CloseSocket DROP                                          \ нет -- закрыть и к следующему адресу
-      node AI-NEXT-OFF + @ -> node
+\ Optional per-thread ( ip port socket -- ior ), as in Winsock.
+USER uConnectSocket
+USER uLastCH_IP
+: ConnectHost { a u port \ node s ip ior -- sock ior }
+   0 uLastCH_IP !
+   u 1 256 WITHIN 0= IF 0 -1 EXIT THEN
+   a hostz u MOVE  0 hostz u + C!
+   gai-res gai-hints 0 hostz (getai) SX ?DUP IF 0 SWAP EXIT THEN
+   gai-res @ -> node   -1 -> ior
+   BEGIN node WHILE
+      CreateSocket -> ior -> s
+      ior IF gai-res @ (freeai) 0 ior EXIT THEN
+      node AI-ADDR-OFF + @ 4 + L@ DUP uLastCH_IP ! -> ip
+      ip port s uConnectSocket @ ?DUP IF EXECUTE ELSE ConnectSocket THEN -> ior
+      ior 0= IF gai-res @ (freeai) s 0 EXIT THEN
+      s CloseSocket DROP node AI-NEXT-OFF + @ -> node
    REPEAT
-   gai-res @ (freeai)  0 ior ;                                    \ все неуспешны: sock=0, ior последнего
+   gai-res @ (freeai) 0 ior ;

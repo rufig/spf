@@ -305,7 +305,7 @@ USER-CREATE _GetHostIPs 2 CELLS USER-ALLOT
 : GetHostIPs ( addr u -- IPab IPae ior )
 \ ѕолучить список IP multihomed-хоста
 \ IPab IPae возвращаютс€ в формате дл€ последующего цикла DO, см. ConnectHost
-  DUP 0= IF 11004 EXIT THEN \ иначе пустой хост S" " дает ior=0
+  DUP 0= IF 2DROP 0 0 11004 EXIT THEN \ иначе пустой хост S" " дает ior=0
   OVER inet_addr DUP -1 <> IF [ HEX ] FFFFFFFF [ DECIMAL ] AND _GetHostIPs CELL+ ! _GetHostIPs CELL+ _GetHostIPs ! 2DROP _GetHostIPs DUP CELL+ SWAP 
                               0 EXIT
                            ELSE DROP THEN
@@ -318,26 +318,24 @@ USER uLastCH_IP
 
 \ todo: в Vista и Win2008 можно переключитьс€ на WSAConnectByName
 
+\ Optional per-thread ( ip port socket -- ior ) for deadline-aware clients.
+\ The callback never owns the socket. Return errors as ior, including timeout.
+USER uConnectSocket
+: (CH-TRY) ( ip port -- s ior )
+  CreateSocketWithTimeout ?DUP IF
+    >R DUP INVALID_SOCKET <> IF closesocket DROP ELSE DROP THEN
+    2DROP 0 R> EXIT
+  THEN
+  DUP >R uConnectSocket @ ?DUP IF EXECUTE ELSE ConnectSocket THEN
+  R> SWAP DUP IF SWAP closesocket DROP 0 SWAP THEN
+;
 : ConnectHost ( addr u port -- sock ior )
-\ ѕодключитьс€ к хосту addr u на порт port
-\ с автоматическим перебором всех IP хоста.
-\ ≈сли коннект не удалс€, то ior - код ошибки (на последнем хосте из списка)
-\ и socks=0.
-\ ≈сли удалс€, то sock - новый соединенный сокет, ior=0.
   uLastCH_IP 0!
-  >R
-  GetHostIPs ?DUP IF ROT DROP RDROP EXIT THEN
-  ( IPab IPae )
-  0 ROT ROT
-  CreateSocketWithTimeout ?DUP IF 2SWAP 2DROP ROT DROP RDROP EXIT THEN
-  R> SWAP 2SWAP DO ( ior port socket )
-    2DUP I @ @ [ HEX ] FFFFFFFF [ DECIMAL ] AND       ( ior port socket port socket ip )
-    DUP uLastCH_IP !
-    ROT ROT ConnectSocket ?DUP 
-    IF ( ior1 port socket ior )
-       >R ROT DROP R> ROT ROT
-    ELSE NIP NIP 0 UNLOOP EXIT THEN
-  CELL +LOOP CloseSocket THROW DROP 0 SWAP
+  >R GetHostIPs ?DUP IF >R 2DROP R> RDROP 0 SWAP EXIT THEN
+  R> 11004 2SWAP ?DO ( port last-ior )
+    DROP I @ L@ DUP uLastCH_IP ! OVER (CH-TRY)
+    DUP 0= IF ROT DROP UNLOOP EXIT THEN NIP
+  CELL +LOOP NIP 0 SWAP
 ;
 
 \ ~pinka/lib/sockets-ext.f 
