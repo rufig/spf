@@ -62,10 +62,10 @@
     <p><em>
     <xsl:choose>
         <xsl:when test="$lang='en'">
-        <xsl:text>REQUIRE is a forth word, which loads library; unnecessary text is commented out, so you can use this list as a forth code to include libs :)</xsl:text>
+        <xsl:text>REQUIRE-WORD is a forth word, which loads library; unnecessary text is commented out, so you can use this list as a forth code to include libs :)</xsl:text>
         </xsl:when>
         <xsl:when test="$lang='ru'">
-        <xsl:text>REQUIRE это слово подключающее либу, всё лишнее закомментировано, так что можно использовать этот список как форт код при подключении либ :)</xsl:text>
+        <xsl:text>REQUIRE-WORD это слово подключающее либу, всё лишнее закомментировано, так что можно использовать этот список как форт код при подключении либ :)</xsl:text>
         </xsl:when>
     </xsl:choose>
     </em></p>
@@ -157,7 +157,7 @@
 <!-- each lib entry -->
 <xsl:template match="lib">
   <xsl:element name="li">
-      <xsl:text>REQUIRE </xsl:text>
+      <xsl:text>REQUIRE-WORD </xsl:text>
       <xsl:apply-templates />
   </xsl:element>
 </xsl:template>
