@@ -8,7 +8,7 @@
 <i>A short introduction, for those already familiar with some
 Forth-system and ANS'94 standard.</i>
 
-<small>Last update: $Date$</small>
+<small>Last update: 2009-06-03</small>
 
 <!-- Translation is in sync with intro.ru.md rev. 1.40 -->
 
