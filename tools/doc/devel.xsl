@@ -12,6 +12,11 @@
 
 <xsl:param name="usage">local</xsl:param>
 <xsl:param name="lang">en</xsl:param>
+<xsl:param name="repo-name">spf</xsl:param><!-- Rationale: use "spf4-utf8" when generating from UTF-8 sources (due to file names normalization) -->
+
+<xsl:variable name="github-base"  select="concat('https://github.com/rufig/', $repo-name, '/')"/>
+<xsl:variable name="githack-base" select="concat('https://raw.githack.com/rufig/', $repo-name, '/')"/>
+
 
 <!-- main -->
 <xsl:template match="spf_devel">
@@ -69,6 +74,8 @@
         </xsl:when>
     </xsl:choose>
     </em></p>
+
+    <p><strong>Repository: </strong><a href="{$github-base}"><xsl:value-of select="$repo-name"/></a></p>
 
     <hr/>
 
@@ -229,11 +236,10 @@
         <xsl:value-of select="$adr"/>
     </xsl:when>
     <xsl:when test="$usage='web'">
-      <!-- TODO: use "spf4-utf8/" when generating from UTF-8 sources (due to file names normalization) -->
       <xsl:choose><xsl:when test="not($adr/self::*) and $adr/parent::*[ @rel = 'doc' ]">
-        <xsl:text>https://raw.githack.com/rufig/spf/</xsl:text>
+        <xsl:value-of select="$githack-base"/>
       </xsl:when><xsl:otherwise>
-        <xsl:text>https://github.com/rufig/spf/</xsl:text>
+        <xsl:value-of select="$github-base"/>
         <xsl:choose><xsl:when test="substring($adr, string-length($adr)) = '/'">tree/</xsl:when><xsl:otherwise>blob/</xsl:otherwise></xsl:choose>
         <!-- NB: XPath 1.0 does not provide f:ends-with -->
       </xsl:otherwise></xsl:choose>

@@ -37,6 +37,14 @@ else
 html_vect_header=html_header_3
 endif
 
+ifeq ($(wildcard ../ac-lib3/.),)
+  # The directory "ac-lib3" is absent (merged to "devel/~ac/lib")
+  repo-name=spf4-utf8
+else
+  # The directory "ac-lib3" is present
+  repo-name=spf
+endif
+
 docs = intro.ru.html intro.en.html readme.ru.html readme.en.html devel.ru.html devel.en.html src.ru.html ans.en.html
 
 target: clean_mark $(docs)
@@ -51,12 +59,9 @@ clean_mark:
 	$(spf) ../tools/doc/std.f mdt2md.f BYE
 	$(delete) mdt2md.f
 
-devel.en.html: $(tools_path)devel.xsl devel.xml
-	xsltproc --stringparam lang en --stringparam usage $(usage) $^ > $@
-	echo $@ >> mark.new
-
-devel.ru.html: $(tools_path)devel.xsl devel.xml
-	xsltproc --stringparam lang ru --stringparam usage $(usage) $^ > $@
+params-of-devel-xsl = --stringparam usage $(usage) --stringparam repo-name $(repo-name)
+devel.%.html: $(tools_path)devel.xsl devel.xml
+	xsltproc --stringparam lang $*  $(params-of-devel-xsl)  $^ > $@
 	echo $@ >> mark.new
 
 %.html: %.md
