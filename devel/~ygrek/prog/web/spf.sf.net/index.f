@@ -83,34 +83,48 @@ ALSO XHTML
  ;
 
 : intro
+<<
    .block
    << `caps :span
- << `https://sourceforge.net/projects/spf/ link-tag
+   << `https://github.com/rufig/spf link-tag
     %[ `spf.png `src $$ `32px `height $$ `32px `width $$ S" SP-Forth" `alt $$ ]% `img /atag >> SPACE
    ." SP-Forth" >> "  is an ANS forth system for Windows and Linux.
 It features optimized native code generation, high speed execution, full ANS'94 support, small yet highly-extensible kernel,
-big number of additional libraries for developing sophisticated windows applications, active and helpful community." STYPE ;
+big number of additional libraries for developing sophisticated windows applications, active and helpful community." STYPE
+>>
+<<
+  .block
+  ." In 2017, SP-Forth project moved to GitHub. This old website has been preserved for historical purposes (though some links have been updated)."
+>>
+;
 
 : download
 \  .block
   `span tag
-   `Download `https://sourceforge.net/projects/spf/files/ link-text ;
+   S" New Download" `https://github.com/rufig/spf/releases link-text ;
 
 : project-page
 \  .block
   `span tag
-  S" Project page" `https://sourceforge.net/projects/spf/ link-text ;
+  S" Project on GitHub" `https://github.com/rufig/spf link-text ;
 
-: cvs
+: project-old-page
+\  .block
+  `span tag
+  S" Project on SourceForge" `https://sourceforge.net/projects/spf/ link-text ;
+
+: repo
 \ .block
   `span tag
   `Git `https://github.com/rufig/spf4-utf8 link-text ( mdash ." get the latest sources.") ;
 
 : first
    S" line block" :div
+   project-old-page
    project-page
    download
-   cvs ;
+   \ repo \ Almost the same as the project page on GitHub
+;
 
 : roadmap
   .block
@@ -118,7 +132,7 @@ big number of additional libraries for developing sophisticated windows applicat
    ." 4.21 &mdash; wide characters" ;
 
 : link-tracker ( `name `extra -- )
-   " https://sourceforge.net/p/spf/{s}" { s }
+   " https://github.com/rufig/spf/issues{s}" { s }
    s STR@ link-text
    s STRFREE ;
 
@@ -127,9 +141,9 @@ big number of additional libraries for developing sophisticated windows applicat
   `Bugtracker S" " link-tracker
   mdash
   ." feel free to leave tickets concerning"
-  `bugs `bugs/ link-tracker
+  `bugs `/new?title=Bug: link-tracker
   ." , documentation omissions,"
-  S" feature requests" `feature-requests/ link-tracker
+  S" feature requests" `/new?title=Request: link-tracker
   ." , etc." ;
 
 : link-list
@@ -139,6 +153,7 @@ big number of additional libraries for developing sophisticated windows applicat
 : lst ( `name `desc -- ) 2SWAP link-list mdash TYPE ;
 
 : lists
+  \ NB: Mailing lists are no longer used
   .block
   ." Mailing lists :"
   ul
@@ -210,7 +225,7 @@ releases
 \ project-page
 \ roadmap
 tracker
-lists
+\ lists \ Mailing lists are no longer used
 docs
 \ cvs
 rufig
