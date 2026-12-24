@@ -1,3 +1,7 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE ForEachIP ~ac/lib/win/winsock/foreach_ip64.f
+[ELSE]
 ( 25.04.2001 [C] Andrey Cherezov mailto:spf@users.sourceforge.net )
 ( ForEachIP - выполнение заданного действия для каждого IP хоста,
               на котором это запускается. Компьютер, выполняющий
@@ -131,6 +135,7 @@ VARIABLE ExternIPs
   DROP FALSE
 ;
 
+[THEN]
 \EOF
 SocketsStartup . CR 
 ExternIP: 194.186.20.1
