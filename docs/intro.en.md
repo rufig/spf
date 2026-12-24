@@ -1,4 +1,4 @@
-<a id="start"/>
+<a id="start"></a>
 
 [SPF](readme.en.html) specific
 ==============================
@@ -18,7 +18,7 @@ Forth-system and ANS'94 standard.</i>
 
 ----
 
-##Contents
+## Contents
 
 * [Installed SPF4. And what's next?](#devel)
 * [How to run and include forth code?](#include)
@@ -49,8 +49,8 @@ Forth-system and ANS'94 standard.</i>
 * [Exceptions](#catch)
 
 ----
-<a id="devel"/>
-###[Installed SPF4. And what's next?](#devel)
+<a id="devel"></a>
+### [Installed SPF4. And what's next?](#devel)
 
 The first and the most important - placement of your working files. There is a
 subdir `devel` in the SPF directory where all the the developers' code is located.
@@ -70,8 +70,8 @@ There is also a fancy GUI frontend for SPF on Windows. It is located in
 binary `spf4wc.exe` in the root installation folder.
 
 ----
-<a id="include"/>
-###[How to run and include forth code?](#include)
+<a id="include"></a>
+### [How to run and include forth code?](#include)
 
 * Running the file from the command line is fairly simple, just start SPF with
 the file path as a command line parameter,
@@ -92,8 +92,8 @@ the file path as a command line parameter,
 
 
 ----
-<a id="require"/>
-###[REQUIRE](#require)
+<a id="require"></a>
+### [REQUIRE](#require)
 
 SPF has a non-standard word `REQUIRE ("word" "file" -- )`, where `word` is
 some word defined in the library `file`. If `word` is present in the
@@ -111,8 +111,8 @@ first argument for `REQUIRE`.
 
 
 ----
-<a id="included-path"/>
-###[INCLUDED search path](#included-path)
+<a id="included-path"></a>
+### [INCLUDED search path](#included-path)
 
 `S" file.f" INCLUDED` will search following locations in specified order
 
@@ -137,8 +137,8 @@ spf4.exe).
 
 
 ----
-<a id="module"/>
-###[Modules](#module)
+<a id="module"></a>
+### [Modules](#module)
 
 SPF has modules, which hide the internal implementation and leave visible the
 words of the outer interface.
@@ -158,8 +158,8 @@ by `MODULE:` is a simple [vocabulary](#voc).
 
 
 ----
-<a id="case"/>
-###[Case sensitivity](#case)
+<a id="case"></a>
+### [Case sensitivity](#case)
 
 SPF is case-sensitive, i.e. the words `CHAR`, `Char` and `char` are different
 words. Switching to case-insensitive mode is as simple as including file
@@ -176,8 +176,8 @@ Switching case-insensitivity on and off is possible with `CASE-INS` variable :
 
 
 ----
-<a id="numbers"/>
-###[Numbers](#numbers)
+<a id="numbers"></a>
+### [Numbers](#numbers)
 
 You can input hexadecimal numbers at any time independently of the current
 BASE in the following manner:
@@ -189,8 +189,8 @@ if it has dot at the end :
 	9999999999. 1. D+ D.
 
 ----
-<a id="float"/>
-###[Float numbers](#float)
+<a id="float"></a>
+### [Float numbers](#float)
 
 Float numbers are recognized in form `[+|-][dddd][.][dddd]e[+|-][dddd]` after
 including `lib/include/float2.f`. So the necessary attribute of the float number
@@ -215,8 +215,8 @@ features (circular stack with maximum capacity of 8 elements).
 
 
 ----
-<a id="struct"/>
-###[Structures, records](#struct)
+<a id="struct"></a>
+### [Structures, records](#struct)
 
 Records are created with the `--` word (the same as `FIELD`). Example:
 
@@ -252,15 +252,15 @@ Structures can be inherited:
 	CONSTANT rect \ rect owns: x, y, w, h
 
 ----
-<a id="forget"/>
-###[Where is FORGET?](#forget)
+<a id="forget"></a>
+### [Where is FORGET?](#forget)
 
 No `FORGET`. But we have `MARKER ( "name" -- )` (use `lib/include/core-ext.f`).
 
 
 ----
-<a id="not"/>
-###[Where is NOT?](#not)
+<a id="not"></a>
+### [Where is NOT?](#not)
 
 The word `NOT` (logical negation) is not implemented. It can be added with
 `~profit/lib/logic.f` extension. Companion words `>=` (more or equal) and
@@ -268,8 +268,8 @@ The word `NOT` (logical negation) is not implemented. It can be added with
 
 
 ----
-<a id="defer"/>
-###[Where DEFER?](#defer)
+<a id="defer"></a>
+### [Where DEFER?](#defer)
 
 Deferred words in SPF are created with `VECT ( "word" -- )` (as 'VECTor').
 `TO ( xt "word" -- )` assigns action to the deferred word.
@@ -284,16 +284,16 @@ deferred word (for example using [AT-THREAD-STARTING](#scatcoln)).
 
 
 ----
-<a id="cls"/>
-###[How to clear the stack with one word?](#cls)
+<a id="cls"></a>
+### [How to clear the stack with one word?](#cls)
 
 Write `lalala`. Or `bububu`. Error will occur and the stack will be cleared. In fact,
 the stack is emptied with `ABORT`, which is called when the interpreter cant
 find the word. And the proper way to clear stack is: `S0 @ SP!`
 
 ----
-<a id="comments"/>
-###[Comments](#comments)
+<a id="comments"></a>
+### [Comments](#comments)
 
 Comments to the end of line are ` \ `. There are also bracket-comments, which
 are multiline. So:
@@ -319,8 +319,8 @@ SPF interpreter itself will treat the first line as a comment.
 [shebang]: https://en.wikipedia.org/wiki/Shebang_(Unix)
 
 ----
-<a id="string"/>
-###[Strings](#string)
+<a id="string"></a>
+### [Strings](#string)
 
 Mainly SPF uses strings with counter on the stack - i.e. two values `(addr u)`.
 The string literals are defined with `S"`, which performs slightly different
@@ -365,8 +365,8 @@ arguments from the input stream (or global variable as in `ALIGN` and `ALIGNED`)
 Consider equivalent examples `CREATE some` and `S" some" CREATED`.
 
 ----
-<a id="task"/>
-###[Multitasking](#task)
+<a id="task"></a>
+### [Multitasking](#task)
 
 Threads are created with `TASK: ( xt "name" -- )` and started with
 `START ( u task -- tid )`,
@@ -404,8 +404,8 @@ USER-variables are zero-initialized at thread start.
 
 
 ----
-<a id="voc"/>
-###[Vocabularies](#voc)
+<a id="voc"></a>
+### [Vocabularies](#voc)
 
 One creates vocabularies with standard word `VOCABULARY ( "name" -- )`
 or `WORDLIST ( -- wid )`.
@@ -423,8 +423,8 @@ will fall back. Consider:
 will print 6, not 5.
 
 ----
-<a id="locals"/>
-###[Local and temporary variables](#locals)
+<a id="locals"></a>
+### [Local and temporary variables](#locals)
 
 Not available in the kernel, but included.
 
@@ -453,8 +453,8 @@ local variables are implemented in `~af/lib/locals-ans.f`:
 	> Ok
 
 ----
-<a id="save"/>
-###[Producing executable modules](#save)
+<a id="save"></a>
+### [Producing executable modules](#save)
 
 `SAVE ( a u -- )` will save the whole system, including all the wordlists
 (except temporary ones!) to the executable file, with the path specified
@@ -476,8 +476,8 @@ or
 	S" console.exe" SAVE
 
 ----
-<a id="dll"/>
-###[Using external DLLs](#dll)
+<a id="dll"></a>
+### [Using external DLLs](#dll)
 
 *FIXME:* rewrite, more examples
 
@@ -531,8 +531,8 @@ overcome this limitation.
 `~ac/lib/ns/so-xt.f` works in `spf/linux` (identically to Windows version!).
 
 ----
-<a id="debug"/>
-###[Debugging facilities](#debug)
+<a id="debug"></a>
+### [Debugging facilities](#debug)
 
 `STARTLOG` starts logging all console output (`TYPE`, `.`, etc)
 to the `spf.log` file in the current directory. `ENDLOG`, respectively,
@@ -541,8 +541,8 @@ stops such behaviour.
 [More in devel](devel.en.html#debug)
 
 ----
-<a id="opt"/>
-###[Optimizer](#opt)
+<a id="opt"></a>
+### [Optimizer](#opt)
 
 SPF uses the subroutine threaded code, i.e. the compiled code looks like the
 chains of `CALL <word-cfa-address>`. This code can be ran directly, but by
@@ -653,8 +653,8 @@ Result:
 
 
 ----
-<a id="ans"/>
-###[ANS support](#ans)
+<a id="ans"></a>
+### [ANS support](#ans)
 
 Maximum ANS conformity is achieved by including `lib/include/ansi.f`.
 Additional words are defined, some of them dummies, etc.
@@ -669,8 +669,8 @@ defining file names with string literal `S"` or string libraries
 helpful for using non-SPF libraries.
 
 ----
-<a id="callback"/>
-###[Callbacks](#callback)
+<a id="callback"></a>
+### [Callbacks](#callback)
 
 `CALLBACK: ( "name" xt bytes -- )` takes the `xt` of word to decorate as a callback
 and the number of __bytes__ which will be used for the stack parameters during invocation.
@@ -696,8 +696,8 @@ Forth code defines callback
 
 
 ----
-<a id="notfound"/>
-###[NOTFOUND](#notfound)
+<a id="notfound"></a>
+### [NOTFOUND](#notfound)
 
 This word is called from the context vocabulary during the interpretation
 cycle when the word being parsed cannot be found. `NOTFOUND ( a u -- )` should
@@ -731,8 +731,8 @@ Or:
 
 
 ----
-<a id="scatcoln"/>
-###[Scattered colons](#scatcoln)
+<a id="scatcoln"></a>
+### [Scattered colons](#scatcoln)
 
 Read the full description of this technique: "[Scattering a Colon
 Definition][scatter]" in English. Briefly: new actions can be added to the
@@ -757,8 +757,8 @@ of the inner variables in `AT-THREAD-STARTING`.
 [scatter]: https://raw.githack.com/rufig/spf4-utf8/master/devel/~mlg/ScatColn/ScatteredColonDef.html
 
 ----
-<a id="doublecolon"/>
-###[Search scope](#doublecolon)
+<a id="doublecolon"></a>
+### [Search scope](#doublecolon)
 
 As expected the search scope is generally controlled by `CONTEXT`, but sometimes there is a
 need to explicitely specify vocabulary for searching particular word. In such cases special
@@ -784,8 +784,8 @@ and corresponding `NOTFOUND`.
 
 
 ----
-<a id="catch"/>
-###[Exceptions](#catch)
+<a id="catch"></a>
+### [Exceptions](#catch)
 
 Exceptions handling in SPF is performed according to ANS-94 with `THROW` and `CATCH`.
 
