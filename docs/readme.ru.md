@@ -81,28 +81,29 @@ CONTENTS
 
 Смотрите каталог `/docs`. Большинство документации на русском языке.
 
-1.  [Особенности SPF](intro.ru.md) ([online html](https://spf.sourceforge.net/docs/intro.en.html))
+1.  [Особенности SPF](https://spf.sourceforge.net/docs/intro.ru.html) ([source md](https://github.com/rufig/spf4-utf8/blob/master/docs/intro.ru.md))
 
     Если вы уже знакомы с Фортом, но не знакомы с SPF
 
-2.  [Краткий список библиотек](devel.ru.md) ([online html](https://spf.sourceforge.net/docs/devel.en.html))
+2.  [Краткий список библиотек](https://spf.sourceforge.net/docs/devel.ru.html) ([source xml](https://github.com/rufig/spf4-utf8/blob/master/docs/devel.xml))
 
     Описание дополнительных библиотек из поставки SPF
 
-3.  [~yz](../devel/~yz/index.html)
+3.  [~yz](https://raw.githack.com/rufig/spf4-utf8/master/devel/~yz/index.html)
 
-    Документация к [библиотекам](../devel/~yz/lib.html) Юрия Жиловца.
+    Документация к [библиотекам](https://raw.githack.com/rufig/spf4-utf8/master/devel/~yz/lib.html) Юрия Жиловца.
 
-    В том числе к [WinLib](../devel/~yz/winlib.html)
+    В том числе к [WinLib](https://raw.githack.com/rufig/spf4-utf8/master/devel/~yz/winlib.html)
 
-4.  [HYPE 3](../devel/~day/hype3/reference.pdf)
+4.  [HYPE 3](https://raw.githack.com/rufig/spf4-utf8/master/devel/~day/hype3/reference.pdf) (PDF)
 
     Библиотека поддержки парадигмы ООП от Дмитрия Якимова.
 
     Руководство пользователя.
 
-5.  [SP-Forth SDK](papers/spf_help.chm)
+5.  SP-Forth SDK
 
+    В файле `docs/papers/spf_help.chm`
     для SPF/3.70 2002 года.
 
 

@@ -78,13 +78,17 @@ DOCUMENTATION
 See the `/docs` directory. The majority of the documentation is in Russian for
 now. If you need an English version, contact us, the translation will be done.
 
-1.  [SPF specifics](intro.en.md) ([online html](https://spf.sourceforge.net/docs/intro.en.html))
+1.  [SPF specifics](https://spf.sourceforge.net/docs/intro.en.html) ([source md](https://github.com/rufig/spf4-utf8/blob/master/docs/intro.en.md))
 
     If you are familiar with Forth, but not with SPF.
 
-2.  [Short overview of libraries](devel.en.md) ([online html](https://spf.sourceforge.net/docs/devel.en.html))
+2.  [Short overview of libraries](https://spf.sourceforge.net/docs/devel.en.html) ([source xml](https://github.com/rufig/spf4-utf8/blob/master/docs/devel.xml))
 
     Additional libraries in SPF distribution
+
+3.  [Windows automation](https://raw.githack.com/rufig/spf4-utf8/master/devel/~yz/automate-e.html)
+
+    The documentation for the library [~yz/lib/automate.f](https://github.com/rufig/spf4-utf8/blob/master/devel/~yz/lib/automate.f) created by Yury Zhilovets.
 
 
 SPF extension (`lib/ext/help.f`) adds help support to the interpreter with the word `HELP`.
