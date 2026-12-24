@@ -1,10 +1,11 @@
 \ In a disposable cwd provide tree/a.sec (one byte), tree/sub/b.sec
 \ (two bytes). Optional on SPF64: a symlink tree/sub/loop pointing to tree.
+REQUIRE \>/ ~ac/lib/string/CONV.F
 REQUIRE FIND-FILES-R ~ac/lib/win/file/findfile-r.f
 REQUIRE FIND-FILES ~ac/lib/win/file/FINDFILE.F
-REQUIRE \>/ ~ac/lib/string/CONV.F
 DEPTH CONSTANT ff-depth
 : ff-ok 0= IF -773 THROW THEN ;
+ALP64 COUNT S" ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/" COMPARE 0= ff-ok
 VARIABLE ff-files VARIABLE ff-dirs VARIABLE ff-returns VARIABLE ff-matches
 : ff-name S" a.sec" COMPARE 0= ff-ok 1 ff-matches +! ;
 : ff-dir cFileName ASCIIZ> S" sub" COMPARE 0= ff-ok 2DROP 1 ff-dirs +! ;

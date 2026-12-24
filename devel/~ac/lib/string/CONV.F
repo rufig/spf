@@ -1,5 +1,13 @@
 ( base64, win-koi, urlencode и др. конвертация строк )
 
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+  \ SPF64 win-pre.f supplies this on Windows only.
+  [UNDEFINED] ", [IF]
+    : ", ( counted -- ) COUNT DUP C, 0 ?DO DUP I + C@ C, LOOP DROP ;
+  [THEN]
+[THEN]
+
 USER abase
 USER lbase
 USER nbase
@@ -90,7 +98,6 @@ VECT debase64 ' debase64_1 TO debase64
   R> R>
 ;
 )
-REQUIRE [IF] lib/include/tools.f
 1 CELLS 8 = [IF]
 REQUIRE \>/ ~ac/lib/string/slashes.f
 [ELSE]
