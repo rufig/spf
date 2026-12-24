@@ -1,3 +1,10 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE ODBC64? ~ac/lib/win/odbc/odbc2.f
+ODBC64-BUILT? [IF]
+REQUIRE ExecSQLTxt ~pinka/lib/win/odbc/ODBC-txt64.f
+[THEN]
+[ELSE]
 \ 25.Feb.2004 ruv
 \ 25.Mar.2004 ODBC-txt2.f - переделал, тк. под Win2003 не работало..
 \ $Id$
@@ -372,3 +379,4 @@ PREVIOUS
 ;
 
 \ ALSO ODBCTxt-Support
+[THEN]
