@@ -52,7 +52,20 @@ SNMPnMinorVersion SNMPnMajorVersion SnmpStartup 1 = check
   SNMPoutvbl @ SNMPoutpdu @ OR 0= check
 ;
 exercise exercise
-SNMPsession @ SnmpClose check
+SNMPsession @ SnmpClose check 0 SNMPsession !
 SnmpCleanup check
+ALSO SO NEW: USER32.DLL
+SNMP64-WL SET-CURRENT
+: queue-test ( wp -- ) 0 SWAP S64-NOTIFY S64-window-handle @ 4 PostMessageA check ;
+PREVIOUS
+SNMP64-WL SET-CURRENT
+VARIABLE notifications
+:NONAME -1 SnmpWaitingPdu +! 1 notifications +! ; TO vSnmpOnRecv
+SnmpInit SNMPsession @ DUP 0<> check SnmpInit SNMPsession @ = check
+1 queue-test 0 queue-test SnmpPoll
+notifications @ 1 = check SnmpWaitingPdu @ 0= check
+SnmpShutdown SnmpShutdown SnmpPoll
+S64-window-handle @ SNMPsession @ OR 0= check
+SnmpInit 0 queue-test SnmpPoll notifications @ 2 = check SnmpShutdown
 DEPTH initial-depth = check
 .( WinSNMP tests passed ) CR BYE

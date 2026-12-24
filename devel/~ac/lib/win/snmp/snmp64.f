@@ -11,6 +11,7 @@ SNMP64-BUILT? [IF]
 : SnmpStartup 5 SnmpStartup ;
 : SnmpCleanup 0 SnmpCleanup ;
 : SnmpCreateSession 4 SnmpCreateSession ;
+: SnmpOpen 2 SnmpOpen ;
 : SnmpClose 1 SnmpClose ;
 : SnmpGetLastError 1 SnmpGetLastError ;
 : SnmpStrToEntity 2 SnmpStrToEntity ;
@@ -157,5 +158,49 @@ CREATE SNMPresp SNMP_PDU_RESPONSE ,
 : SnmpExecReceivedPdu ( -- )
   SnmpPrepareResponse
   SNMPoutpdu @ SNMPoutcontext @ SNMPsrcentity @ SNMPentity @ SNMPsession @ SnmpSendMsg 0= THROW
+;
+
+\ Receive notifications on the owner thread, never on a WinSNMP thread
+\ without a Forth USER area. HWND_MESSAGE also works in a service.
+ALSO SO NEW: USER32.DLL
+SNMP64-WL SET-CURRENT
+: S64-Window 0 0 0 -3 0 0 0 0 0 0 S" STATIC" DROP 0 12 CreateWindowExA ;
+: S64-Peek 5 PeekMessageA ;
+: S64-Destroy 1 DestroyWindow ;
+PREVIOUS
+SNMP64-WL SET-CURRENT
+0x8041 CONSTANT S64-NOTIFY
+VARIABLE S64-window-handle
+VARIABLE S64-started
+CREATE S64-msg 48 ALLOT
+
+: SnmpShutdown ( -- )
+  SNMPsession @ ?DUP IF SnmpClose DROP 0 SNMPsession ! THEN
+  0 SNMPentity ! 0 SnmpWaitingPdu !
+  0 SNMPoutvbl ! 0 SNMPoutpdu ! 0 SNMPoutcontext !
+  0 SNMPsrcentity ! 0 SNMPdstentity !
+  S64-window-handle @ ?DUP IF S64-Destroy DROP 0 S64-window-handle ! THEN
+  S64-started @ IF SnmpCleanup DROP FALSE S64-started ! THEN
+;
+: S64-Start ( -- )
+  SNMPnRetransmitMode SNMPnTranslateMode SNMPnLevel
+  SNMPnMinorVersion SNMPnMajorVersion SnmpStartup 1 <> THROW
+  TRUE S64-started !
+  SNMPnLevel L@ 2 <> THROW
+  S64-Window DUP S64-window-handle ! 0= THROW
+  S64-NOTIFY S64-window-handle @ SnmpOpen DUP SNMPsession ! 0= THROW
+;
+: SnmpInit ( -- )
+  SNMPsession @ IF EXIT THEN
+  ['] S64-Start CATCH ?DUP IF SnmpShutdown THROW THEN
+;
+: SnmpPoll ( -- )
+  S64-window-handle @ 0= IF EXIT THEN
+  32 0 DO
+    1 S64-NOTIFY S64-NOTIFY S64-window-handle @ S64-msg S64-Peek 0= IF LEAVE THEN
+    S64-msg 8 + L@ S64-NOTIFY = S64-msg 16 + @ 0= AND IF
+      1 SnmpWaitingPdu +! vSnmpOnRecv
+    THEN
+  LOOP
 ;
 [THEN]
