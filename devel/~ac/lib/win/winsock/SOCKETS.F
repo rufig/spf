@@ -329,11 +329,18 @@ USER uConnectSocket
   DUP >R uConnectSocket @ ?DUP IF EXECUTE ELSE ConnectSocket THEN
   R> SWAP DUP IF SWAP closesocket DROP 0 SWAP THEN
 ;
+\ Each hostent entry points to four bytes, including on 64-bit hosts.
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 4 = [IF]
+: (CH-IP@) @ ;
+[ELSE]
+: (CH-IP@) L@ ;
+[THEN]
 : ConnectHost ( addr u port -- sock ior )
   uLastCH_IP 0!
   >R GetHostIPs ?DUP IF >R 2DROP R> RDROP 0 SWAP EXIT THEN
   R> 11004 2SWAP ?DO ( port last-ior )
-    DROP I @ L@ DUP uLastCH_IP ! OVER (CH-TRY)
+    DROP I @ (CH-IP@) DUP uLastCH_IP ! OVER (CH-TRY)
     DUP 0= IF ROT DROP UNLOOP EXIT THEN NIP
   CELL +LOOP NIP 0 SWAP
 ;
