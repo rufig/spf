@@ -185,10 +185,35 @@ CONSTANT /ot-change
   OT-PEEK OT-QUOTE? IF OT-QUOTED OT-SPACE ELSE 59 OT-UNTIL -TRAILING THEN
   ot-left @ IF OT-PEEK 59 <> IF OT-INVALID THEN OT-ADVANCE THEN
 ;
-: OT-READ ( -- flag )
-  ot-buffer @ OT-LINE-MAX ot-input @ READ-LINE THROW
-  OVER OT-LINE-MAX < 0= IF OT-INVALID THEN
-  SWAP ot-buffer @ SWAP OT-SOURCE
+\ Keep unread bytes between calls. Some SPF64 file backends report a
+\ zero-length line at the buffer limit. Never treat that as an empty row.
+USER ot-start
+USER ot-end
+: OT-LINE { a u -- flag }
+  u IF a u + 1- C@ 13 = IF u 1- -> u THEN THEN
+  u OT-LINE-MAX < 0= IF OT-INVALID THEN
+  a u OT-SOURCE TRUE
+;
+: OT-READ { \ buf pos n -- flag }
+  ot-buffer @ -> buf ot-start @ -> pos
+  BEGIN
+    BEGIN pos ot-end @ < WHILE
+      buf pos + C@ 10 = IF
+        buf ot-start @ + pos ot-start @ - pos 1+ ot-start ! OT-LINE EXIT
+      THEN
+      pos 1+ -> pos
+    REPEAT
+    ot-end @ ot-start @ - -> pos
+    pos OT-LINE-MAX > IF OT-INVALID THEN
+    ot-start @ IF buf ot-start @ + buf pos MOVE THEN
+    0 ot-start ! pos ot-end !
+    buf pos + OT-LINE-MAX 2 + pos - ot-input @ READ-FILE THROW -> n
+    n 0= IF
+      pos 0= IF FALSE EXIT THEN
+      pos ot-start ! buf pos OT-LINE EXIT
+    THEN
+    n ot-end +!
+  AGAIN
 ;
 : OT-SELECT { \ s -- }
   S" SELECT * FROM [" >STR -> s s ot-select !
@@ -234,6 +259,7 @@ CONSTANT /ot-change
 ;
 : OT-UPDATE { \ row more match -- }
   ot-bak @ STR@ R/O OPEN-FILE-SHARED THROW ot-input !
+  0 ot-start ! 0 ot-end !
   OT-HEADER 0 -> row FALSE -> more
   ot-rowid @ 0= IF
     OT-SELECT ot-db @ ResultCols ot-columns @ <> IF OT-INVALID THEN
@@ -255,7 +281,7 @@ CONSTANT /ot-change
   OT-REST >STR DUP ot-sql ! STR@ OT-SOURCE
   ot-update @ 0= IF S" FROM" OT-EXPECT THEN
   OT-TABLE-NAME ot-update @ IF OT-SET THEN OT-WHERE
-  \ SPF READ-LINE also reads up to two bytes of line terminator.
+  \ Allow room for a CRLF at the end of the last data row.
   OT-LINE-MAX 2 + ALLOCATE THROW ot-buffer !
   ot-db @ FreeStmt OT-BACKUP
   ot-update @ IF OT-UPDATE ELSE OT-DELETE THEN
