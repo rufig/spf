@@ -1,3 +1,8 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE FIND-FILES ~ac/lib/win/file/FINDFILE.F
+REQUIRE FIND-FILES-R ~ac/lib/win/file/findfile-r64.f
+[ELSE]
 ( 26.01.03 А.Ч. )
 ( 08.07.09 ~pig )
 
@@ -116,3 +121,4 @@ USER FIND-FILES-USE-RET \ true, если надо вызывать xt также при выходе
 \ : TT DROP TYPE CR ;
 \ : T S" c:" ['] TT FIND-DIRS-R ; T
 
+[THEN]

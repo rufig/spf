@@ -1,3 +1,7 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE FIND-FILES ~ac/lib/win/file/findfile64.f
+[ELSE]
 \ поиск файлов по шаблону и выполнение групповых действий
 \ над файлами
 
@@ -44,3 +48,4 @@ WINAPI: FindClose            KERNEL32.DLL
 
 \ : TT TYPE CR ;
 \ : T S" d:\cherezov\news\*.*" ['] TT FIND-FILES ;
+[THEN]

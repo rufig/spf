@@ -90,12 +90,17 @@ VECT debase64 ' debase64_1 TO debase64
   R> R>
 ;
 )
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE \>/ ~ac/lib/string/slashes.f
+[ELSE]
 : />\ ( addr u -- )
   0 ?DO DUP I + C@ [CHAR] / = IF [CHAR] \ OVER I + C! THEN LOOP DROP
 ;
 : \>/ ( addr u -- )
   0 ?DO DUP I + C@ [CHAR] \ = IF [CHAR] / OVER I + C! THEN LOOP DROP
 ;
+[THEN]
 : ?=&>BL ( addr u -- )
   2DUP S"  HTTP/" SEARCH IF DROP ( 8 BL FILL) TIB - #TIB ! ELSE 2DROP THEN
   0 ?DO
