@@ -22,16 +22,16 @@ Forth-system and ANS'94 standard.</i>
 
 * [Installed SPF4. And what's next?](#devel)
 * [How to run and include forth code?](#include)
-* [REQUIRE](#require)
-* [INCLUDED search path](#included-path)
+* [`REQUIRE`](#require)
+* [`INCLUDED` search path](#included-path)
 * [Modules](#module)
 * [Case sensitivity](#case)
 * [Numbers](#numbers)
 * [Float numbers](#float)
 * [Structures, records](#struct)
-* [Where is FORGET?](#forget)
-* [Where is NOT?](#not)
-* [Where is DEFER?](#defer)
+* [Where is `FORGET`?](#forget)
+* [Where is `NOT`?](#not)
+* [Where is `DEFER`?](#defer)
 * [How to clear the stack with one word?](#cls)
 * [Comments](#comments)
 * [Strings](#string)
@@ -43,7 +43,7 @@ Forth-system and ANS'94 standard.</i>
 * [Debugging facilities](#debug)
 * [Optimizer](#opt)
 * [ANS support](#ans)
-* [NOTFOUND](#notfound)
+* [`NOTFOUND`](#notfound)
 * [Scattered colons](#scatcoln)
 * [Search scope](#doublecolon)
 * [Exceptions](#catch)
@@ -93,7 +93,7 @@ the file path as a command line parameter,
 
 ----
 <a id="require"></a>
-### [REQUIRE](#require)
+### [`REQUIRE`](#require)
 
 SPF has a non-standard word `REQUIRE ("word" "file" -- )`, where `word` is
 some word defined in the library `file`. If `word` is present in the
@@ -112,7 +112,7 @@ first argument for `REQUIRE`.
 
 ----
 <a id="included-path"></a>
-### [INCLUDED search path](#included-path)
+### [`INCLUDED` search path](#included-path)
 
 `S" file.f" INCLUDED` will search following locations in specified order
 
@@ -253,14 +253,14 @@ Structures can be inherited:
 
 ----
 <a id="forget"></a>
-### [Where is FORGET?](#forget)
+### [Where is `FORGET`?](#forget)
 
 No `FORGET`. But we have `MARKER ( "name" -- )` (use `lib/include/core-ext.f`).
 
 
 ----
 <a id="not"></a>
-### [Where is NOT?](#not)
+### [Where is `NOT`?](#not)
 
 The word `NOT` (logical negation) is not implemented. It can be added with
 `~profit/lib/logic.f` extension. Companion words `>=` (more or equal) and
@@ -269,7 +269,7 @@ The word `NOT` (logical negation) is not implemented. It can be added with
 
 ----
 <a id="defer"></a>
-### [Where DEFER?](#defer)
+### [Where `DEFER`?](#defer)
 
 Deferred words in SPF are created with `VECT ( "word" -- )` (as 'VECTor').
 `TO ( xt "word" -- )` assigns action to the deferred word.
@@ -697,7 +697,7 @@ Forth code defines callback
 
 ----
 <a id="notfound"></a>
-### [NOTFOUND](#notfound)
+### [`NOTFOUND`](#notfound)
 
 This word is called from the context vocabulary during the interpretation
 cycle when the word being parsed cannot be found. `NOTFOUND ( a u -- )` should

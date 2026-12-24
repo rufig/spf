@@ -22,16 +22,16 @@
 
 * [Установил SPF4. И где здесь что-куда?](#devel)
 * [Как запускать и подключать файлы?](#include)
-* [REQUIRE](#require)
-* [Пути поиска файлов для INCLUDED](#included-path)
+* [`REQUIRE`](#require)
+* [Пути поиска файлов для `INCLUDED`](#included-path)
 * [Модули](#module)
 * [Регистро-зависимость](#case)
 * [Ввод чисел](#numbers)
 * [Вещественные числа (числа с плавающей точкой)](#float)
 * [Структуры](#struct)
-* [Где FORGET?](#forget)
-* [Где NOT?](#not)
-* [Где DEFER?](#defer)
+* [Где `FORGET`?](#forget)
+* [Где `NOT`?](#not)
+* [Где `DEFER`?](#defer)
 * [Как одним словом очистить стек?](#cls)
 * [Комментарии](#comments)
 * [Строки](#string)
@@ -44,7 +44,7 @@
 * [Оптимизатор](#opt)
 * [Поддержка ANS](#ans)
 * [Callback'и](#callback)
-* [Слово NOTFOUND](#notfound)
+* [Слово `NOTFOUND`](#notfound)
 * [Scattered colons](#scatcoln)
 * [Область видимости](#doublecolon)
 * [Обработка исключений](#catch)
@@ -94,7 +94,7 @@
 
 ----
 <a id="require"></a>
-### [REQUIRE](#require)
+### [`REQUIRE`](#require)
 
 В SPF есть нестандартное слово `REQUIRE ("word" "file" -- )`, где `word` -
 некоторое слово определённое в библиотеке `file`. Если слово `word` присутствует в
@@ -114,7 +114,7 @@
 
 ----
 <a id="included-path"></a>
-### [Пути поиска файлов для INCLUDED](#included-path)
+### [Пути поиска файлов для `INCLUDED`](#included-path)
 
 `S" file.f" INCLUDED` будет искать в перечисленных ниже местах в именно таком порядке
 
@@ -259,13 +259,13 @@ SPF есть слова `D>F ( D: d -- F: f )` и `F>D ( F: f -- D: d )`. При переносе
 
 ----
 <a id="forget"></a>
-### [Где FORGET?](#forget)
+### [Где `FORGET`?](#forget)
 
 `FORGET` нет. Но есть `MARKER ( "name" -- )` (в `lib/include/core-ext.f`).
 
 ----
 <a id="not"></a>
-### [Где NOT?](#not)
+### [Где `NOT`?](#not)
 
 Слова `NOT` (лог. отрицание) в ядре SPF нет. Его можно добавить расширением
 `~profit/lib/logic.f`. Также там определяются другие слова для работы
@@ -273,7 +273,7 @@ SPF есть слова `D>F ( D: d -- F: f )` и `F>D ( F: f -- D: d )`. При переносе
 
 ----
 <a id="defer"></a>
-### [Где DEFER?](#defer)
+### [Где `DEFER`?](#defer)
 
 Для создания "векторов" (DEFERred words) в SPF используется слово `VECT ( "word" -- )`.
 Присвоение действия вектору делается словом `TO ( xt "word" -- )`.
@@ -732,7 +732,7 @@ stdcall - `xt` должно снять все параметры. Также обратите внимание, что callback
 
 ----
 <a id="notfound"></a>
-### [Слово NOTFOUND](#notfound)
+### [Слово `NOTFOUND`](#notfound)
 
 Если во время цикла `INTERPRET` не будет
 найдено очередное слово из входного потока - в текущем словаре ищется и
