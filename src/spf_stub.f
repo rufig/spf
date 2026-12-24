@@ -250,7 +250,7 @@ HERE DUP /ObjectTable DUP ALLOT ERASE DUP S" .text" ROT OT.ObjectName SWAP MOVE 
 OT.VirtualSize
 
  0 , 0 ,
- S" SP-FORTH 4.0 (c) RUFIG http://www.forth.org.ru" HERE SWAP DUP ALLOT MOVE
+ S" SP-FORTH 4.0 (c) RuFIG https://github.com/rufig" HERE SWAP DUP ALLOT MOVE
 
 HERE EXE-HEADER - CONSTANT /EXE-HEADER
 \ -----------------

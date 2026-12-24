@@ -181,7 +181,7 @@ big number of additional libraries for developing sophisticated windows applicat
 
 : rufig
  .block
-  `RuFIG `http://forth.org.ru link-text mdash ." Russian Forth Interest Group" ;
+  `RuFIG `https://t.me/ruforth link-text mdash ." Russian Forth Interest Group" ;
 
 : footer
    .block

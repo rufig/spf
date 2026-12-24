@@ -38,7 +38,7 @@ BEGIN
       VALUE "ProductVersion",    "4.29.0.0"
       VALUE "InternalName",    "SPF4"
       VALUE "OriginalFilename",    "spf4.exe"
-      VALUE "Comments",    "Open source project https://github.com/rufig/spf.\r\nRuFIG http://forth.org.ru/"
+      VALUE "Comments",    "Open source project https://github.com/rufig/spf\r\nRuFIG https://t.me/ruforth\r\n"
       VALUE "LegalCopyright", "(C) 1992-2023 RuFIG"
     END
   END
