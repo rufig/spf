@@ -1,3 +1,7 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE SNMP64-BUILT? ~ac/lib/win/snmp/snmp64.f
+[ELSE]
 \ SNMP v2 клиент/сервер. (C) 2005 Andrey CHerezov
 
 WINAPI: SnmpStartup       Wsnmp32.DLL
@@ -409,3 +413,5 @@ WINAPI: GetTickCount KERNEL32.DLL
 \ 18474.1 = x.509 key usage
 
 \ SnmpInit
+
+[THEN]
