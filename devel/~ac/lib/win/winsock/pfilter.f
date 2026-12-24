@@ -1,3 +1,7 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE PF64-BUILT? ~ac/lib/win/winsock/pfilter64.f
+[ELSE]
 REQUIRE fsockopen ~ac/lib/win/winsock/psocket.f 
 
 \ WINAPI: PfCreateInterface Iphlpapi.dll \ вот ведь хитрецы... :)
@@ -149,3 +153,4 @@ VARIABLE FILTER-IP
 ;
 TEST2
 )
+[THEN]
