@@ -1,3 +1,7 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE ODBC64? ~ac/lib/win/odbc/ODBC.F
+[ELSE]
 REQUIRE StartSQL ~ac/lib/win/odbc/ODBC.F
 REQUIRE { ~ac/lib/locals.f
 \ REQUIRE Window ~ac/lib/win/window/window.f
@@ -78,3 +82,4 @@ WARNING  !
 : EndSqlTrans { fodbc -- sql_ior }
   0 ( SQL_COMMIT) fodbc odbcEnv @ 1 ( SQL_HANDLE_ENV) SQLEndTran
 ;
+[THEN]

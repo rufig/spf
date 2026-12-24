@@ -1,3 +1,7 @@
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE ODBC64? ~ac/lib/win/odbc/odbc64.f
+[ELSE]
 ( 17.08.1999 Черезов А. )
 
 ( Работа с базами данных ODBC, замена библиотеки s.txt двухлетней давности.
@@ -406,3 +410,4 @@ VECT vSQLLastQuery ' SQLLastQuery TO vSQLLastQuery
   THEN
 ;
 )
+[THEN]
