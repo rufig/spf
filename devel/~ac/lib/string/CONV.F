@@ -115,6 +115,10 @@ REQUIRE \>/ ~ac/lib/string/slashes.f
         IF BL OVER I + C! THEN 
     LOOP DROP
 ;
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE TIB,>BL ~ac/lib/string/mail-fields.f
+[ELSE]
 : TIB,>BL ( addr u -- )
   0 ?DO DUP I + C@ DUP [CHAR] , =
                   OVER [CHAR] ; = OR
@@ -123,6 +127,7 @@ REQUIRE \>/ ~ac/lib/string/slashes.f
         IF BL OVER I + C! THEN 
     LOOP DROP
 ;
+[THEN]
 : TIB,<>>BL ( addr u -- )
   0 ?DO DUP I + C@ DUP [CHAR] , =
                   OVER [CHAR] ; = OR

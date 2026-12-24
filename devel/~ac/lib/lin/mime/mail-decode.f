@@ -16,10 +16,15 @@ PREVIOUS SET-CURRENT
 
 REQUIRE { lib/ext/locals.f
 
+REQUIRE [IF] lib/include/tools.f
+1 CELLS 8 = [IF]
+REQUIRE Strip" ~ac/lib/string/mail-fields.f
+[ELSE]
 : ">BL ( addr u -- )
   0 ?DO DUP C@ DUP [CHAR] " = SWAP [CHAR] ' = OR 
   IF BL OVER C! THEN 1+ LOOP DROP
 ;
+[THEN]
 : ,>BL ( addr u -- )
   0 ?DO DUP C@ [CHAR] , =
   IF BL OVER C! THEN 1+ LOOP DROP
@@ -72,6 +77,7 @@ WARNING !
   IF EXIT ELSE 2SWAP THEN
 ;
 \ ==========================================================
+1 CELLS 4 = [IF]
 : (Strip")
 \  [CHAR] " PARSE 2DROP [CHAR] " PARSE
   SOURCE ">BL BL SKIP 1 PARSE -TRAILING
@@ -87,6 +93,7 @@ CREATE _Quo CHAR " C,
   2DUP S" '" SEARCH NIP NIP
   IF ['] (Strip') EVALUATE-WITH EXIT THEN
 ;
+[THEN]
 : (Strip2<)
   [CHAR] < PARSE 2DROP [CHAR] > PARSE
 ;
