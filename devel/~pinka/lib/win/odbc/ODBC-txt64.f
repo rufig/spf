@@ -187,7 +187,7 @@ CONSTANT /ot-change
 ;
 : OT-READ ( -- flag )
   ot-buffer @ OT-LINE-MAX ot-input @ READ-LINE THROW
-  OVER OT-LINE-MAX = IF OT-INVALID THEN
+  OVER OT-LINE-MAX < 0= IF OT-INVALID THEN
   SWAP ot-buffer @ SWAP OT-SOURCE
 ;
 : OT-SELECT { \ s -- }
@@ -255,7 +255,8 @@ CONSTANT /ot-change
   OT-REST >STR DUP ot-sql ! STR@ OT-SOURCE
   ot-update @ 0= IF S" FROM" OT-EXPECT THEN
   OT-TABLE-NAME ot-update @ IF OT-SET THEN OT-WHERE
-  OT-LINE-MAX ALLOCATE THROW ot-buffer !
+  \ SPF READ-LINE also reads up to two bytes of line terminator.
+  OT-LINE-MAX 2 + ALLOCATE THROW ot-buffer !
   ot-db @ FreeStmt OT-BACKUP
   ot-update @ IF OT-UPDATE ELSE OT-DELETE THEN
   ot-db @ FreeStmt ot-output OT-CLOSE
