@@ -20,10 +20,10 @@ EXPORT
                 KEY UPC DUP 0x1B = OVER [CHAR] Q = OR 0=
         WHILE
                 CASE
-                  [CHAR] Q OF DROP DIS-DB ENDOF
+                  [CHAR] B OF DROP DIS-DB ENDOF
                   [CHAR] W OF DROP DIS-DW ENDOF
                   [CHAR] D OF DROP DIS-DD ENDOF
-                  [CHAR] S OF DROP DIS-DS ENDOF
+                  [CHAR] S OF DROP DIS-DS ENDOF \ NB: `DIS-DS` corrupts memory and causes error -9 in some cases. #bug recorded on 2026-12-26
                          ROT DROP
                 ENDCASE
 
