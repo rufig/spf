@@ -209,11 +209,11 @@ Float wordset is implemented as defined by ANS-94 :
 	FPI a F!
 	a F@ F.
 
-The words `D>F ( D: d -- F: f )` and `F>D ( F: f -- D: d )` transfer double integer
+The words `D>F ( S: d -- ; F: -- f )` and `F>D ( F: f -- ; S: -- d )` transfer double integer
 values from data to float stack and reverse. The fractional part of float number is
 truncated in this case. Similar words for single values are available :
 
-	10 DS>F 3 DS>F F+ F>DS .
+	10 S>F 3 S>F F+ F>S .
 
 Float stack is implemented using the hardware x87 stack, hence the inherited
 features (circular stack with maximum capacity of 8 elements).
