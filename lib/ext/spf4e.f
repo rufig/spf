@@ -36,6 +36,10 @@ synonym filename-exists file-exist
 \   2. It is cleare that this word refers only to the name; the file type does not matter.
 [then]
 
+[undefined] execute-parsing [if]
+synonym execute-parsing evaluate-with
+[then]
+
 
 \ If a file name starts with "./", resolve it against the current source-basepath
 :noname ( sd.filename1 -- sd.filename2.transient )
@@ -147,11 +151,13 @@ synonym -h --help
 ( wid.prev ) exchange-complist drop  drop-order
 
 
-: help
+: help ( "wordname" -- )
   warning @ >r warning off
   [ complist lit, ] exchange-complist >r get-order n>r
     only complist push-order
     [: respect-lettercase s" lib/ext/help.f" included ;] ['] execute-preserving-lettercase catch
   nr> set-order r> exchange-complist drop
   r> warning !   throw
+  pluck-lexeme dup 0= if 2drop exit then
+  s" help" [ complist lit, ] find-name-in ?found name> execute-parsing
 ;
