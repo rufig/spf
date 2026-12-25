@@ -22,7 +22,7 @@ Forth-system and ANS'94 standard.</i>
 
 * [Installed SPF4. And what's next?](#devel)
 * [How to run and include forth code?](#include)
-* [`REQUIRE`](#require)
+* [`REQUIRE-WORD`](#require)
 * [`INCLUDED` search path](#included-path)
 * [Modules](#module)
 * [Case sensitivity](#case)
@@ -88,27 +88,29 @@ the file path as a command line parameter,
 
 		S" ~john/prog/myprog.f" INCLUDED
 
-* But the recommended approach is to use [`REQUIRE`](#require) word.
+* But the recommended approach is to use [`REQUIRE-WORD`](#require) word.
 
 
 ----
 <a id="require"></a>
-### [`REQUIRE`](#require)
+### [`REQUIRE-WORD`](#require)
 
-SPF has a non-standard word `REQUIRE ("word" "file" -- )`, where `word` is
+SPF has a non-standard word `REQUIRE-WORD ("word" "file" -- )`, where `word` is
 some word defined in the library `file`. If `word` is present in the
-context vocabulary, `REQUIRE` will consider the library already loaded.
-This prevents from loading the same libraries again. At contrary, if `REQUIRE`
+context vocabulary, `REQUIRE-WORD` will consider the library already loaded.
+This prevents from loading the same libraries again. At contrary, if `REQUIRE-WORD`
 fails to find `word` - the library is included as always (via `INCLUDED`).
 For example:
 
-	REQUIRE CreateSocket ~ac/lib/win/winsock/sockets.f
-	REQUIRE ForEach-Word ~pinka/lib/words.f
-	REQUIRE ENUM ~nn/lib/enum.f
+	REQUIRE-WORD CreateSocket ~ac/lib/win/winsock/sockets.f
+	REQUIRE-WORD ForEach-Word ~pinka/lib/words.f
+	REQUIRE-WORD ENUM ~nn/lib/enum.f
 
 **NB:** Always select the most unique word from the included library as the
-first argument for `REQUIRE`.
+first argument for `REQUIRE-WORD`.
 
+**NB:** In `spf4`, the word `REQUIRE` is a synonym for `REQUIRE-WORD`,
+as `REQUIRE` was widely used in SPF long before it became standardized.
 
 ----
 <a id="included-path"></a>
@@ -167,7 +169,7 @@ words. Switching to case-insensitive mode is as simple as including file
 
 Switching case-insensitivity on and off is possible with `CASE-INS` variable :
 
-	REQUIRE CASE-INS lib/ext/caseins.f
+	REQUIRE-WORD CASE-INS lib/ext/caseins.f
 	2 dup * .
 	CASE-INS OFF \ make SPF case sensitive as before
 	2 DUP * .
@@ -198,7 +200,7 @@ is the exponent symbol - `e`.
 
 Float wordset is implemented as defined by ANS-94 :
 
-	REQUIRE F. lib/include/float2.f
+	REQUIRE-WORD F. lib/include/float2.f
 	0.1e 0.2e F+ F.
 	FVARIABLE a
 	FPI a F!
@@ -338,7 +340,7 @@ compiled directly after the symbols of the string (it is not represented in coun
 code area. If you need dynamic string, the one that uses memory on the heap,
 use `~ac/lib/str5.f`. Example of usage:
 
-	REQUIRE STR@ ~ac/lib/str5.f
+	REQUIRE-WORD STR@ ~ac/lib/str5.f
 	"" VALUE r \ create an empty string
 	" SP-Forth " VALUE m
 	" - the best!" VALUE w
@@ -359,7 +361,7 @@ and suffix `-ED`.
 `S-` means that the word takes two values denoting a string from the stack (e.g.
 we have `SFIND` and standard `FIND`, `SLITERAL` and `LITERAL`, and so on).
 
-`-ED` in the words `CREATED`, `INCLUDED`, `REQUIRED`, `ALIGNED` means that the
+`-ED` in the words `CREATED`, `INCLUDED`, `REQUIRED`, `REQUIRED-WORD`, `ALIGNED` means that the
 arguments are taken from the stack, contrary to the original words taking
 arguments from the input stream (or global variable as in `ALIGN` and `ALIGNED`).
 Consider equivalent examples `CREATE some` and `S" some" CREATED`.
@@ -379,7 +381,7 @@ being paused or resumed)
 
 `PAUSE ( ms -- )` will pause the current thread for the given time (in milliseconds).
 
-	REQUIRE { lib/ext/locals.f
+	REQUIRE-WORD { lib/ext/locals.f
 
 	:NONAME { u \ -- }
 	   BEGIN
@@ -428,7 +430,7 @@ will print 6, not 5.
 
 Not available in the kernel, but included.
 
-	REQUIRE { lib/ext/locals.f
+	REQUIRE-WORD { lib/ext/locals.f
 
 	\ sample usage
     : test { a b | c d }  \ a b get their values from the stack, c and d are zeroes
@@ -443,7 +445,7 @@ See full description and more examples in the library `lib/ext/locals.f`.
 `lib/ext/locals.f` introduces syntax incompatible with ANS-94. ANS-compatible
 local variables are implemented in `~af/lib/locals-ans.f`:
 
-	REQUIRE LOCALS| ~af/lib/locals-ans.f
+	REQUIRE-WORD LOCALS| ~af/lib/locals-ans.f
 
 	: plus  LOCALS| a b |
 	a b + TO a
@@ -487,25 +489,25 @@ Import functions with stdcall calling convention (e.g. Win32 API) as follows :
 Functions with cdecl calling convention (e.g. from msvcrt.dll) or with
 variable number of arguments :
 
-	REQUIRE CAPI: ~af/lib/c/capi.f
+	REQUIRE-WORD CAPI: ~af/lib/c/capi.f
     2 CAPI: strstr msvcrt.dll
 
 If you want to import automatically all DLL functions as forth words,
 use (for stdcall) :
 
-	REQUIRE UseDLL ~nn/lib/usedll.f
+	REQUIRE-WORD UseDLL ~nn/lib/usedll.f
 	UseDLL "DLL name"
 or:
 
-	REQUIRE DLL ~ac/lib/ns/dll-xt.f
+	REQUIRE-WORD DLL ~ac/lib/ns/dll-xt.f
 	DLL NEW: "DLL name"
 For cdecl :
 
-	REQUIRE USES_C ~af/lib/c/capi-func.f
+	REQUIRE-WORD USES_C ~af/lib/c/capi-func.f
 	USES_C "DLL name"
 or:
 
-	REQUIRE SO ~ac/lib/ns/so-xt.f
+	REQUIRE-WORD SO ~ac/lib/ns/so-xt.f
 	SO NEW: "DLL name"
 
 **SPF/linux**
@@ -568,12 +570,12 @@ bug occurs and file a bugreport please.
 You can examine results of the word compilation as a native code with
 disassembler:
 
-	REQUIRE SEE lib/ext/disasm.f
+	REQUIRE-WORD SEE lib/ext/disasm.f
 	SEE word-in-interest
 
 or get the line-by-line listing (forth code with the corresponding asm code)
 
-	REQUIRE INCLUDED_L ~mak/listing2.f
+	REQUIRE-WORD INCLUDED_L ~mak/listing2.f
 	S" file, with the code in interest"  INCLUDED_L
 	\ the listing will be placed in the file near to the file included
 

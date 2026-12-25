@@ -22,7 +22,7 @@
 
 * [Установил SPF4. И где здесь что-куда?](#devel)
 * [Как запускать и подключать файлы?](#include)
-* [`REQUIRE`](#require)
+* [`REQUIRE-WORD`](#require)
 * [Пути поиска файлов для `INCLUDED`](#included-path)
 * [Модули](#module)
 * [Регистро-зависимость](#case)
@@ -89,27 +89,30 @@
 
 	S" ~john/prog/myprog.f" INCLUDED
 
-Но правильнее всего использовать [`REQUIRE`](#require).
+Но правильнее всего использовать [`REQUIRE-WORD`](#require).
 
 
 ----
 <a id="require"></a>
-### [`REQUIRE`](#require)
+### [`REQUIRE-WORD`](#require)
 
-В SPF есть нестандартное слово `REQUIRE ("word" "file" -- )`, где `word` -
+В SPF есть нестандартное слово `REQUIRE-WORD ("word" "file" -- )`, где `word` -
 некоторое слово определённое в библиотеке `file`. Если слово `word` присутствует в
-контекстном словаре, `REQUIRE` считает, что библиотека уже была подключена и не загружает её.
+контекстном словаре, `REQUIRE-WORD` считает, что библиотека уже была подключена и не загружает её.
 Так избегается двойная загрузка библиотек.
 Если же найти `word` не удаётся - библиотека подключается обычным образом
 (через `INCLUDED`).
 Например:
 
-	REQUIRE CreateSocket ~ac/lib/win/winsock/sockets.f
-	REQUIRE ForEach-Word ~pinka/lib/words.f
-	REQUIRE ENUM ~nn/lib/enum.f
+	REQUIRE-WORD CreateSocket ~ac/lib/win/winsock/sockets.f
+	REQUIRE-WORD ForEach-Word ~pinka/lib/words.f
+	REQUIRE-WORD ENUM ~nn/lib/enum.f
 
 **NB:** В качестве `word` выбирайте всегда наиболее уникальное слово из
 подключаемой библиотеки.
+
+**NB:** В `spf4`, слово `REQUIRE` является синонимом для `REQUIRE-WORD`,
+поскольку `REQUIRE` широко использовалось в SPF задолго до того, как оно было стандартизовано.
 
 
 ----
@@ -171,7 +174,7 @@ SPF регистрозависим, то есть для него слова `CHAR` , `Char` и `char` - три
 Чтобы регистро-независимость временно выключать/включать, используйте
 переменную `CASE-INS`:
 
-	REQUIRE CASE-INS lib/ext/caseins.f
+	REQUIRE-WORD CASE-INS lib/ext/caseins.f
 	2 dup * .
 	CASE-INS OFF \ вернуть обратно режим зависимости от регистра
 	2 DUP * .
@@ -203,7 +206,7 @@ SPF позволяет вводить шестнадцатеричные числа вне зависимости от текущей системы
 
 Слова для работы с вещественными числам реализованы согласно стандарта ANS-94:
 
-	REQUIRE F. lib/include/float2.f
+	REQUIRE-WORD F. lib/include/float2.f
 	0.1e 0.2e F+ F.
 	FVARIABLE a
 	FPI a F!
@@ -341,7 +344,7 @@ SPF есть слова `D>F ( D: d -- F: f )` и `F>D ( F: f -- D: d )`. При переносе
 структуре SPF. Для работы со динамическими строками, которые резервируются в "куче" и снимаются
 оттуда есть библиотека `~ac/lib/str5.f`. Пример её использования:
 
-	REQUIRE STR@ ~ac/lib/str5.f
+	REQUIRE-WORD STR@ ~ac/lib/str5.f
 	"" VALUE r \ создаём пустую строку
 	" мама, мама, " VALUE m
 	" что я буду делать?" VALUE w
@@ -362,7 +365,7 @@ SPF есть слова `D>F ( D: d -- F: f )` и `F>D ( F: f -- D: d )`. При переносе
 Префикс `S-` означает что слово принимает строку с явно заданной длиной (например есть
 `SFIND` в дополнение к стандартному `FIND`, есть `SLITERAL` к `LITERAL`).
 
-Суффикс `-ED` есть в словах `CREATED`, `INCLUDED`, `REQUIRED`, `ALIGNED`. Он обозначает что это
+Суффикс `-ED` есть в словах `CREATED`, `INCLUDED`, `REQUIRED`, `REQUIRED-WORD`, `ALIGNED`. Он обозначает что это
 слово, в отличие от своего "корня", будет ожидать параметры на стеке, а не выбирать их из
 входного потока (или из глобальной переменной, как это происходит в случае с `ALIGN` и `ALIGNED`).
 
@@ -388,7 +391,7 @@ SPF есть слова `D>F ( D: d -- F: f )` и `F>D ( F: f -- D: d )`. При переносе
 
 Пример:
 
-	REQUIRE { lib/ext/locals.f
+	REQUIRE-WORD { lib/ext/locals.f
 
 	:NONAME { u \ -- }
 	   BEGIN
@@ -436,7 +439,7 @@ USER-переменные при старте потока инициализируются нулём.
 
 Не входят в ядро, но подключаются:
 
-	REQUIRE { lib/ext/locals.f
+	REQUIRE-WORD { lib/ext/locals.f
 
 	\ пример простого использования
 	: test { a b | c d }  \ a b инициализируются со стека, c и d нулями
@@ -452,7 +455,7 @@ USER-переменные при старте потока инициализируются нулём.
 `lib/ext/locals.f` реализует синтаксис несовместимый со стандартом ANS-94.
 ANS-реализация локальных переменных есть в библиотеке `~af/lib/locals-ans.f`:
 
-	REQUIRE LOCALS| ~af/lib/locals-ans.f
+	REQUIRE-WORD LOCALS| ~af/lib/locals-ans.f
 
 	: plus  LOCALS| a b |
 	a b + TO a
@@ -496,24 +499,24 @@ value-переменными `?CONSOLE` и `?GUI`. `SPF-INIT?` контролирует интерпретацию
 Для формата вызова cdecl (например msvcrt.dll) и функций с переменным числом
 параметров используйте :
 
-	REQUIRE CAPI: ~af/lib/c/capi.f
+	REQUIRE-WORD CAPI: ~af/lib/c/capi.f
     2 CAPI: strstr msvcrt.dll
 Если нужно подключить все функции из dll-файла то можно использовать для
 stdcall :
 
-	REQUIRE UseDLL ~nn/lib/usedll.f
+	REQUIRE-WORD UseDLL ~nn/lib/usedll.f
 	UseDLL "имя_библиотеки"
 или:
 
-	REQUIRE DLL ~ac/lib/ns/dll-xt.f
+	REQUIRE-WORD DLL ~ac/lib/ns/dll-xt.f
 	DLL NEW: "имя_библиотеки"
 Для cdecl :
 
-	REQUIRE USES_C ~af/lib/c/capi-func.f
+	REQUIRE-WORD USES_C ~af/lib/c/capi-func.f
 	USES_C "имя_библиотеки"
 или:
 
-	REQUIRE SO ~ac/lib/ns/so-xt.f
+	REQUIRE-WORD SO ~ac/lib/ns/so-xt.f
 	SO NEW: "имя_библиотеки"
 
 **SPF/linux**
@@ -579,12 +582,12 @@ inline-подстановку и peephole-оптимизацию. Подробнее на ForthWiki:
 Результат компиляции слова в виде машинного кода можно посмотреть вручную с
 помощью дизассемблера:
 
-	REQUIRE SEE lib/ext/disasm.f
+	REQUIRE-WORD SEE lib/ext/disasm.f
 	SEE слово
 
 или получить построчный листинг (форт-код и соответствующий машкод)
 
-	REQUIRE INCLUDED_L ~mak/listing2.f
+	REQUIRE-WORD INCLUDED_L ~mak/listing2.f
 	S" файл, машкод которого хотим посмотреть"  INCLUDED_L
 	\ листинг будет лежать рядом с подключаемым файлом
 
