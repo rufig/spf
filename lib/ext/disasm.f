@@ -18,7 +18,7 @@ CR .( Loading Intel Pentium MMX disassembler...)
 WARNING @
 BASE @
 GET-CURRENT
-( warn base wid )
+( n.warn-prev u.base-prev wid.prev )
 
 WARNING 0!
 DECIMAL
@@ -30,6 +30,12 @@ REQUIRE CASE lib/ext/case.f
 REQUIRE NextNFA lib/ext/vocs.f
 
 REQUIRE DEFER lib/include/defer.f
+
+
+( n.warn-prev u.base-prev wid.prev )
+VOCABULARY DISASSEMBLER
+ALSO DISASSEMBLER DEFINITIONS
+
 
 : DUP>R ( -- ) \ Run-Time ( S: x1 -- x1 ; R: -- x1 )
   ?COMP  POSTPONE DUP  POSTPONE >R
@@ -43,6 +49,7 @@ REQUIRE DEFER lib/include/defer.f
 [UNDEFINED] TAKE-NAME>XT [IF]
 SYNONYM TAKE-NAME>XT '
 [THEN]
+
 
 80 CONSTANT MAXSTRING
 
@@ -116,8 +123,6 @@ C" UPC" FIND NIP 0=
 
 0 VALUE BASE-ADDR
 
-VOCABULARY DISASSEMBLER
-ALSO DISASSEMBLER DEFINITIONS
 
 CREATE S-BUF MAXSTRING ALLOT
 
@@ -1523,7 +1528,6 @@ OPS  LOK ??? RPZ REP  HLT CMC F6. F6.  CLC STC CLI STI  CLD STD FE. FF.  \ F
       DUP C@ 0= WHILE 1-
     REPEAT ;
 
-( wid ) SET-CURRENT
 
 : INST  ( ADR -- ADR' )
         DUP TO NEXT-INST
@@ -1581,6 +1585,10 @@ DEFER REST-AREA
 ;
 
 
+( n.warn-prev u.base-prev wid.prev )
+SET-CURRENT
+( n.warn-prev u.base-prev )
+
 : SEE-CODE-WITHIN ( addr1 addr2|0 -- )  REST-AREA ;
 : DUMP-CODE ( addr u -- ) OVER + SEE-CODE-WITHIN ;
 : SEE-XT ( xt -- )  DUP FIND-REST-END ( xt addr|0 )  ['] SEE-CODE-WITHIN CATCH IF 2DROP THEN ;
@@ -1590,7 +1598,7 @@ DEFER REST-AREA
 
 PREVIOUS
 
-( warn base )
+( n.warn-prev u.base-prev )
 BASE !
 WARNING !
 

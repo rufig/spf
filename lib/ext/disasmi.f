@@ -2,10 +2,10 @@
 \
 \ Interactive part of disassembler
 
-REQUIRE NEXT-INST lib/ext/disasm.f
+REQUIRE DISASSEMBLER lib/ext/disasm.f
 REQUIRE [IF] lib/include/tools.f
 
-[UNDEFINED] WINAPI: [IF]
+OS-API S" posix" STRING-EQUALS [IF]
 REQUIRE termios lib/posix/key.f
 [THEN]
 

@@ -11,20 +11,7 @@
 S" lib/include/ansi.f" INCLUDED
 S" lib/ext/lettercase.f" INCLUDED
 
-[UNDEFINED] SEE [IF]
-MODULE: disasm-voc
-  INCLUDE lib/ext/disasm.f
-EXPORT
-  SYNONYM VOCS VOCS
-  SYNONYM SEE-CODE-WITHIN SEE-CODE-WITHIN ( addr1 addr2 -- )
-  SYNONYM DUMP-CODE DUMP-CODE ( c-addr u -- )
-  SYNONYM SEE-XT SEE-XT ( xt -- )
-  SYNONYM SEE-NAME SEE-NAME ( nt -- )
-  SYNONYM SEE SEE ( "wordname" -- )
-;MODULE
-[THEN]
-
-
+REQUIRE-WORD SEE-XT         lib/ext/disasm.f
 REQUIRE-WORD FCONSTANT      lib/include/float2.f
 REQUIRE-WORD [:             lib/include/quotations.f
 

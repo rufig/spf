@@ -589,7 +589,7 @@ top stack elements, store the result back on the stack and then conditionally ju
 flag. Optimizer will turn this into just the pair of machine commands:
 
 	lib/ext/disasm.f
-	:NONAME DUP 10 > IF 1 . THEN ; REST
+	:NONAME DUP 10 > IF 1 . THEN ; SEE-XT
 
 Result:
 
@@ -601,7 +601,7 @@ Result:
 The same applies for other typical code sequences : `2DUP = IF ... THEN` and similar:
 
 	lib/ext/disasm.f
-	:NONAME 2DUP = IF 1 . THEN ; REST
+	:NONAME 2DUP = IF 1 . THEN ; SEE-XT
 
 Result:
 
@@ -614,7 +614,7 @@ Logical operations are also optimized (`0=` is used as logical negation here, th
 `0< 0=` means "more or equal to zero"):
 
 	lib/ext/disasm.f
-	:NONAME DUP 0< 0= IF 1 . THEN ; REST
+	:NONAME DUP 0< 0= IF 1 . THEN ; SEE-XT
 
 Result:
 
@@ -631,13 +631,13 @@ words) inlines the corresponding code. E.g.:
 
 	lib/ext/disasm.f
 	10 CONSTANT c
-	:NONAME c ; REST
+	:NONAME c ; SEE-XT
 
 	10 VALUE vl
-	:NONAME vl ; REST
+	:NONAME vl ; SEE-XT
 
 	VARIABLE vr
-	:NONAME vr @ ; REST
+	:NONAME vr @ ; SEE-XT
 
 Result:
 

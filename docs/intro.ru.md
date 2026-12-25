@@ -600,7 +600,7 @@ inline-подстановку и peephole-оптимизацию. Подробнее на ForthWiki:
 и затем проверку флага с условным переходом; а в две машинные команды:
 
 	lib/ext/disasm.f
-	:NONAME DUP 10 > IF 1 . THEN ; REST
+	:NONAME DUP 10 > IF 1 . THEN ; SEE-XT
 
 Вывод:
 
@@ -612,7 +612,7 @@ inline-подстановку и peephole-оптимизацию. Подробнее на ForthWiki:
 Похожим образом обрабатываются другие типичные комбинации `2DUP = IF ... THEN` и им подобные:
 
 	lib/ext/disasm.f
-	:NONAME 2DUP = IF 1 . THEN ; REST
+	:NONAME 2DUP = IF 1 . THEN ; SEE-XT
 
 Вывод:
 
@@ -625,7 +625,7 @@ inline-подстановку и peephole-оптимизацию. Подробнее на ForthWiki:
 последовательность `0< 0=` означает "больше или равно нулю"):
 
 	lib/ext/disasm.f
-	:NONAME DUP 0< 0= IF 1 . THEN ; REST
+	:NONAME DUP 0< 0= IF 1 . THEN ; SEE-XT
 
 Вывод:
 
@@ -642,13 +642,13 @@ inline-подстановку и peephole-оптимизацию. Подробнее на ForthWiki:
 
 	lib/ext/disasm.f
 	10 CONSTANT c
-	:NONAME c ; REST
+	:NONAME c ; SEE-XT
 
 	10 VALUE vl
-	:NONAME vl ; REST
+	:NONAME vl ; SEE-XT
 
 	VARIABLE vr
-	:NONAME vr @ ; REST
+	:NONAME vr @ ; SEE-XT
 
 Вывод:
 
