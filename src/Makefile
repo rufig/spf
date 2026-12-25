@@ -117,7 +117,7 @@ spf4.o: $(common-sources) posix/config.auto.f  posix/*.f  $(if $(HOSTFORTH),,../
 
 # Building of the extended executable "spf4e" with more libs and 10 MiB free space in the dictionary
 define build-spf4e
-  echo '10 1024 * 1024 * S" $@" SAVE-WITH-RESERVE BYE' | $(HOSTWRAPPER) $< lib/ext/spf4e.f
+  echo '1 SET-TERMINATION-STATUS lib/ext/spf4e.f 10 1024 * 1024 * S" $@" SAVE-WITH-RESERVE 0 BYE-STATUS' | $(HOSTWRAPPER) $<
 endef
 spf4e-sources = ../lib/include/*.f ../lib/ext/*.f
 ../spf4e.exe  : ../spf4.exe   $(spf4e-sources) ; $(build-spf4e)

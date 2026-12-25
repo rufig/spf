@@ -20,5 +20,5 @@ if %ERRORLEVEL% neq 0  exit /b %ERRORLEVEL%
 echo Wait a bit while compiling...
 echo 1 [HOST]HALT  | %hostforth% src/tc-configure-lines.f src/spf.f
 if %ERRORLEVEL% neq 0  exit /b %ERRORLEVEL%
-echo 10 1024 * 1024 * S" spf4e.exe" SAVE-WITH-RESERVE BYE | spf4.exe lib/ext/spf4e.f
+echo 1 SET-TERMINATION-STATUS lib/ext/spf4e.f 10 1024 * 1024 * S" spf4e.exe" SAVE-WITH-RESERVE 0 BYE-STATUS | spf4.exe
 endlocal
