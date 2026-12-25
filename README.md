@@ -66,11 +66,16 @@ The word `help` loads the Help system.
 
 Clone the sources into your _spf4 working tree root_ directory, as
 ```
-git clone https://github.com/rufig/spf/ ~/spf4 && cd ~/spf4/src/
+git clone https://github.com/rufig/spf-utf8/ ~/spf4 && cd ~/spf4/src/
 ```
 
-or download the [ZIP archive](https://github.com/rufig/spf/archive/refs/heads/master.zip)
+or download the [ZIP archive](https://github.com/rufig/spf4-utf8/archive/refs/heads/master.zip)
 and unpack it into your arbitrary _spf4 working tree root_ forlder.
+
+For compatibility with legacy projects, clone from the `spf` repository (where files are mainly in Windows-1251):
+```
+git clone https://github.com/rufig/spf/ ~/spf4 && cd ~/spf4/src/
+```
 
 ### In Windows
 
