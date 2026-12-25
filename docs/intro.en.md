@@ -8,7 +8,7 @@
 <i>A short introduction, for those already familiar with some
 Forth-system and ANS'94 standard.</i>
 
-<small>Last update: 2009-06-03</small>
+<small>Last update: 2026-12-25</small>
 
 <!-- Translation is in sync with intro.ru.md rev. 1.40 -->
 
@@ -165,17 +165,20 @@ by `MODULE:` is a simple [vocabulary](#voc).
 
 SPF is case-sensitive, i.e. the words `CHAR`, `Char` and `char` are different
 words. Switching to case-insensitive mode is as simple as including file
-`lib/ext/caseins.f`.
+`lib/ext/lettercase.f` or use `spf4e` executable.
 
-Switching case-insensitivity on and off is possible with `CASE-INS` variable :
+Switching case-insensitivity on and off is possible with `ignore-lettercase` and `respect-lettercase` words:
 
-	REQUIRE-WORD CASE-INS lib/ext/caseins.f
+	REQUIRE-WORD ignore-lettercase lib/ext/caseins.f
+	ignore-lettercase
 	2 dup * .
-	CASE-INS OFF \ make SPF case sensitive as before
+	respect-lettercase \ make SPF case sensitive as before
 	2 DUP * .
-	CASE-INS ON  \ enable case insensitivity
+	ignore-lettercase  \ enable case insensitivity
 	2 dup * .
 
+Use `[ignore-lettercase]` and `[respect-lettercase]` if you need to limit the scope of these settings
+to the current file (from that point onward) and any nested files included therein.
 
 ----
 <a id="numbers"></a>
