@@ -4,6 +4,12 @@
 \ Include some other useful words
 \ Turn on the case-insensitivity (in ASCII charset) dictionary search
 
+\ When including a file from "lib/" or "devel/", lettercase is respected
+\ regardless of the current lettercase mode.
+\ If ignoring lettercase is required for a file located in any of these directories,
+\ the `[ignore-lettercase]` directive should be explicitly specified in the file.
+\ Rationale: most source files there rely on respecting lettercase.
+
 \ In `included` (and other words that use `included`),
 \ if the file name starts with "./", resolve it against the current source-path
 
@@ -18,6 +24,27 @@ REQUIRE-WORD [:             lib/include/quotations.f
 
 ignore-lettercase-initially \ change the default
 ignore-lettercase \ change the current mode
+
+
+true value lettercase-respected-for-legacy
+
+: is-path-for-legacy ( sd.resolved-path -- flag )
+  \ NB: `ModuleDirName` uses the `system-pad` area, therefore `sd.resolved-path` must not be located there.
+  ModuleDirName match-head drop ( sd.tail )
+  s" lib/" match-head invert if
+  s" devel/" match-head invert if
+    2drop false exit
+  then then 2drop true
+;
+
+\ If the included file seems legacy, translate it respecting lettercase
+:noname ( . sd.resolved-path -- . )
+  lettercase-ignored lettercase-respected-for-legacy and  dup if
+    drop  2dup is-path-for-legacy
+  then ( sd.filename flag )
+  [ action-of (included) lit, ] swap ( sd.filename xt flag )
+  if ['] execute-respecting-lettercase then  execute
+;  is (included)
 
 
 
