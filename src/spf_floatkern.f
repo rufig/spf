@@ -269,20 +269,18 @@ CODE FPICK  ( F: r1 [u1*r].a -- r1 [u1*r].a r1 ; S: u1 -- )
 END-CODE
 
 
-\ CALL/JMP convention matches (>R)/(R>): pop the return address, move the
-\ 80-bit value, then jump back. A float occupies 3 cells so ESP stays aligned.
-\ See-also: https://forth-standard.org/proposals/f-r-and-fr-to-support-dynamically-scoped-floating-point-variables
-CODE F>R  \ Run-time: ( F: r1 -- ; R: -- r1 )
-      POP  EBX
+CODE C-(F>R)  \ Run-Time: ( F: r1 -- ; R: -- r1 )
+\ Move the 80-bit r1 value to R-stack. A float occupies 3 cells so ESP stays aligned.
       LEA  ESP, -0C [ESP]
       FSTP TBYTE [ESP]
-      JMP  EBX
+      RET \ just a mark for inlining
 END-CODE
-CODE FR>  \ Run-time: ( R: r1 -- ; F: -- r1 )
-      POP  EBX
+
+CODE C-(FR>) \ Run-Time: ( R: r1 -- ; F: -- r1 )
+\ Move the 80-bit r1 value from R-stack. A float occupies 3 cells so ESP stays aligned.
       FLD  TBYTE [ESP]
       LEA  ESP, 0C [ESP]
-      JMP  EBX
+      RET \ just a mark for inlining
 END-CODE
 
 

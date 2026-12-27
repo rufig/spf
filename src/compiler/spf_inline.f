@@ -7,6 +7,9 @@
 : >R     ?COMP  ['] C->R    INLINE, ;   IMMEDIATE
 : RDROP  ?COMP  ['] C-RDROP INLINE, ;   IMMEDIATE
 
+: F>R    ?COMP  ['] C-(F>R) INLINE-UNSAFELY ;   IMMEDIATE
+: FR>    ?COMP  ['] C-(FR>) INLINE-UNSAFELY ;   IMMEDIATE
+
 
 
 OPTIMIZE-BY-SIZE \ turned off by default
