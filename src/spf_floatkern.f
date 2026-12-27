@@ -228,6 +228,63 @@ CODE FROT \ *
        RET
 END-CODE
 
+CODE FPICK  ( F: r1 [u1*r].a -- r1 [u1*r].a r1 ; S: u1 -- )
+\ Copy r1 to the top of the float stack. `0 FPICK` is `FDUP`, `1 FPICK` is `FOVER`.
+\ The x87 stack holds 8 values, so u1 is 0..7; a larger u1 is undefined.
+      MOV  EBX, EAX
+      MOV  EAX, [EBP]
+      LEA  EBP, 4 [EBP]
+      CMP  EBX, # 7
+      JA   SHORT @@9
+      OR   EBX, EBX
+      JNZ  SHORT @@1
+      FLD  ST(0)
+      RET
+@@1:  DEC  EBX
+      JNZ  SHORT @@2
+      FLD  ST(1)
+      RET
+@@2:  DEC  EBX
+      JNZ  SHORT @@3
+      FLD  ST(2)
+      RET
+@@3:  DEC  EBX
+      JNZ  SHORT @@4
+      FLD  ST(3)
+      RET
+@@4:  DEC  EBX
+      JNZ  SHORT @@5
+      FLD  ST(4)
+      RET
+@@5:  DEC  EBX
+      JNZ  SHORT @@6
+      FLD  ST(5)
+      RET
+@@6:  DEC  EBX
+      JNZ  SHORT @@7
+      FLD  ST(6)
+      RET
+@@7:  FLD  ST(7)
+@@9:  RET
+END-CODE
+
+
+\ CALL/JMP convention matches (>R)/(R>): pop the return address, move the
+\ 80-bit value, then jump back. A float occupies 3 cells so ESP stays aligned.
+\ See-also: https://forth-standard.org/proposals/f-r-and-fr-to-support-dynamically-scoped-floating-point-variables
+CODE F>R  \ Run-time: ( F: r1 -- ; R: -- r1 )
+      POP  EBX
+      LEA  ESP, -0C [ESP]
+      FSTP TBYTE [ESP]
+      JMP  EBX
+END-CODE
+CODE FR>  \ Run-time: ( R: r1 -- ; F: -- r1 )
+      POP  EBX
+      FLD  TBYTE [ESP]
+      LEA  ESP, 0C [ESP]
+      JMP  EBX
+END-CODE
+
 
 CODE FDEPTH  \ *
        LEA EBP, -4 [EBP]
