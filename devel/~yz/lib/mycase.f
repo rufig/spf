@@ -7,15 +7,21 @@ REQUIRE CASE  lib/ext/case.f
 
 ( 10 20 <OF< входит ли число в диапазон 10..20 ?  )
 : <OF<  
+  \ Run-Time: ( n1 n2 n3 -- n1 never || n1 n2 n3 -- )
   POSTPONE 2>R POSTPONE DUP POSTPONE 2R> POSTPONE 1+ POSTPONE WITHIN
-  [COMPILE] IF POSTPONE DROP
+  [COMPILE] WHEN POSTPONE DROP
 ; IMMEDIATE
 
 ( OF вообще без проверки  5 < =OF )
 : =OF 
-  [COMPILE] IF POSTPONE DROP
+  \ Run-Time: ( 0 -- never ;; x x\0 -- )
+  [COMPILE] WHEN POSTPONE DROP
 ; IMMEDIATE
 
+[UNDEFINED] END-CASE [IF]
 : END-CASE
-  BEGIN SP@ CSP@ = 0=  WHILE  [COMPILE] THEN  REPEAT -CSP
+  \ Run-Time: ( -- )
+  POSTPONE DUP
+  [COMPILE] ENDCASE
 ; IMMEDIATE
+[THEN]
