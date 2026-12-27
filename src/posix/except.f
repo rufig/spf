@@ -11,10 +11,14 @@
           0 VALUE  H-STDLOG
 
 : AT-THREAD-FINISHING ( -- ) ... ;
-: AT-PROCESS-FINISHING ( -- ) ... FREE-THREAD-MEMORY ;
+: AT-PROCESS-FINISHING ( -- ) ... ;
 
 : HALT ( ERRNUM -> ) \ выход с кодом ошибки
+  SET-TERMINATION-STATUS
   AT-THREAD-FINISHING
   AT-PROCESS-FINISHING
+  TERMINATION-STATUS
+  FREE-THREAD-MEMORY \ Actually, this is not necessary
   1 <( )) exit
 ;
+: BYE-STATUS ( char.status -- ) HALT ; \ See-also: https://github.com/ForthHub/discussion/discussions/162#discussioncomment-10350537

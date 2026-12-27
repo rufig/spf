@@ -39,7 +39,7 @@ CR .( FIXME: man pthread_detach)
 ;
 : TERMINATE ( -- )
   \ остановить текущий поток (удалить)
-  (( -1 )) pthread_exit DROP
+  (( TERMINATION-STATUS )) pthread_exit DROP
 ;
 : THREAD-ID ( -- tid )
   \ идентификатор потока

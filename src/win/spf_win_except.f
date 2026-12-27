@@ -13,13 +13,17 @@
 
 
 : AT-THREAD-FINISHING ( -- ) ... ;
-: AT-PROCESS-FINISHING ( -- ) ... DESTROY-HEAP ;
+: AT-PROCESS-FINISHING ( -- ) ... ;
 
 : HALT ( ERRNUM -> ) \ выход с кодом ошибки
+  SET-TERMINATION-STATUS
   AT-THREAD-FINISHING
   AT-PROCESS-FINISHING
+  TERMINATION-STATUS
+  DESTROY-HEAP \ Actually, this is not necessary
   ExitProcess
 ;
+: BYE-STATUS ( byte.status -- ) HALT ; \ See-also: https://github.com/ForthHub/discussion/discussions/162#discussioncomment-10350537
 
 USER EXC-HANDLER  \ аппаратные исключения (преобразуемые в программные)
 
@@ -49,7 +53,7 @@ VECT <EXC-DUMP> \ действия по обработке исключения
   HANDLER @ 0=
   IF \ исключение в потоке, без CATCH, выдаем отчет и завершаем (~day)
      DESTROY-HEAP
-     -1 ExitThread
+     5 ExitThread \ Use the same exit status as in termination of the process in similar conditions.
   THEN
 
   FINIT \ если float исключение, восстанавливаем

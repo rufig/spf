@@ -30,8 +30,9 @@
 ;
 : TERMINATE ( -- )
   \ остановить текущий поток (удалить)
+  TERMINATION-STATUS
   DESTROY-HEAP
-  -1 ExitThread
+  ExitThread
 ;
 : THREAD-ID ( -- n )
   \ идентификатор потока

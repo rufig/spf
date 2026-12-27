@@ -167,14 +167,9 @@ VECT ?SLITERAL
   TAKE-LEXEME DROP C@
 ;
 
-USER (TERMINATION-STATUS) \ 0 by default ; Later, it can be used to store the termination status of the current thread
-
-: SET-TERMINATION-STATUS ( x -- ) (TERMINATION-STATUS) ! ;
-: BYE-STATUS ( char.status -- ) HALT ; \ See-also: https://github.com/ForthHub/discussion/discussions/162#discussioncomment-10350537
-
 : BYE ( -- never ) \ 94 TOOLS EXT
 \ Вернуть управление операционной системе, если она есть.
-  (TERMINATION-STATUS) @
+  TERMINATION-STATUS
   HALT
 ;
 

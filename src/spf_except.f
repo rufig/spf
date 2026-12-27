@@ -76,3 +76,9 @@ VECT <SET-EXC-HANDLER> \ установить обработчик аппаратных исключений
 \ Выполнить функцию -1 THROW
   -1 THROW
 ;
+
+
+USER (TERMINATION-STATUS) \ 0 by default ; it could be also used to store the termination status of the current thread
+
+: TERMINATION-STATUS ( -- x ) (TERMINATION-STATUS) @ ;
+: SET-TERMINATION-STATUS ( x -- ) (TERMINATION-STATUS) ! ;
