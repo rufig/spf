@@ -85,10 +85,8 @@ synonym execute-parsing evaluate-with
 
 options-wl dup push-order exchange-complist ( wid.prev )
 
-: --force-repl ( -- ) option-forcerepl-id enable-option  option-batchrepl-id disable-option ;
 : --batch ( -- ) option-batchrepl-id enable-option  option-forcerepl-id disable-option ;
 synonym -b --batch
-synonym -f --force-repl
 
 : --no-stdin ( -- )
   \ prevent reading from stdin
@@ -98,6 +96,9 @@ synonym -f --force-repl
 : --stdin ( -- )
   ['] (original-refill) is refill
 ;
+
+: --force-repl ( -- ) --stdin option-forcerepl-id enable-option  option-batchrepl-id disable-option ;
+synonym -f --force-repl
 
 ( wid.prev ) exchange-complist drop  drop-order
 
