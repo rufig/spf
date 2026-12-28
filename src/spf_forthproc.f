@@ -1253,7 +1253,7 @@ CODE C-I
       RET
 END-CODE
 
-CODE C->R     \ 94
+CODE C-(>R)
      PUSH EAX
      MOV  EAX, [EBP]
      LEA  EBP, 4 [EBP]
@@ -1268,7 +1268,7 @@ CODE (>R)  ( x -- ; R: -- x )
      JMP EBX
 END-CODE
 
-CODE C-R>    \ 94
+CODE C-(R>)
      LEA  EBP, -4 [EBP]
      MOV  [EBP],  EAX
      POP EAX
@@ -1283,7 +1283,7 @@ CODE (R>)  ( -- x ; R: x -- )
      JMP EBX
 END-CODE
 
-CODE C-RDROP
+CODE C-(RDROP)
      ADD  ESP, # 4
      RET
 END-CODE

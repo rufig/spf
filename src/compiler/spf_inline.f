@@ -2,10 +2,10 @@
 
 
 \ Inline these words manually regardless of other options
-\ (since they are not inlined automatically by the optimizer)
-: R>     ?COMP  ['] C-R>    INLINE, ;   IMMEDIATE
-: >R     ?COMP  ['] C->R    INLINE, ;   IMMEDIATE
-: RDROP  ?COMP  ['] C-RDROP INLINE, ;   IMMEDIATE
+\ NB: words that change R-stack are not inlined automatically by the optimizer.
+: R>     ?COMP  ['] C-(R>)    INLINE-UNSAFELY ;   IMMEDIATE
+: >R     ?COMP  ['] C-(>R)    INLINE-UNSAFELY ;   IMMEDIATE
+: RDROP  ?COMP  ['] C-(RDROP) INLINE-UNSAFELY ;   IMMEDIATE
 
 : F>R    ?COMP  ['] C-(F>R) INLINE-UNSAFELY ;   IMMEDIATE
 : FR>    ?COMP  ['] C-(FR>) INLINE-UNSAFELY ;   IMMEDIATE
