@@ -156,3 +156,14 @@ VECT REFILL ( -- flag )
 \  Если успешно, сделать результат входным буфером,
 \  установить >IN в ноль и вернуть "истину".
 \  Иначе вернуть "ложь".
+
+
+: EXTRACT-LEXEME-MAYBE ( "<delimiters>ccc<space>" -- sd[. u\0] | sd[0 0] )
+  BEGIN
+    PLUCK-LEXEME DUP IF EXIT THEN
+    2DROP REFILL 0=
+  UNTIL  0 0
+;
+: EXTRACT-LEXEME ( "<delimiters>ccc<space>" -- sd[. u\0] )
+  EXTRACT-LEXEME-MAYBE  DUP IF EXIT THEN  -39 THROW
+;

@@ -106,7 +106,7 @@ VECT IsDelimiter
 ;
 
 \ This implementation has 3.5 times better performance than "NextWord"
-: PLUCK-LEXEME ( -- sd )
+: PLUCK-LEXEME ( "<spaces>ccc<space>" -- sd[.\0 u] )
   SOURCE >IN @ ( OVER UMIN ) /STRING DUP 0= IF EXIT THEN  ( sd.parse-area )
   BEGIN DUP WHILE OVER C@ BL 1+ U< WHILE 1 /STRING REPEAT THEN \ Skip delimiters
   DUP 0= IF SOURCE NIP >IN ! EXIT THEN   OVER >R
@@ -114,10 +114,10 @@ VECT IsDelimiter
   DUP IF 1- THEN ( addr.lexeme-end u.remainder ) NEGATE SOURCE NIP + >IN !
   R> ( addr.lexeme-end addr.lexeme-start ) TUCK -
 ;
-: ?LEXEME ( c-addr1 u1\0 -- c-addr1 u1  |  c-addr|0 0 -- naver )
+: ?LEXEME ( sd1[. u\0] -- sd1  ;;  sd[. 0] -- never )
   DUP IF EXIT THEN  -16 THROW \ "attempt to use a zero-length string as a lexeme"
 ;
-: TAKE-LEXEME ( -- sd.lexeme ) PLUCK-LEXEME ?LEXEME ;
+: TAKE-LEXEME ( "<spaces>ccc<space>" -- sd.lexeme[. u\0] ) PLUCK-LEXEME ?LEXEME ;
 
 \ http://www.complang.tuwien.ac.at/forth/ansforth/parse-name.html
 SYNONYM PARSE-NAME PLUCK-LEXEME ( -- sd )
