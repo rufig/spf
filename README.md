@@ -15,39 +15,15 @@ native code for Windows and Linux platforms.
 
 ### Executable files
   - `spf4` is a basic executable file with case-sensitive dictionary search.
-  - `spf4e` is an extended executable file that includes all available standard words and performs case-insensitive dictionary search.
+  - `spf4e` is an extended executable file that includes all available standard words, extra utilities, command-line options, and ASCII case-insensitive dictionary search. See [docs/spf4e.md](docs/spf4e.md) for details.
 
 The command line arguments may contain file names and Forth code to evaluate:
 ```shell
 spf4 myprogram.fth 2 3 + . BYE
-```
-
-#### Extended executable
-
-`spf4e` starts in case-insensitive mode (limited to ASCII letters only).
-
-```shell
 spf4e myprogram.fth 2 3 + . bye
 ```
 
-If an unhandled exception occurs while the command line is processed, `spf4e` terminates.
-Use `--force-repl` (or `-f`) to enter the REPL anyway.
-Use `--batch` (or `-b`) to terminate on any unhandled exception, including exceptions that occur after the command line has been processed.
-
-- `--force-repl`, `-f` — enter the REPL even if command-line processing raises an unhandled exception. Disables `--batch`.
-- `--batch`, `-b` — terminate on any unhandled exception. Disables `--force-repl`.
-- `--case-sensitive`, `-s` — switch to case-sensitive dictionary search (respect letter case).
-- `--ignore-case`, `-i` — switch to case-insensitive dictionary search (ignore letter case in ASCII).
-- `--eval 'forth phrase'`, `-e 'forth phrase'` — evaluate the given phrase.
-- `--include filename` — include the given file. Quote the name if it contains spaces.
-- `-s:filename` — include `filename`, respecting letter case, then restore the previous mode.
-- `-i:filename` — include `filename`, ignoring letter case in ASCII, then restore the previous mode.
-- `--no-stdin` — assume that standard input is empty.
-- `--stdin` — do not assume that standard input as empty (undoes `--no-stdin`).
-- `--help`, `-h` — list the supported options. Exits unless `--force-repl` is already enabled.
-
-Any option may be given more than once. Options take effect immediately, in the order given.
-The word `help` loads the Help system.
+Run `spf4e --help` to list the supported command-line options, or type `help` inside `spf4e` to load the built-in Help system. For full documentation on `spf4e` (options, batch mode, letter-case rules, relative paths, and included libraries), see [docs/spf4e.md](docs/spf4e.md).
 
 
 ## Some useful links
@@ -55,6 +31,7 @@ The word `help` loads the Help system.
   - A set of documentaion files in [/docs/](docs/), particularly:
     - [readme.en.md](docs/readme.en.md) - Overview
     - [intro.en.md](docs/intro.en.md) - SP-Forth specifics
+    - [spf4e.md](docs/spf4e.md) - Extended executable `spf4e`
   - The documentation online at https://spf.sourceforge.net/
   - Some additional hints in [Wiki](https://github.com/rufig/spf/wiki)
   - The sources in UTF-8 encoding in the repository [spf4-utf8](https://github.com/rufig/spf4-utf8)
