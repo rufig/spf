@@ -40,7 +40,11 @@ spf4e myprogram.fth 2 3 + . bye
 **Run a one-liner and exit immediately without waiting for input:**
 
 ```shell
-spf4e --no-stdin -e '2 3 + . cr'
+spf4e --no-stdin --eval '2 3 + . cr'
+```
+or
+```shell
+spf4e -n -e '2 3 + . cr'
 ```
 
 **Look up built-in documentation for a word:**
@@ -93,7 +97,7 @@ Unlike many command-line tools where flags only configure a single run, SP-Forth
 | --- | --- |
 | `--batch`, `-b` | Exit immediately on **any** unhandled error (exception), including errors that occur while reading standard input after the command line finishes. Disables `--force-repl`. |
 | `--force-repl`, `-f` | Enter the interactive prompt (REPL, Forth shell) even if an unhandled error occurs during command-line processing. Disables `--batch` and implies `--stdin`. |
-| `--no-stdin` | Treat standard input as empty, so `spf4e` exits cleanly once command-line processing finishes instead of waiting for interactive input or reading piped `stdin`. |
+| `--no-stdin`, `-n` | Treat standard input as empty, so `spf4e` exits cleanly once command-line processing finishes instead of waiting for interactive input or reading piped `stdin`. |
 | `--stdin` | Restore reading from standard input (undoes an earlier `--no-stdin`). |
 
 ### Help
@@ -107,15 +111,15 @@ Unlike many command-line tools where flags only configure a single run, SP-Forth
 Run a file with spaces in its name and exit afterward:
 
 ```shell
-spf4e --no-stdin --include "my script.f"
+spf4e -n --include "my script.f"
 ```
 
 This is equivalent to `spf4e --include "my script.f" -e bye` (unless the script executes `quit` or reads from standard input; see the tip below).
 
-Load a case-sensitive legacy file and then a case-insensitive file in one command:
+Load a case-sensitive file, then a case-insensitive file, and—provided no errors occur—proceed to interactive mode:
 
 ```shell
-spf4e --no-stdin -s:legacy.f -i:modern.f
+spf4e -s:legacy.f -i:modern.f
 ```
 
 > **Tip on `--no-stdin` order:** Place `--no-stdin` *before* `-e` or file arguments. Because options take effect from left to right, if your code executes `quit` (the Forth word that returns from a program to the interactive Forth shell) before `--no-stdin` is reached — as in `spf4e -e 'quit' --no-stdin` — `spf4e` will enter the REPL and read standard input, because `--no-stdin` has not been evaluated yet. Putting `--no-stdin` first (`spf4e --no-stdin -e 'quit'`) prevents reading from standard input in that case as well.

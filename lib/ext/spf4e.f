@@ -93,6 +93,8 @@ synonym -b --batch
   [: source-id 0= if false exit then (original-refill) ;]
   is refill
 ;
+synonym -n --no-stdin
+
 : --stdin ( -- )
   ['] (original-refill) is refill
 ;
