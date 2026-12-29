@@ -191,3 +191,15 @@ synonym -h --help
   pluck-lexeme dup 0= if 2drop exit then
   s" help" [ complist lit, ] find-name-in ?found name> execute-parsing
 ;
+
+
+
+options-wl dup push-order exchange-complist ( wid.prev )
+
+: --test ( -- )
+  --batch
+  s" lib/ext/test-lex.f" include-under-order-top
+;
+synonym -t --test
+
+( wid.prev ) exchange-complist drop  drop-order

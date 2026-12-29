@@ -14,6 +14,7 @@ If you are new to SP-Forth or just want a comfortable environment for interactiv
 - [Quick start](#quick-start)
 - [Command-line options](#command-line-options)
 - [Error handling, batch mode, and exit codes](#error-handling-batch-mode-and-exit-codes)
+- [Running tests](#running-tests)
 - [Letter-case sensitivity](#letter-case-sensitivity)
 - [Loading files and relative paths](#loading-files-and-relative-paths)
 - [Included libraries and extra words](#included-libraries-and-extra-words)
@@ -100,6 +101,12 @@ Unlike many command-line tools where flags only configure a single run, SP-Forth
 | `--no-stdin`, `-n` | Treat standard input as empty, so `spf4e` exits cleanly once command-line processing finishes instead of waiting for interactive input or reading piped `stdin`. |
 | `--stdin` | Restore reading from standard input (undoes an earlier `--no-stdin`). |
 
+### Testing
+
+| Option | Description |
+| --- | --- |
+| `--test`, `-t` | Enable `--batch` mode and load the built-in test framework ([`lib/ext/test-lex.f`](../lib/ext/test-lex.f)), providing `t{ ... -> ... }t` test cases and a test summary on exit. |
+
 ### Help
 
 | Option | Description |
@@ -130,6 +137,12 @@ Run piped input in strict batch mode (stop immediately on the first error):
 spf4e --batch < script.f
 ```
 
+Run a test file and print the test summary on exit:
+
+```shell
+spf4e -n -t tests.f
+```
+
 Load a file and drop into the interactive prompt even if the file raises an error while loading:
 
 ```shell
@@ -150,12 +163,44 @@ When `spf4e` terminates due to an unhandled exception, it returns the following 
 
 | Exit code | Meaning |
 | --- | --- |
-| `0` | Normal exit. |
-| `1` | Aborted (`abort` or `-1 throw`). |
+| `0` | Normal exit (including when all `--test` cases pass). |
+| `1` | Aborted (`abort` or `-1 throw`), or at least one test case failed under `--test`. |
 | `2` | Unhandled exception during command-line processing. |
 | `3` | Unhandled exception while reading standard input in `--batch` mode. |
 
 When `abort` (`-1 throw`) is uncaught while reading from standard input (in the interactive prompt or `--batch` mode), `spf4e` displays `(aborted)` instead of printing an error line with `-1` (during command-line processing, no message is displayed). Note that according to the [Forth standard for `ABORT`](https://forth-standard.org/standard/core/ABORT#:~:text=without%20displaying%20a%20message), the system itself should not display any message on `ABORT`.
+
+---
+
+## Running tests
+
+Passing `--test` (or `-t`) enables `--batch` mode and loads the test framework from [`lib/ext/test-lex.f`](../lib/ext/test-lex.f), which provides the well-known Forth test syntax:
+
+```forth
+t{ <code-under-test> -> <expected-results> }t
+```
+
+(Uppercase `T{` and `}T` are also defined, so test files work in case-sensitive mode too.)
+
+For example:
+
+```forth
+t{ 2 3 + -> 5 }t
+t{ 10 3 /mod -> 1 3 }t
+t{ 1.5e 2.5e f+ -> 4.0e }t
+```
+
+How it works:
+
+- Each `t{ ... -> ... }t` block evaluates the code before `->`, evaluates the expected expression after `->`, and checks that both the number of results and their values match on the data stack and the floating-point stack.
+- If a test produces the wrong number of results or wrong values, an error message is printed and `spf4e` continues running the remaining tests. (An unhandled exception thrown by test code itself still terminates immediately, since `--test` enables `--batch`.)
+- When `spf4e` exits after running at least one test, it automatically prints a summary showing how many tests were run and whether all passed or how many failed. If all tests pass, `spf4e` exits with code `0`; if any test failed, it exits with code `1` (unless a non-zero exit code was already set by an unhandled exception). You can also print the summary at any point by calling `print-testing-summary`.
+
+You can run a test file from the command line with:
+
+```shell
+spf4e -n -t tests.f
+```
 
 ---
 
