@@ -65,7 +65,7 @@
 
 В каталоге `devel` собраны наработки других SP-Forth'еров, с кратким (очень
 кратким) их обзором вы можете ознакомиться в
-[SPF_DEVEL]([devel.ru.html](https://spf.sourceforge.net/docs/devel.ru.html)), либо пройтись по файлам самому.
+[SPF_DEVEL](https://spf.sourceforge.net/docs/devel.ru.html), либо пройтись по файлам самому.
 
 В каталоге `samples/win/spfwc` вы найдёте GUI фронтенд для SPF под Windows. Просто
 запустите `compile.bat` и используйте `spf4wc.exe` из

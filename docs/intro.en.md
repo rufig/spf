@@ -63,7 +63,7 @@ working directory to the [search path](#included-path) for INCLUDED.
 
 The `devel` directory contains the contributed code of other SP-Forth'ers, the
 short (very short) list with descriptions is available:
-[SPF_DEVEL]([devel.en.html](https://spf.sourceforge.net/docs/devel.en.html)), or you can scan the directory yourself.
+[SPF_DEVEL](https://spf.sourceforge.net/docs/devel.en.html), or you can scan the directory yourself.
 
 There is also a fancy GUI frontend for SPF on Windows. It is located in
 `samples/win/spfwc`. Just run the `compile.bat` script and use the resulting
