@@ -21,7 +21,7 @@ VECT ?LITERAL
 VECT ?SLITERAL
 
 
-1 VALUE option-flags
+1 VALUE option-flags \ NB: they are the same for all threads
 \ NB: `SAVE` will save the current state of `option-flags`; reset it before `SAVE`.
 \ DataType( option-id <: x )
 1 0 LSHIFT CONSTANT option-forcerepl-id \ `quit` to Forth anyway, enabled by default (for backward compatibility)
@@ -292,7 +292,8 @@ VARIABLE   &INTERPRET
   BEGIN
     REFILL
   WHILE
-    INTERPRET OK
+    INTERPRET
+    option-batchrepl-id is-option-disabled IF OK THEN
   REPEAT BYE
 ;
 

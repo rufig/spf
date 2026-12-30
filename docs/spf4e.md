@@ -96,7 +96,7 @@ Unlike many command-line tools where flags only configure a single run, SP-Forth
 
 | Option | Description |
 | --- | --- |
-| `--batch`, `-b` | Exit immediately on **any** unhandled error (exception), including errors that occur while reading standard input after the command line finishes. Disables `--force-repl`. |
+| `--batch`, `-b` | Exit immediately on **any** unhandled error (exception), including errors that occur while reading standard input after the command line finishes. Does not print the interactive ` Ok` prompt while reading standard input, so script and pipeline output stays free of prompt text. Disables `--force-repl`. |
 | `--force-repl`, `-f` | Enter the interactive prompt (REPL, Forth shell) even if an unhandled error occurs during command-line processing. Disables `--batch` and implies `--stdin`. |
 | `--no-stdin`, `-n` | Treat standard input as empty, so `spf4e` exits cleanly once command-line processing finishes instead of waiting for interactive input or reading piped `stdin`. |
 | `--stdin` | Restore reading from standard input (undoes an earlier `--no-stdin`). |
@@ -105,7 +105,7 @@ Unlike many command-line tools where flags only configure a single run, SP-Forth
 
 | Option | Description |
 | --- | --- |
-| `--test`, `-t` | Enable `--batch` mode and load the built-in test framework ([`lib/ext/test-lex.f`](../lib/ext/test-lex.f)), providing `t{ ... -> ... }t` test cases and a test summary on exit. |
+| `--test`, `-t` | Enable `--batch` mode (including no ` Ok` prompt) and load the built-in test framework ([`lib/ext/test-lex.f`](../lib/ext/test-lex.f)), providing `t{ ... -> ... }t` test cases and a test summary on exit. |
 
 ### Help
 
@@ -131,7 +131,7 @@ spf4e -s:legacy.f -i:modern.f
 
 > **Tip on `--no-stdin` order:** Place `--no-stdin` *before* `-e` or file arguments. Because options take effect from left to right, if your code executes `quit` (the Forth word that returns from a program to the interactive Forth shell) before `--no-stdin` is reached — as in `spf4e -e 'quit' --no-stdin` — `spf4e` will enter the REPL and read standard input, because `--no-stdin` has not been evaluated yet. Putting `--no-stdin` first (`spf4e --no-stdin -e 'quit'`) prevents reading from standard input in that case as well.
 
-Run piped input in strict batch mode (stop immediately on the first error):
+Run piped input in strict batch mode (stop immediately on the first error). The output contains only what the script prints:
 
 ```shell
 spf4e --batch < script.f
@@ -157,7 +157,7 @@ By default, **`spf4e` exits immediately if an unhandled error occurs while proce
 
 - If the command line succeeds and `spf4e` enters the interactive prompt, errors print a message and return you to the prompt.
 - Pass **`--force-repl` (`-f`)** if you want to enter the interactive prompt even when command-line processing fails.
-- Pass **`--batch` (`-b`)** for scripts, pipelines, and CI jobs so that *any* unhandled error — whether on the command line or on standard input — terminates `spf4e` with a non-zero exit status.
+- Pass **`--batch` (`-b`)** for scripts, pipelines, and CI jobs so that *any* unhandled error — whether on the command line or on standard input — terminates `spf4e` with a non-zero exit status. In this mode `spf4e` does not print ` Ok` after each line from standard input. Interactive mode and `--force-repl` still print it.
 
 When `spf4e` terminates due to an unhandled exception, it returns the following process exit codes:
 
