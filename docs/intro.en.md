@@ -210,9 +210,13 @@ Float wordset is implemented as defined by ANS-94 :
 	FPI a F!
 	a F@ F.
 
-The words `D>F ( S: d -- ; F: -- f )` and `F>D ( F: f -- ; S: -- d )` transfer double integer
-values from the data stack to the float stack and vice versa. The fractional part of a float number is
-truncated in this case. Similar words for single values are available :
+The words `D>F ( S: d -- ; F: -- f )` and `F>D ( F: f -- ; S: -- d )` convert a number
+from one kind to the other. `D>F` converts a double-cell integer into a floating-point
+number with the same value. `F>D` converts a floating-point number into a double-cell
+integer and discards the fractional part. Floating-point numbers in SPF are kept on the
+floating-point stack, so the integer is taken from the data stack and the floating-point
+result is left on the floating-point stack, or the other way around. Similar conversion
+words for single-cell integers are available:
 
 	10 S>F 3 S>F F+ F>S .
 
