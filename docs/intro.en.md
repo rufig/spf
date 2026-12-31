@@ -8,7 +8,7 @@
 <i>A short introduction, for those already familiar with some
 Forth-system and ANS'94 standard.</i>
 
-<small>Last update: 2026-12-25</small>
+<small>Last update: 2026-12-31</small>
 
 <!-- Translation is in sync with intro.ru.md rev. 1.40 -->
 
@@ -43,6 +43,7 @@ Forth-system and ANS'94 standard.</i>
 * [Debugging facilities](#debug)
 * [Optimizer](#opt)
 * [ANS support](#ans)
+* [Callbacks](#callback)
 * [`NOTFOUND`](#notfound)
 * [Scattered colons](#scatcoln)
 * [Search scope](#doublecolon)
@@ -53,7 +54,7 @@ Forth-system and ANS'94 standard.</i>
 ### [Installed SPF4. And what's next?](#devel)
 
 The first and the most important - placement of your working files. There is a
-subdir `devel` in the SPF directory where all the the developers' code is located.
+subdir `devel` in the SPF directory where all the developers' code is located.
 Create a subdir there, for example ~john. Now you can refer to
 your files in short form, `~john/prog/myprog.f`. It simplifies mutual access to
 contributed code. The general convention is to place libraries in the subdirectory
@@ -78,7 +79,7 @@ the file path as a command line parameter,
 
 		spf4.exe ~john/prog/myprog.f
 
-	Note, that include path can be either absolute or relative to the
+	Note that the include path can be either absolute or relative to the
 [devel](#devel) directory.
 
 * In SPF console (interpretation mode) just type in the name of the file:
@@ -88,7 +89,7 @@ the file path as a command line parameter,
 
 		S" ~john/prog/myprog.f" INCLUDED
 
-* But the recommended approach is to use [`REQUIRE-WORD`](#require) word.
+* But the recommended approach is to use the [`REQUIRE-WORD`](#require) word.
 
 
 ----
@@ -98,7 +99,7 @@ the file path as a command line parameter,
 SPF has a non-standard word `REQUIRE-WORD ("word" "file" -- )`, where `word` is
 some word defined in the library `file`. If `word` is present in the
 context vocabulary, `REQUIRE-WORD` will consider the library already loaded.
-This prevents from loading the same libraries again. At contrary, if `REQUIRE-WORD`
+This prevents loading the same libraries again. On the contrary, if `REQUIRE-WORD`
 fails to find `word` - the library is included as always (via `INCLUDED`).
 For example:
 
@@ -116,7 +117,7 @@ as `REQUIRE` was widely used in SPF long before it became standardized.
 <a id="included-path"></a>
 ### [`INCLUDED` search path](#included-path)
 
-`S" file.f" INCLUDED` will search following locations in specified order
+`S" file.f" INCLUDED` will search the following locations in the specified order
 
 * the short name `file.f` (i.e. in the current directory)
 * `PATH_TO_SPF.EXE/devel/file.f` (thus allowing to use other spf developers' code),
@@ -135,7 +136,7 @@ spf4.ini
 
 and all the files will be searched in `my_path` in addition to the
 earlier described algorithm (`my_path` can be either absolute or relative
-spf4.exe).
+to spf4.exe).
 
 
 ----
@@ -154,7 +155,7 @@ words of the outer interface.
 	EXPORT
 	\ you get the idea :)
 	;MODULE
-You can write `MODULE: john-lib` several times - all the consequent code will
+You can write `MODULE: john-lib` several times - all the subsequent code will
 compile to the existing module, not overwriting it. Actually, the word defined
 by `MODULE:` is a simple [vocabulary](#voc).
 
@@ -164,8 +165,8 @@ by `MODULE:` is a simple [vocabulary](#voc).
 ### [Case sensitivity](#case)
 
 SPF is case-sensitive, i.e. the words `CHAR`, `Char` and `char` are different
-words. Switching to case-insensitive mode is as simple as including file
-`lib/ext/lettercase.f` or use `spf4e` executable.
+words. Switching to case-insensitive mode is as simple as including the file
+`lib/ext/lettercase.f` or using the `spf4e` executable.
 
 Switching case-insensitivity on and off is possible with `ignore-lettercase` and `respect-lettercase` words:
 
@@ -189,7 +190,7 @@ BASE in the following manner:
 
 	0x7FFFFFFF
 The number is treated as double (i.e. represented with 2 cells on the stack)
-if it has dot at the end :
+if it has a dot at the end:
 
 	9999999999. 1. D+ D.
 
@@ -210,7 +211,7 @@ Float wordset is implemented as defined by ANS-94 :
 	a F@ F.
 
 The words `D>F ( S: d -- ; F: -- f )` and `F>D ( F: f -- ; S: -- d )` transfer double integer
-values from data to float stack and reverse. The fractional part of float number is
+values from the data stack to the float stack and vice versa. The fractional part of a float number is
 truncated in this case. Similar words for single values are available :
 
 	10 S>F 3 S>F F+ F>S .
@@ -268,16 +269,16 @@ No `FORGET`. But we have `MARKER ( "name" -- )` (use `lib/include/core-ext.f`).
 ### [Where is `NOT`?](#not)
 
 The word `NOT` (logical negation) is not implemented. It can be added with
-`~profit/lib/logic.f` extension. Companion words `>=` (more or equal) and
-`<=` (less or equal) are also defined there.
+`~profit/lib/logic.f` extension. Companion words `>=` (greater than or equal) and
+`<=` (less than or equal) are also defined there.
 
 
 ----
 <a id="defer"></a>
-### [Where `DEFER`?](#defer)
+### [Where is `DEFER`?](#defer)
 
 Deferred words in SPF are created with `VECT ( "word" -- )` (as 'VECTor').
-`TO ( xt "word" -- )` assigns action to the deferred word.
+`TO ( xt "word" -- )` assigns an action to the deferred word.
 
 If you really have to use `DEFER` and `IS`, you can include `lib/include/defer.f`.
 
@@ -285,16 +286,16 @@ The deferred xt cell can be placed in thread USER-space with `USER-VECT ( "word"
 Note, the deferred word created with `USER-VECT` will be initialized with zero, as all
 other [USER](#task) allocated values (`USER`, `USER-VALUE`). Zero is not a valid xt and it will
 trigger an exception at runtime if executed. So it is solely your responsibility to initialize
-deferred word (for example using [AT-THREAD-STARTING](#scatcoln)).
+the deferred word (for example using [AT-THREAD-STARTING](#scatcoln)).
 
 
 ----
 <a id="cls"></a>
 ### [How to clear the stack with one word?](#cls)
 
-Write `lalala`. Or `bububu`. Error will occur and the stack will be cleared. In fact,
-the stack is emptied with `ABORT`, which is called when the interpreter cant
-find the word. And the proper way to clear stack is: `S0 @ SP!`
+Write `lalala`. Or `bububu`. An error will occur and the stack will be cleared. In fact,
+the stack is emptied with `ABORT`, which is called when the interpreter cannot
+find the word. And the proper way to clear the stack is: `S0 @ SP!`
 
 ----
 <a id="comments"></a>
@@ -306,7 +307,7 @@ are multiline. So:
 	\ comment till the eol
 	( comment
 	and here too )
-The word `\EOF` comments out everything till the end of file. It is useful to
+The word `\EOF` comments out everything till the end of the file. It is useful to
 separate the library code from testing or examples of usage at the end of the same
 file.
 
@@ -318,8 +319,8 @@ and put the following line at the top
 
     #! absolute_path_to_spf_binary
 and you will be able to execute this file without specifying spf path at the command line.
-Shell interpeter will run spf and pass the location of source file as command-line parameter.
-SPF interpreter itself will treat the first line as a comment.
+The shell interpreter will run spf and pass the location of the source file as a command-line parameter.
+The SPF interpreter itself will treat the first line as a comment.
 
 [shebang]: https://en.wikipedia.org/wiki/Shebang_(Unix)
 
@@ -328,7 +329,7 @@ SPF interpreter itself will treat the first line as a comment.
 ### [Strings](#string)
 
 Mainly SPF uses strings with counter on the stack - i.e. two values `(addr u)`.
-The string literals are defined with `S"`, which performs slightly different
+The string literals are defined with `S"`, which behaves slightly differently
 depending on the current state:
 
 * During interpretation state the string is located in the input parse buffer (`TIB`),
@@ -337,7 +338,7 @@ and so, it is valid only in this line of input.
 * During compilation state the string is compiled directly into the word code area.
 
 **NB**: In order to simplify interaction with Windows API the additional zero byte is
-compiled directly after the symbols of the string (it is not represented in counter).
+compiled directly after the characters of the string (it is not represented in the counter).
 
 `S"` defines a so called static string, which is located in the buffer, or in the
 code area. If you need dynamic string, the one that uses memory on the heap,
@@ -351,7 +352,7 @@ use `~ac/lib/str5.f`. Example of usage:
 	r STYPE
 	> SP-Forth - the best!
 
-Additionally to such handy concatenation, library provides substitution:
+In addition to such handy concatenation, the library provides substitution:
 
 	" 2+2={2 2 +}" STYPE
 	> 2+2=4
@@ -379,8 +380,8 @@ Threads are created with `TASK: ( xt "name" -- )` and started with
 parameter on the stack - `u`. The returned value `tid` can be used to stop the
 thread from outside with `STOP ( tid -- )`. `SUSPEND ( tid -- )` and
 `RESUME ( tid -- )` will pause the requested thread, and resume its execution
-(this words should be executed from the context of another thread than the one
-being paused or resumed)
+(these words should be executed from the context of another thread than the one
+being paused or resumed).
 
 `PAUSE ( ms -- )` will pause the current thread for the given time (in milliseconds).
 
@@ -528,7 +529,7 @@ Nota bene, parameters are passed from left to right, `DROP` removes return value
 If there are some parameters on the stack already:
 
     H-STDOUT 1 <( S" hello world!" )) write DROP
-i.e. the number before `<(` shows how much parameters are already on the stack ("out of brackets").
+i.e. the number before `<(` shows how many parameters are already on the stack ("out of brackets").
 
 Core implementation of `(( ))` doesn't allow nested invocations. Use `~ygrek/lib/linux/ffi.f` to
 overcome this limitation.
@@ -550,17 +551,17 @@ stops such behaviour.
 ### [Optimizer](#opt)
 
 SPF uses the subroutine threaded code, i.e. the compiled code looks like the
-chains of `CALL <word-cfa-address>`. This code can be ran directly, but by
+chains of `CALL <word-cfa-address>`. This code can be run directly, but by
 default it is processed with the optimizer to gain a speedup at runtime. It
 performs inlining and peephole-optimization.
 
 **Tuning optimizer** *(default values are ok in the vast majority of cases, most
-probably you dont need these options!)*
+probably you don't need these options!)*
 
 * `DIS-OPT` disables macrooptimization
 * `SET-OPT` enables macrooptimization (it is on by default)
 * `0 TO MM_SIZE` disables inlining (remember that inlining of `DO` `LOOP` and
-  some other words is performed by the spf kernel itself and thus is not affected with this option)
+  some other words is performed by the spf kernel itself and thus is not affected by this option)
 * `TRUE TO ?C-JMP` enables recursion tail-call optimization (experimental,
   disabled by default, may not work in some cases)
 * `FALSE TO VECT-INLINE?` disables direct compilation of vector calls
@@ -579,7 +580,7 @@ disassembler:
 or get the line-by-line listing (forth code with the corresponding asm code)
 
 	REQUIRE-WORD INCLUDED_L ~mak/listing2.f
-	S" file, with the code in interest"  INCLUDED_L
+	S" file, with the code of interest"  INCLUDED_L
 	\ the listing will be placed in the file near to the file included
 
 **Optimization effect: conditionals**
@@ -598,7 +599,7 @@ Result:
 	...
 	@@1:
 
-The same applies for other typical code sequences : `2DUP = IF ... THEN` and similar:
+The same applies to other typical code sequences: `2DUP = IF ... THEN` and similar:
 
 	lib/ext/disasm.f
 	:NONAME 2DUP = IF 1 . THEN ; SEE-XT
@@ -611,7 +612,7 @@ Result:
 	@@1:
 
 Logical operations are also optimized (`0=` is used as logical negation here, thus
-`0< 0=` means "more or equal to zero"):
+`0< 0=` means "greater than or equal to zero"):
 
 	lib/ext/disasm.f
 	:NONAME DUP 0< 0= IF 1 . THEN ; SEE-XT
@@ -643,7 +644,7 @@ Result:
 
 	mov     -4 [ebp] , eax
 	mov     eax , # A
-	lea     ebp , -4 [ebp}
+	lea     ebp , -4 [ebp]
 	ret
 
 	mov     -4 [ebp] , eax
@@ -679,9 +680,9 @@ helpful for using non-SPF libraries.
 
 `CALLBACK: ( "name" xt bytes -- )` takes the `xt` of word to decorate as a callback
 and the number of __bytes__ which will be used for the stack parameters during invocation.
-You solely own the responsibility for matching calling conventions (cdecl,stdcall).
+You alone are responsible for matching calling conventions (cdecl, stdcall).
 Cdecl calling convention (default for C/C++) assumes that you leave all input parameters intact
-(e.g. duplicate before using). Stdcall expects `xt` to eat all paramaters from the stack. Also, bear
+(e.g. duplicate before using). Stdcall expects `xt` to eat all parameters from the stack. Also, bear
 in mind that callback should always return one additional CELL -- result value, even if the code
 calling this callback declares it as void (it is the feature of `CALLBACK:`).
 Example :
@@ -706,12 +707,12 @@ Forth code defines callback
 
 This word is called from the context vocabulary during the interpretation
 cycle when the word being parsed cannot be found. `NOTFOUND ( a u -- )` should
-throw an exception if it cant process the passed word. Else INTERPRET
+throw an exception if it cannot process the passed word. Otherwise INTERPRET
 considers the word valid and continues parsing. Default `NOTFOUND`
 recognizes numbers and provides access to the [nested vocabularies](#doublecolon).
 
 A good form to redefine `NOTFOUND` is to call its old xt first, and proceed
-with your own code only if previous one fails with exception. Example:
+with your own code only if the previous one fails with an exception. Example:
 
     : MY? ( a u -- ? ) S" !!" SEARCH >R 2DROP R> ;
     : DO-MY ( a u -- ) ." My NOTFOUND: " TYPE CR ;
@@ -741,8 +742,8 @@ Or:
 
 Read the full description of this technique: "[Scattering a Colon
 Definition][scatter]" in English. Briefly: new actions can be added to the
-word after its compilation. The word `...` prepares space for the future
-extending, `..:` and `;..` link the code as an extension.
+word after its compilation. The word `...` prepares space for future
+extension, `..:` and `;..` link the code as an extension.
 
 	: INIT ... orig ;
 	\ INIT called here will execute orig
@@ -755,7 +756,7 @@ extending, `..:` and `;..` link the code as an extension.
 You can achieve the same effect with vectors, but this way looks better.
 
 SPF uses scattered colons to define `AT-THREAD-STARTING` and
-`AT-PROCESS-STARTING`, which are called when the process and the thread are
+`AT-PROCESS-STARTING`, which are called when the thread and the process are
 started, respectively. For example, `lib/include/float2.f` adds initialization
 of the inner variables in `AT-THREAD-STARTING`.
 
@@ -766,7 +767,7 @@ of the inner variables in `AT-THREAD-STARTING`.
 ### [Search scope](#doublecolon)
 
 As expected the search scope is generally controlled by `CONTEXT`, but sometimes there is a
-need to explicitely specify vocabulary for searching particular word. In such cases special
+need to explicitly specify a vocabulary for searching for a particular word. In such cases special
 syntax `Wordlist::word` is used. Example:
 
 	MODULE: someWords
@@ -792,9 +793,9 @@ and corresponding `NOTFOUND`.
 <a id="catch"></a>
 ### [Exceptions](#catch)
 
-Exceptions handling in SPF is performed according to ANS-94 with `THROW` and `CATCH`.
+Exception handling in SPF is performed according to ANS-94 with `THROW` and `CATCH`.
 
-`THROW ( n -- )` raises an exception with numeric code `n` (except `n` is zero),
+`THROW ( n -- )` raises an exception with numeric code `n` (unless `n` is zero),
 i.e. execution of the current and all parent words is aborted until the exception is caught.
 
 `CATCH ( i*x xt -- i*x n | 0 )` executes `xt` and catches all exceptions raised within `xt`.
@@ -803,7 +804,7 @@ that was passed as argument to `THROW` which raised this exception, or the syste
 and stack depth is set equal to the one before `xt` was executed (but the data on the stack may be
 corrupted if `xt` was writing stack at this depth).
 
-All exceptions can be divided in two groups - system (memory access vioaltion, division by zero, etc)
+All exceptions can be divided into two groups - system (memory access violation, division by zero, etc)
 and native (`THROW` word with non-zero argument). All exceptions are caught identically, but
 system ones do print additional exception report.
 
@@ -814,7 +815,7 @@ Many words return `ior` (input/output result code), e.g. file operations (`CREAT
     : file S" rewdsadwerdfstrg" R/O OPEN-FILE THROW ; \ try to open non-existing file
     : divide
         ['] / CATCH  \ catch exception from division
-        IF ." Dont divide by " . DROP  \ there was an exception - two numbers on the stack
+        IF ." Don't divide by " . DROP  \ there was an exception - two numbers on the stack
         ELSE ." Result : " . \ result of successful division
         THEN CR ;
     : test
@@ -825,7 +826,7 @@ Many words return `ior` (input/output result code), e.g. file operations (`CREAT
        S" dsderewfdstrtr" R/O OPEN-FILE IF ." bad file" ELSE ." Good file" THEN CR ;
     test
 
-All error codes, passed to `THROW` and left on stack after `CATCH`,
+All error codes, passed to `THROW` and left on the stack after `CATCH`,
 are interpreted according to `spf.err` file, from the `lib` directory. Text messages printed
 in report are taken from this file.
 

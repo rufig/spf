@@ -9,7 +9,7 @@ SP-Forth
 ABOUT
 -----
 
-SP-Forth is a reliable and comfortable forth system producing optimized native
+SP-Forth is a reliable and comfortable Forth system producing optimized native
 code for the Intel x86 processors. It runs on MS Windows 9x, NT and Linux.
 
 SP-Forth is free software, see [LICENSE](#license) section for more information.
@@ -22,7 +22,7 @@ PARTICULAR PURPOSE.
 INSTALLATION (Windows)
 ----------------------
 
-SP-Forth (SPF) for Windows is distributed as an archive or the self-installing
+SP-Forth (SPF) for Windows is distributed as an archive or as a self-installing
 executable.
 
 If you have an executable package - just run it. The wizard will guide you
@@ -34,21 +34,21 @@ use now. If you want to associate `*.f` and `*.spf` files with `spf4.exe` - run
 registry settings. Alternatively you can edit `docs/install/spf_path_install.reg`
 manually (specify the correct path to your spf4.exe) and run it. Now you can
 write your code, save it as the *.f file and execute it by simply
-doubleclicking the source file.
+double-clicking the source file.
 
 INSTALLATION (Linux)
 --------------------
 
-SP-Forth for Linux is distributed as a source tarball or packaged for specific Linux
+SP-Forth for Linux is distributed as a source tarball or packaged for a specific Linux
 distribution (currently Debian only).
 
-After unpacking tarball put the symlink to spf4 binary somewhere in your path. So it will find
+After unpacking the tarball, put a symlink to the spf4 binary somewhere in your PATH. So it will find
 required `lib` and `devel` files. You will need gcc to compile `src/posix/consts.c` to generate
 platform-specific code.
 
-The packaged version will  install  the  root  tree  in  separate  directories,
-according to the distro recommendation (`/usr/bin`, `/usr/lib`
-and `/usr/share`). Source code is patched to correctly find `lib`  and  `devel`
+The packaged version will install the root tree in separate directories,
+according to the distro recommendations (`/usr/bin`, `/usr/lib`
+and `/usr/share`). Source code is patched to correctly find `lib` and `devel`
 directories. At startup spf will include `~/.spf4.ini`.
 
 CONTENTS
@@ -84,7 +84,7 @@ now. If you need an English version, contact us, the translation will be done.
 
 2.  [Short overview of libraries](https://spf.sourceforge.net/docs/devel.en.html) ([source xml](https://github.com/rufig/spf4-utf8/blob/master/docs/devel.xml))
 
-    Additional libraries in SPF distribution
+    Additional libraries in the SPF distribution.
 
 3.  [Windows automation](https://raw.githack.com/rufig/spf4-utf8/master/devel/~yz/automate-e.html)
 
@@ -107,21 +107,21 @@ DEVELOPMENT
     for anonymous read-only access is
     `https://github.com/rufig/spf.git`
 
-    Subscribing on the commit notifications is available on the
+    Subscribing to commit notifications is available on the
     [project webpage](https://github.com/rufig/spf).
 
 *   The first place to contact the developers is the [Issue tracker](https://github.com/rufig/spf/issues).
-    Another place is the Telegram group <https://t.me/spforthchat>.
+    - Another place is the Telegram group <https://t.me/spforthchat>.
 
-*   Bugtracker (feature requests and bugreports welcome)
+*   Bugtracker (feature requests and bug reports welcome)
 
     <https://github.com/rufig/spf/issues>
 
     Please provide a comprehensive description of the bug behaviour and ways
-    to reproduce. Dont hesitate to report errors or omissions in the
+    to reproduce. Don't hesitate to report errors or omissions in the
     documentation too.
 
-    Notifications on bugtracker activity is available via the GitHub platform.
+    Notifications on bugtracker activity are available via the GitHub platform.
 
 *   Some past projects that use SP-Forth:
 
@@ -151,15 +151,15 @@ LICENSE <a id="license"/>
 
 You can modify and/or redistribute the core SP-Forth system (i.e. all files in `src`)
 under the terms of [GNU GPL](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html) as published by
-[FSF](https://www.fsf.org/). All other files, including contrubuted code in `devel`, are
+[FSF](https://www.fsf.org/). All other files, including contributed code in `devel`, are
 licensed under [GNU LGPL](https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html) by default (if not stated
 otherwise).
 
-Shortly speaking it means that :
+In short, it means that:
 
-*    You are prohibited to modify core SPF system and distribute the result of this modification without providing full sources.
+*    You are prohibited to modify the core SPF system and distribute the result of this modification without providing full sources.
 
-*    You are allowed to compile and distribute closed-source projects with original SPF.
+*    You are allowed to compile and distribute closed-source projects with the original SPF.
 
 *    You are allowed to use unmodified code from `devel` in combination with your own code in closed-source projects.
 
@@ -170,9 +170,9 @@ Shortly speaking it means that :
 AUTHORS
 -------
 
-Russian Forth Interest Group with the help of many contributors.
+SP-Forth was started by Andrey Cherezov in 1992.
 
-Started by Andrey Cherezov in 1992
+The Russian Forth Interest Group and many contributors are coauthors of SP-Forth.
 
 ----
-Last updated: 2026-12-18
+Last updated: 2026-12-31
