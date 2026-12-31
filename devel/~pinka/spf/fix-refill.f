@@ -25,8 +25,6 @@ REQUIRE REPLACE-WORD lib/ext/patch.f
 REQUIRE SPLIT- ~pinka/samples/2005/lib/split.f
 REQUIRE UNBROKEN ~pinka/samples/2005/lib/split-white.f
 
-REQUIRE Included ~pinka/lib/ext/requ.f
-
 REQUIRE READOUT-FILE ~pinka/lib/files-ext.f
 
 : LINE-TERM ( -- addr u )
@@ -41,8 +39,8 @@ REQUIRE READOUT-FILE ~pinka/lib/files-ext.f
 
 WARNING @  WARNING 0!
 
-S" fix-accept.f" Included
+S" devel/~pinka/spf/fix-accept.f" INCLUDED
 
-S" fix-receive.f" Included
+S" devel/~pinka/spf/fix-receive.f" INCLUDED
 
 WARNING !

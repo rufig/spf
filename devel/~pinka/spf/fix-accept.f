@@ -6,7 +6,7 @@ MODULE: CORE_OF_ACCEPT
 : readout ( a u1 -- a u2 ior )
   H-STDIN READOUT-FILE
 ;
-' readout S" next-line.proto.f" Included
+' readout S" devel/~pinka/spf/next-line.proto.f" INCLUDED
 
 5 1024 *  C/L CELL+  UMAX  VALUE /BUF
 

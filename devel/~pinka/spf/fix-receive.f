@@ -8,7 +8,7 @@ MODULE: CORE_OF_REFILL
   SOURCE-ID READOUT-FILE
 ;
 : VARIABLE USER ; \ (!!!)
-' readout S" next-line.proto.f" Included
+' readout S" devel/~pinka/spf/next-line.proto.f" INCLUDED
 
 5 1024 *  C/L CELL+  UMAX  VALUE /BUF
 
